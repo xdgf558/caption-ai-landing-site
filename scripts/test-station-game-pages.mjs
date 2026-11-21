@@ -26,15 +26,15 @@ test('rendered DTO is escaped, has no unconfirmed continue button and unregister
   game.launchPath = '/games/cat-life/'; const registered = renderGamePage({ mode: 'detail', locale: 'en', game });
   assert.match(registered, /data-sc-game-launch hidden/); assert.ok(!registered.includes('Continue game'));
 });
-for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser launch, keeps iPhone TestFlight live and marks Mac closed until open`, () => {
+for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser launch and exposes Mac + iPhone TestFlight`, () => {
   const game = { slug: 'cat-life-game', title: 'Cat Life Diary', summary: 'daily', href: '/games/cat-life-game/', screenshots: [], supportedDevices: ['desktop', 'mobile'], launchPath: '/games/cat-life/' };
   const macInvite = 'href="https://testflight.apple.com/join/vxUY5pqR"';
   const iosInvite = 'href="https://testflight.apple.com/join/UV4nkZnA"';
   for (const mode of ['catalog', 'detail']) {
     const render = item => renderGamePage({ mode, locale, game: item, items: [item] });
     const html = render(game);
+    assert.ok(html.includes(macInvite));
     assert.ok(html.includes(iosInvite));
-    assert.ok(!html.includes(macInvite));
     assert.ok(html.includes('data-platform="macos"'));
     // CG key art replaces device screenshots; no capture paths remain.
     assert.ok(html.includes('/images/games/cat-life-art/key-art.webp'));
@@ -47,7 +47,9 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     }
     assert.ok(!html.includes('data-sc-game-launch'));
     assert.ok(!html.includes('data-sc-game-entry'));
+    assert.ok(!render({ ...game, slug: 'another-game' }).includes(macInvite));
     assert.ok(!render({ ...game, slug: 'another-game' }).includes(iosInvite));
+    assert.ok(!renderGamePage({ mode, locale, game, items: [game], error: true }).includes(macInvite));
     assert.ok(!renderGamePage({ mode, locale, game, items: [game], error: true }).includes(iosInvite));
   }
 });

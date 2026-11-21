@@ -51,11 +51,15 @@ function featureChips(features, locale) {
   return `<ul class="sc-game-chips">${features.map(f => fCopy[f.key] ? `<li><span class="sc-game-chip-art"><img src="${e(f.image)}" alt="" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></span>${e(fCopy[f.key].title)}</li>` : '').join('')}</ul>`;
 }
 
-function primaryAction(channels, copy, pCopy, className = 'sc-button') {
-  const open = channels.find(ch => ch.href);
-  if (!open) return '';
-  const c = channelCopyFor(open, copy, pCopy);
-  return `<a class="${className}" href="${e(open.href)}" target="_blank" rel="noopener noreferrer">${icon(platformMeta(open.platform).icon, 18)}${e(c.cta)}</a>`;
+function openChannelActions(channels, copy, pCopy, { short = false, allSecondary = false } = {}) {
+  return channels
+    .filter(ch => ch.href)
+    .map((ch, index) => {
+      const c = channelCopyFor(ch, copy, pCopy);
+      const cls = allSecondary || index > 0 ? 'sc-button sc-button-secondary' : 'sc-button';
+      return `<a class="${cls}" href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${icon(platformMeta(ch.platform).icon, 18)}${e(short ? c.shortCta : c.cta)}</a>`;
+    })
+    .join('');
 }
 
 /* ---------- Catalog ---------- */
@@ -65,6 +69,7 @@ function renderSpotlight(game, copy, pCopy, locale) {
   const badges = dist.channels.length
     ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>`
     : `<div class="sc-game-devices">${devicePills(game, copy)}</div>`;
+  const openCount = dist.channels.filter(ch => ch.href).length;
   return `<article class="sc-game-spotlight" data-game-slug="${e(game.slug || '')}">
     <a class="sc-game-spotlight-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, game.title + ' · ' + copy.artAlt, { eager: true })}</a>
     <div class="sc-game-spotlight-body">
@@ -74,7 +79,7 @@ function renderSpotlight(game, copy, pCopy, locale) {
       ${featureChips(dist.features, locale)}
       <div class="sc-game-actions">
         <a class="sc-button" href="${e(game.href)}">${copy.detail}${icon('arrow', 18)}</a>
-        ${primaryAction(dist.channels, copy, pCopy, 'sc-button sc-button-secondary')}
+        ${openChannelActions(dist.channels, copy, pCopy, { short: openCount > 1, allSecondary: true })}
       </div>
     </div>
   </article>`;
@@ -193,11 +198,11 @@ function renderFacts(channels, copy, pCopy, locale) {
 }
 
 function renderClosing(dist, copy, pCopy) {
-  const action = primaryAction(dist.channels, copy, pCopy);
-  if (!action) return '';
+  const actions = openChannelActions(dist.channels, copy, pCopy);
+  if (!actions) return '';
   const art = dist.panorama;
   return `<section class="sc-game-closing">
-    <div class="sc-game-closing-copy"><h2>${copy.closingTitle}</h2><p>${copy.closingText}</p>${action}</div>
+    <div class="sc-game-closing-copy"><h2>${copy.closingTitle}</h2><p>${copy.closingText}</p><div class="sc-game-actions">${actions}</div></div>
     ${art ? `<img class="sc-game-closing-art" src="${e(art.url)}" alt="" width="${art.width}" height="${art.height}" loading="lazy" decoding="async">` : ''}
   </section>`;
 }
@@ -227,8 +232,9 @@ function renderDetail(model, copy, pCopy) {
   const dist = resolveGameDistribution(game);
   const back = stationHref(model.locale, 'games');
   const badges = dist.channels.length ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>` : '';
+  const openChannels = dist.channels.filter(ch => ch.href);
   const heroActions = dist.channels.length
-    ? `<div class="sc-game-actions">${primaryAction(dist.channels, copy, pCopy)}<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a></div>`
+    ? `<div class="sc-game-actions">${openChannels.length > 2 ? openChannelActions(openChannels.slice(0, 1), copy, pCopy) + `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : openChannelActions(openChannels, copy, pCopy) + (openChannels.length < dist.channels.length ? `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : '')}</div>`
     : '';
   const hero = `<header class="sc-game-hero">
     <div class="sc-game-hero-body">

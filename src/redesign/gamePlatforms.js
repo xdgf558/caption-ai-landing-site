@@ -11,7 +11,7 @@ export const ECOSYSTEM_PLATFORMS = ['macos', 'ios', 'wechat', 'steam'];
 
 // Flip to true once the Mac TestFlight public link in App Store Connect is
 // actively accepting new testers.
-export const MAC_TESTFLIGHT_OPEN = false;
+export const MAC_TESTFLIGHT_OPEN = true;
 export const MAC_TESTFLIGHT_URL = 'https://testflight.apple.com/join/vxUY5pqR';
 export const IOS_TESTFLIGHT_URL = 'https://testflight.apple.com/join/UV4nkZnA';
 
