@@ -132,6 +132,14 @@
 .sc-game-channel-action .sc-button { white-space: normal; text-align: center; }
 .sc-game-channel-soon { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed var(--g-line-strong); border-radius: 999px; color: var(--g-muted); font-size: 13px; }
 .sc-game-channel .sc-game-channel-steps { margin-top: 12px; font-size: 12.5px; }
+.sc-game-channel[id] { scroll-margin-top: 96px; }
+.sc-game-qr-box { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.sc-game-qr-link { flex: none; display: block; padding: 8px; border: 1px solid #d4e4d2; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px #3b6c5c12; transition: transform .35s var(--g-ease), box-shadow .35s var(--g-ease); }
+.sc-game-qr-link:hover { transform: scale(1.04); box-shadow: 0 10px 20px #3b6c5c22; }
+.sc-game-qr-img { display: block; width: 112px; height: 112px; object-fit: contain; border-radius: 8px; }
+.sc-game-qr-meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sc-game-qr-meta span { color: var(--g-muted); font-size: 12px; font-weight: 600; }
+.sc-game-search-name { display: inline-block; align-self: flex-start; padding: 5px 12px; border: 1px solid #c9dec7; border-radius: 10px; background: #ffffffd9; color: var(--g-ink); font-size: 15px; font-weight: 700; letter-spacing: .02em; user-select: all; }
 
 .sc-game-facts { margin-bottom: 56px; padding: 28px 32px; border: 1px solid var(--g-line); border-radius: 24px; background: #fffaf1b3; }
 .sc-game-facts h2 { margin: 0 0 18px; font-family: var(--g-serif); font-size: 20px; }

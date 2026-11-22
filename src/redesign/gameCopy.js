@@ -35,7 +35,7 @@ export const gameCopy = {
     next: '查看更多遊戲',
     unavailableLaunch: '遊戲入口尚未開放',
     language: '遊戲介面提供簡體中文、English 與日本語。',
-    languageNative: 'Mac 與 iPhone 測試版均支援簡體中文、繁體中文與 English。',
+    languageNative: 'Mac 與 iPhone 測試版支援簡體中文、繁體中文與 English；微信小遊戲提供簡體中文。',
     otherSave: '本機與雲端的進度不同時，請依遊戲中的提示選擇。建議先匯出一份存檔。',
     moreSave: '本機與雲端',
     platformsTitle: '遊玩與測試入口',
@@ -59,6 +59,8 @@ export const gameCopy = {
     closingTitle: '今天，先領一隻貓回家。',
     closingText: '打開 TestFlight，從第一天開始陪牠慢慢長大。',
     artAlt: '遊戲宣傳插畫',
+    wechatSearchLabel: '微信搜尋',
+    wechatQrAlt: '微信小遊戲小程序碼',
   },
   en: {
     title: 'A world of games',
@@ -96,7 +98,7 @@ export const gameCopy = {
     next: 'More games',
     unavailableLaunch: 'Game entry is not available yet',
     language: 'Game interface supports Simplified Chinese, English, and Japanese.',
-    languageNative: 'Both Mac and iPhone betas support Simplified Chinese, Traditional Chinese, and English.',
+    languageNative: 'Mac and iPhone betas support Simplified Chinese, Traditional Chinese, and English; WeChat Mini Game is in Simplified Chinese.',
     otherSave: 'If local and cloud progress differ, follow the game’s choice dialog. Exporting a save first is recommended.',
     moreSave: 'Local and cloud progress',
     platformsTitle: 'Where to play & test',
@@ -120,6 +122,8 @@ export const gameCopy = {
     closingTitle: 'Bring a cat home today.',
     closingText: 'Open TestFlight and start looking after them from day one.',
     artAlt: 'Promotional illustration',
+    wechatSearchLabel: 'Search in WeChat',
+    wechatQrAlt: 'WeChat Mini Game code',
   },
 };
 
@@ -160,6 +164,13 @@ export const gamePlatformCopy = {
         shortCta: 'iPhone 測試版',
         steps: '先在 iPhone 安裝 TestFlight，再打開邀請連結，接受邀請並安裝遊戲。',
       },
+      catLifeWechat: {
+        title: '微信掃碼即玩',
+        intro: '無需下載安裝，在微信裡就能隨時打工、佈置小家與陪伴小橘。',
+        cta: '微信掃碼玩',
+        shortCta: '微信小遊戲',
+        steps: '打開微信「掃一掃」，或手機長按小程序碼識別即可直接進入。',
+      },
     },
   },
   en: {
@@ -197,6 +208,13 @@ export const gamePlatformCopy = {
         cta: 'Join the iPhone beta',
         shortCta: 'iPhone beta',
         steps: 'Install TestFlight on your iPhone, then open the invite link to accept and install the game.',
+      },
+      catLifeWechat: {
+        title: 'Play on WeChat',
+        intro: 'Jump straight in inside WeChat — no separate app install required.',
+        cta: 'Play on WeChat',
+        shortCta: 'WeChat Mini Game',
+        steps: 'Scan the code with WeChat, or long-press the image on your phone to open.',
       },
     },
   },

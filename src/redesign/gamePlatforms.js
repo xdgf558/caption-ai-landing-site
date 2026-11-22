@@ -50,6 +50,21 @@ const iosChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 
+const wechatChannel = {
+  id: 'wechat-minigame',
+  platform: 'wechat',
+  status: 'live',
+  primary: false,
+  href: null,
+  qr: {
+    url: ART + 'wechat-qr.jpg',
+    width: 258,
+    height: 258,
+    searchName: '养猫日记本',
+  },
+  copyKey: 'catLifeWechat',
+};
+
 // Shared hub artwork for the games catalog (CG illustration, not a device capture).
 export const GAMES_HUB_ART = {
   panorama: { url: ART + 'street.webp', width: 2400, height: 480 },
@@ -70,7 +85,7 @@ export const GAME_RELEASES = {
       { key: 'work', image: ART + 'feature-work.webp', width: 400, height: 492 },
       { key: 'town', image: ART + 'feature-town.webp', width: 400, height: 470 },
     ],
-    channels: MAC_TESTFLIGHT_OPEN ? [macChannel, iosChannel] : [iosChannel, macChannel],
+    channels: MAC_TESTFLIGHT_OPEN ? [macChannel, iosChannel, wechatChannel] : [iosChannel, macChannel, wechatChannel],
   },
 };
 

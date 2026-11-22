@@ -16,6 +16,8 @@ for (const [prefix, locale] of [['', 'zh-Hant'], ['/en', 'en']]) test(`${locale}
   assert.ok(body.includes('http://127.0.0.1' + prefix + '/games/cat-life-game/'));
   assert.ok(body.includes('href="https://testflight.apple.com/join/vxUY5pqR"'));
   assert.ok(body.includes('data-channel-id="macos-testflight"'));
+  assert.ok(body.includes('data-channel-id="wechat-minigame"'));
+  assert.ok(body.includes('/images/games/cat-life-art/wechat-qr.jpg'));
   assert.ok(body.includes('href="https://testflight.apple.com/join/UV4nkZnA"')); assert.ok(body.includes('aria-labelledby="sc-game-channels-title"'));
   for (const lang of ['', '/en']) assert.ok(body.includes('href="' + lang + '/games/cat-life-game/"'));
   const old = await get('/fixture-pages-on/games/cat-life/?lang=en'); assert.equal(old.status, 200); assert.ok((await old.text()).includes('src/js/main.js'));

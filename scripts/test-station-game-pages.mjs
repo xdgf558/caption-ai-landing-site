@@ -36,6 +36,7 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     assert.ok(html.includes(macInvite));
     assert.ok(html.includes(iosInvite));
     assert.ok(html.includes('data-platform="macos"'));
+    assert.ok(html.includes('data-platform="wechat"'));
     // CG key art replaces device screenshots; no capture paths remain.
     assert.ok(html.includes('/images/games/cat-life-art/key-art.webp'));
     assert.ok(!html.includes('/images/games/cat-life-mac/'));
@@ -43,6 +44,9 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     if (mode === 'detail') {
       assert.ok(html.includes('aria-labelledby="sc-game-features-title"'));
       assert.ok(html.includes('data-channel-id="macos-testflight"'));
+      assert.ok(html.includes('data-channel-id="wechat-minigame"'));
+      assert.ok(html.includes('/images/games/cat-life-art/wechat-qr.jpg'));
+      assert.ok(html.includes('养猫日记本'));
       assert.ok(html.includes('/images/games/cat-life-art/street.webp'));
     }
     assert.ok(!html.includes('data-sc-game-launch'));

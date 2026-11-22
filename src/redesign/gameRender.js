@@ -19,11 +19,13 @@ function channelLabel(channel, pCopy) {
   return channel.channel ? `${name} · ${channel.channel}` : name;
 }
 
+const isChannelOpen = ch => Boolean(ch.href || ch.qr);
+
 function channelPills(channels, pCopy) {
   return channels.map(ch => {
     const meta = platformMeta(ch.platform);
     const statusText = ch.status && pCopy.statuses[ch.status] ? pCopy.statuses[ch.status] : '';
-    return `<span class="sc-game-pill sc-game-pill-${e(meta.tone)}${ch.href ? ' is-open' : ''}" data-platform="${e(ch.platform)}">${icon(meta.icon, 15)}<span>${e(channelLabel(ch, pCopy))}</span>${statusText ? `<em class="sc-game-pill-status sc-game-status-${e(ch.status)}">${e(statusText)}</em>` : ''}</span>`;
+    return `<span class="sc-game-pill sc-game-pill-${e(meta.tone)}${isChannelOpen(ch) ? ' is-open' : ''}" data-platform="${e(ch.platform)}">${icon(meta.icon, 15)}<span>${e(channelLabel(ch, pCopy))}</span>${statusText ? `<em class="sc-game-pill-status sc-game-status-${e(ch.status)}">${e(statusText)}</em>` : ''}</span>`;
   }).join('');
 }
 
@@ -51,13 +53,18 @@ function featureChips(features, locale) {
   return `<ul class="sc-game-chips">${features.map(f => fCopy[f.key] ? `<li><span class="sc-game-chip-art"><img src="${e(f.image)}" alt="" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></span>${e(fCopy[f.key].title)}</li>` : '').join('')}</ul>`;
 }
 
-function openChannelActions(channels, copy, pCopy, { short = false, allSecondary = false } = {}) {
+function openChannelActions(channels, copy, pCopy, { short = false, allSecondary = false, detailHref = '' } = {}) {
   return channels
-    .filter(ch => ch.href)
+    .filter(isChannelOpen)
     .map((ch, index) => {
       const c = channelCopyFor(ch, copy, pCopy);
       const cls = allSecondary || index > 0 ? 'sc-button sc-button-secondary' : 'sc-button';
-      return `<a class="${cls}" href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${icon(platformMeta(ch.platform).icon, 18)}${e(short ? c.shortCta : c.cta)}</a>`;
+      const label = short ? c.shortCta : c.cta;
+      if (ch.href) {
+        return `<a class="${cls}" href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${icon(platformMeta(ch.platform).icon, 18)}${e(label)}</a>`;
+      }
+      const anchor = `${detailHref}#sc-game-channel-${e(ch.platform)}`;
+      return `<a class="${cls}" href="${anchor}">${icon(platformMeta(ch.platform).icon, 18)}${e(label)}</a>`;
     })
     .join('');
 }
@@ -69,7 +76,7 @@ function renderSpotlight(game, copy, pCopy, locale) {
   const badges = dist.channels.length
     ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>`
     : `<div class="sc-game-devices">${devicePills(game, copy)}</div>`;
-  const openCount = dist.channels.filter(ch => ch.href).length;
+  const openCount = dist.channels.filter(isChannelOpen).length;
   return `<article class="sc-game-spotlight" data-game-slug="${e(game.slug || '')}">
     <a class="sc-game-spotlight-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, game.title + ' · ' + copy.artAlt, { eager: true })}</a>
     <div class="sc-game-spotlight-body">
@@ -79,7 +86,7 @@ function renderSpotlight(game, copy, pCopy, locale) {
       ${featureChips(dist.features, locale)}
       <div class="sc-game-actions">
         <a class="sc-button" href="${e(game.href)}">${copy.detail}${icon('arrow', 18)}</a>
-        ${openChannelActions(dist.channels, copy, pCopy, { short: openCount > 1, allSecondary: true })}
+        ${openChannelActions(dist.channels, copy, pCopy, { short: openCount > 1, allSecondary: true, detailHref: e(game.href) })}
       </div>
     </div>
   </article>`;
@@ -103,7 +110,7 @@ function renderCard(game, copy, pCopy) {
 
 function renderRoadmap(items, copy, pCopy) {
   const activePlatforms = new Set();
-  for (const game of items) for (const ch of resolveGameDistribution(game).channels) if (ch.href) activePlatforms.add(ch.platform);
+  for (const game of items) for (const ch of resolveGameDistribution(game).channels) if (isChannelOpen(ch)) activePlatforms.add(ch.platform);
   const chips = ECOSYSTEM_PLATFORMS.map(platform => {
     const meta = platformMeta(platform);
     const active = activePlatforms.has(platform);
@@ -163,9 +170,16 @@ function renderChannels(channels, copy, pCopy) {
     const statusText = ch.status && pCopy.statuses[ch.status] ? pCopy.statuses[ch.status] : '';
     const unavailable = ch.status === 'closed' ? copy.closedAction : copy.comingSoonAction;
     const action = ch.href
-      ? `<a class="sc-button${ch.primary ? '' : ' sc-button-secondary'}" href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${e(c.cta)}${icon('external', 16)}</a>`
-      : `<span class="sc-game-channel-soon">${e(unavailable)}</span>`;
-    return `<article class="sc-game-channel sc-game-channel-${e(meta.tone)}${ch.href ? ' is-open' : ' is-closed'}" data-channel-id="${e(ch.id || ch.platform)}">
+      ? `<div class="sc-game-channel-action"><a class="sc-button${ch.primary ? '' : ' sc-button-secondary'}" href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${e(c.cta)}${icon('external', 16)}</a></div>`
+      : ch.qr
+        ? `<div class="sc-game-qr-box">
+            <a class="sc-game-qr-link" href="${e(ch.qr.url)}" target="_blank" rel="noopener" aria-label="${e(copy.wechatQrAlt)}">
+              <img class="sc-game-qr-img" src="${e(ch.qr.url)}" alt="${e(copy.wechatQrAlt + ' · ' + (ch.qr.searchName || ''))}" width="${ch.qr.width}" height="${ch.qr.height}" loading="lazy" decoding="async">
+            </a>
+            ${ch.qr.searchName ? `<div class="sc-game-qr-meta"><span>${e(copy.wechatSearchLabel)}</span><strong class="sc-game-search-name">${e(ch.qr.searchName)}</strong></div>` : ''}
+          </div>`
+        : `<div class="sc-game-channel-action"><span class="sc-game-channel-soon">${e(unavailable)}</span></div>`;
+    return `<article class="sc-game-channel sc-game-channel-${e(meta.tone)}${isChannelOpen(ch) ? ' is-open' : ' is-closed'}" id="sc-game-channel-${e(ch.platform)}" data-channel-id="${e(ch.id || ch.platform)}">
       <span class="sc-game-channel-icon">${icon(meta.icon, 26)}</span>
       <div class="sc-game-channel-body">
         <div class="sc-game-channel-head">
@@ -174,7 +188,7 @@ function renderChannels(channels, copy, pCopy) {
         </div>
         <h3>${e(c.title)}</h3>
         ${c.intro ? `<p>${e(c.intro)}</p>` : ''}
-        <div class="sc-game-channel-action">${action}</div>
+        ${action}
         ${c.steps ? `<p class="sc-game-channel-steps">${e(c.steps)}</p>` : ''}
       </div>
     </article>`;
@@ -232,9 +246,9 @@ function renderDetail(model, copy, pCopy) {
   const dist = resolveGameDistribution(game);
   const back = stationHref(model.locale, 'games');
   const badges = dist.channels.length ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>` : '';
-  const openChannels = dist.channels.filter(ch => ch.href);
+  const openChannels = dist.channels.filter(isChannelOpen);
   const heroActions = dist.channels.length
-    ? `<div class="sc-game-actions">${openChannels.length > 2 ? openChannelActions(openChannels.slice(0, 1), copy, pCopy) + `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : openChannelActions(openChannels, copy, pCopy) + (openChannels.length < dist.channels.length ? `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : '')}</div>`
+    ? `<div class="sc-game-actions">${openChannels.length > 3 ? openChannelActions(openChannels.slice(0, 1), copy, pCopy) + `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : openChannelActions(openChannels, copy, pCopy) + (openChannels.length < dist.channels.length ? `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : '')}</div>`
     : '';
   const hero = `<header class="sc-game-hero">
     <div class="sc-game-hero-body">
