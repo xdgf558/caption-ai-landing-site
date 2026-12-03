@@ -55,6 +55,15 @@ test('closed general indexing permits only Twitterbot share pages and images whe
   for(const closed of [{...env,STATION_MUSIC_SHARE_ENABLED:'false'},{...env,STATION_CONTENT_PUBLIC_ENABLED:'false'},{}])
     assert.equal(await stationRobotsResponse(request('/robots.txt'),closed).text(),'User-agent: *\nDisallow: /\n');
   assert.equal(await stationRobotsResponse(new Request('https://staging.example/robots.txt'),env).text(),'User-agent: *\nDisallow: /\n');
+  const withAppAds=await stationRobotsResponse(request('/robots.txt'),{...env,STATION_GAME_PAGES_ENABLED:'true'}).text();
+  for(const agent of ['Google-adstxt','Mediapartners-Google','AdsBot-Google','Googlebot']) {
+    assert.equal(robotsAllowed(withAppAds,agent,'/app-ads.txt'),true,agent);
+    assert.equal(robotsAllowed(withAppAds,agent,'/'),false,agent);
+    assert.equal(robotsAllowed(withAppAds,agent,'/games/cat-life-game/'),false,agent);
+    assert.equal(robotsAllowed(withAppAds,agent,'/music/share/tracks/a/'),false,agent);
+  }
+  assert.equal(robotsAllowed(withAppAds,'Twitterbot/1.0','/music/share/tracks/a/'),true);
+  assert.equal(robotsAllowed(withAppAds,'Twitterbot/1.0','/'),false);
 });
 
 test('enabled search indexing keeps its original complete wildcard policy', async () => {

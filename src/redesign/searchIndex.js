@@ -23,12 +23,16 @@ function urls(paths, origin) {
 }
 export function stationRobotsResponse(request, env) {
   const url = new URL(request.url), origin = searchOrigin(url), indexing = searchIndexing(url, env);
-  // Share previews can be fetched while general search indexing stays closed.
+  // Share previews and app-ads.txt verification can be fetched while general search indexing stays closed.
   // A specific agent group does not inherit the wildcard group's disallow.
-  const sharePreview = !indexing && url.origin === 'https://wwwstationcat.org' &&
-    env.STATION_MUSIC_SHARE_ENABLED === 'true' && [true, 'true'].includes(env.STATION_CONTENT_PUBLIC_ENABLED);
+  const prodPublic = !indexing && url.origin === 'https://wwwstationcat.org' &&
+    [true, 'true'].includes(env.STATION_CONTENT_PUBLIC_ENABLED);
+  const sharePreview = prodPublic && env.STATION_MUSIC_SHARE_ENABLED === 'true';
+  const appAds = prodPublic && env.STATION_GAME_PAGES_ENABLED === 'true';
   const previewRules = sharePreview ? 'User-agent: Twitterbot\nAllow: /music/share/\nDisallow: /\n\n' : '';
-  const generalRules = indexing ? `User-agent: *\nDisallow: /api/\nDisallow: /admin/\nDisallow: /admin-v2/\nDisallow: /music/site-shell/\nSitemap: ${origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n';
+  const generalRules = indexing
+    ? `User-agent: *\nDisallow: /api/\nDisallow: /admin/\nDisallow: /admin-v2/\nDisallow: /music/site-shell/\nSitemap: ${origin}/sitemap.xml\n`
+    : (appAds ? 'User-agent: *\nAllow: /app-ads.txt\nDisallow: /\n' : 'User-agent: *\nDisallow: /\n');
   return reply(request, previewRules + generalRules, 'text/plain', indexing);
 }
 export async function handleStationSearch(request, env, { clock = Date.now, deadlineMs = 10000 } = {}) {
