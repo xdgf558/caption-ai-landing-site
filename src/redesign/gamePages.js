@@ -5,6 +5,7 @@ import { contentBase, slug } from './publicValidation.js';
 import { readMusicResponse } from './musicResponse.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 import { gameCopy } from './gameCopy.js';
+import { resolveGameCopy } from './gamePlatforms.js';
 import { renderGamePage } from './gameRender.js';
 import { eventPageConfiguration } from './analyticsModel.js';
 const locales = { en: 'en', 'zh-hant': 'zh-Hant' };
@@ -29,7 +30,8 @@ async function template(request, env, model, status) {
   if (!html.includes('data-sc-game-page')) throw new Error('MISSING_SHELL');
   if (request.method === 'HEAD') return new Response(null, { status, headers });
   const url = new URL(request.url), origin = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ? url.origin : 'https://wwwstationcat.org';
-  const copy = gameCopy[model.locale], title = model.game?.title || copy.title, description = model.game?.summary || copy.intro;
+  const copy = gameCopy[model.locale], meta = model.game ? resolveGameCopy(model.game, model.locale) : null;
+  const title = meta?.title || copy.title, description = meta?.summary || copy.intro;
   const path = model.game?.href || stationHref(model.locale, 'games');
   const metadata = `<title>${e(title)} | Station Cat</title><meta name="description" content="${e(description)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${e(origin + path)}">`;
   return new HTMLRewriter()

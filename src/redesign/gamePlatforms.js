@@ -7,21 +7,31 @@ export const GAME_PLATFORMS = {
   android: { icon: 'mobile', tone: 'android' },
 };
 
-export const ECOSYSTEM_PLATFORMS = ['macos', 'ios', 'wechat', 'steam'];
+export const ECOSYSTEM_PLATFORMS = ['ios', 'macos', 'wechat', 'steam'];
 
 // Flip to true once the Mac TestFlight public link in App Store Connect is
 // actively accepting new testers.
 export const MAC_TESTFLIGHT_OPEN = true;
 export const MAC_TESTFLIGHT_URL = 'https://testflight.apple.com/join/vxUY5pqR';
-export const IOS_TESTFLIGHT_URL = 'https://testflight.apple.com/join/UV4nkZnA';
+export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
+
+const iosChannel = {
+  id: 'ios-appstore',
+  platform: 'ios',
+  channel: 'App Store',
+  status: 'new',
+  primary: true,
+  href: IOS_APP_STORE_URL,
+  copyKey: 'catLifeIosAppStore',
+};
 
 const macChannel = MAC_TESTFLIGHT_OPEN
   ? {
       id: 'macos-testflight',
       platform: 'macos',
       channel: 'TestFlight',
-      status: 'new',
-      primary: true,
+      status: 'beta',
+      primary: false,
       href: MAC_TESTFLIGHT_URL,
       copyKey: 'catLifeMac',
     }
@@ -34,16 +44,6 @@ const macChannel = MAC_TESTFLIGHT_OPEN
       href: null,
       copyKey: 'catLifeMacPending',
     };
-
-const iosChannel = {
-  id: 'ios-testflight',
-  platform: 'ios',
-  channel: 'TestFlight',
-  status: 'beta',
-  primary: !MAC_TESTFLIGHT_OPEN,
-  href: IOS_TESTFLIGHT_URL,
-  copyKey: 'catLifeIos',
-};
 
 // Extensible per-game release channels for the frontend layout.
 // Note: Content Admin publishing validation still expects browser runtime fields
@@ -73,6 +73,16 @@ export const GAMES_HUB_ART = {
 export const GAME_RELEASES = {
   'cat-life-game': {
     webRetired: true,
+    copy: {
+      'zh-Hant': {
+        title: '養貓日記本 · 小橘與雪球',
+        summary: '一款溫暖治癒的單機離線養貓與手作合成遊戲。免費無廣告、無需登入，陪橘貓「小橘」與白貓「雪球」在四間暖陽小屋裡合成手作、佈置房間，用 36 張拍立得記錄每一天。',
+      },
+      en: {
+        title: 'Cat Diary · Marmalade',
+        summary: 'A cozy offline cat-care and craft-merge game — free to play with zero ads and no sign-in. Spend unhurried days with Marmalade and Snowball across four sunlit rooms and 36 Polaroid memories.',
+      },
+    },
     // Key art and feature sprites are promotional CG illustrations from the
     // native game's art set; they intentionally replace device screenshots.
     art: {
@@ -80,14 +90,23 @@ export const GAME_RELEASES = {
       panorama: GAMES_HUB_ART.panorama,
     },
     features: [
+      { key: 'work', image: ART + 'feature-work.webp', width: 400, height: 492 },
       { key: 'care', image: ART + 'feature-care.webp', width: 480, height: 378 },
       { key: 'home', image: ART + 'feature-home.webp', width: 400, height: 416 },
-      { key: 'work', image: ART + 'feature-work.webp', width: 400, height: 492 },
       { key: 'town', image: ART + 'feature-town.webp', width: 400, height: 470 },
     ],
-    channels: MAC_TESTFLIGHT_OPEN ? [macChannel, iosChannel, wechatChannel] : [iosChannel, macChannel, wechatChannel],
+    channels: [iosChannel, macChannel, wechatChannel],
   },
 };
+
+export function resolveGameCopy(game, locale) {
+  const release = game?.slug ? GAME_RELEASES[game.slug] : null;
+  const localized = release?.copy?.[locale] || release?.copy?.['zh-Hant'];
+  return {
+    title: localized?.title || game?.title || '',
+    summary: localized?.summary || game?.summary || '',
+  };
+}
 
 export function resolveGameDistribution(game) {
   const release = game?.slug ? GAME_RELEASES[game.slug] : null;

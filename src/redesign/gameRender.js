@@ -1,6 +1,6 @@
 import { gameCopy, gamePlatformCopy, gameFeatureCopy } from './gameCopy.js';
 import { gameHostCopy } from './gameHostCopy.js';
-import { GAME_PLATFORMS, ECOSYSTEM_PLATFORMS, GAMES_HUB_ART, resolveGameDistribution } from './gamePlatforms.js';
+import { GAME_PLATFORMS, ECOSYSTEM_PLATFORMS, GAMES_HUB_ART, resolveGameCopy, resolveGameDistribution } from './gamePlatforms.js';
 import { stationHref } from './routes.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 
@@ -50,7 +50,7 @@ function artImage(art, alt, { className = '', eager = false, sizes = '(max-width
 function featureChips(features, locale) {
   const fCopy = gameFeatureCopy[locale] || gameFeatureCopy['zh-Hant'];
   if (!features.length) return '';
-  return `<ul class="sc-game-chips">${features.map(f => fCopy[f.key] ? `<li><span class="sc-game-chip-art"><img src="${e(f.image)}" alt="" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></span>${e(fCopy[f.key].title)}</li>` : '').join('')}</ul>`;
+  return `<ul class="sc-game-chips">${features.map(f => fCopy[f.key] ? `<li><span class="sc-game-chip-art"><img src="${e(f.image)}" alt="" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></span>${e(fCopy[f.key].chip || fCopy[f.key].title)}</li>` : '').join('')}</ul>`;
 }
 
 function openChannelActions(channels, copy, pCopy, { short = false, allSecondary = false, detailHref = '' } = {}) {
@@ -73,16 +73,17 @@ function openChannelActions(channels, copy, pCopy, { short = false, allSecondary
 
 function renderSpotlight(game, copy, pCopy, locale) {
   const dist = resolveGameDistribution(game);
+  const meta = resolveGameCopy(game, locale);
   const badges = dist.channels.length
     ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>`
     : `<div class="sc-game-devices">${devicePills(game, copy)}</div>`;
   const openCount = dist.channels.filter(isChannelOpen).length;
   return `<article class="sc-game-spotlight" data-game-slug="${e(game.slug || '')}">
-    <a class="sc-game-spotlight-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, game.title + ' · ' + copy.artAlt, { eager: true })}</a>
+    <a class="sc-game-spotlight-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { eager: true })}</a>
     <div class="sc-game-spotlight-body">
       ${badges}
-      <h2><a href="${e(game.href)}">${e(game.title)}</a></h2>
-      <p class="sc-game-lede">${e(game.summary)}</p>
+      <h2><a href="${e(game.href)}">${e(meta.title)}</a></h2>
+      <p class="sc-game-lede">${e(meta.summary)}</p>
       ${featureChips(dist.features, locale)}
       <div class="sc-game-actions">
         <a class="sc-button" href="${e(game.href)}">${copy.detail}${icon('arrow', 18)}</a>
@@ -92,17 +93,18 @@ function renderSpotlight(game, copy, pCopy, locale) {
   </article>`;
 }
 
-function renderCard(game, copy, pCopy) {
+function renderCard(game, copy, pCopy, locale) {
   const dist = resolveGameDistribution(game);
+  const meta = resolveGameCopy(game, locale);
   const badges = dist.channels.length
     ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>`
     : `<div class="sc-game-devices">${devicePills(game, copy)}</div>`;
   return `<article class="sc-game-card" data-game-slug="${e(game.slug || '')}">
-    <a class="sc-game-card-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, game.title + ' · ' + copy.artAlt, { sizes: '(max-width: 900px) 100vw, 33vw' })}</a>
+    <a class="sc-game-card-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { sizes: '(max-width: 900px) 100vw, 33vw' })}</a>
     <div class="sc-game-card-body">
       ${badges}
-      <h3><a href="${e(game.href)}">${e(game.title)}</a></h3>
-      <p>${e(game.summary)}</p>
+      <h3><a href="${e(game.href)}">${e(meta.title)}</a></h3>
+      <p>${e(meta.summary)}</p>
       <a class="sc-game-text-link" href="${e(game.href)}">${copy.detail}${icon('arrow', 16)}</a>
     </div>
   </article>`;
@@ -141,7 +143,7 @@ function renderCatalog(model, copy, pCopy) {
       ${items.length ? `<span class="sc-game-count">${e(copy.count(items.length))}</span>` : ''}
     </header>
     ${featured ? renderSpotlight(featured, copy, pCopy, model.locale) : `<p class="sc-game-empty">${copy.empty}</p>`}
-    ${rest.length ? `<h2 class="sc-game-section-title">${copy.moreTitles}</h2><div class="sc-game-grid">${rest.map(game => renderCard(game, copy, pCopy)).join('')}</div>` : ''}
+    ${rest.length ? `<h2 class="sc-game-section-title">${copy.moreTitles}</h2><div class="sc-game-grid">${rest.map(game => renderCard(game, copy, pCopy, model.locale)).join('')}</div>` : ''}
     ${model.nextCursor ? `<a class="sc-button sc-button-secondary sc-game-more" href="${back}?cursor=${encodeURIComponent(model.nextCursor)}">${copy.next}</a>` : ''}
     ${renderRoadmap(items, copy, pCopy)}
   </section>`;
@@ -244,6 +246,7 @@ function renderLegacyDetail(game, dist, copy, locale) {
 function renderDetail(model, copy, pCopy) {
   const game = model.game;
   const dist = resolveGameDistribution(game);
+  const meta = resolveGameCopy(game, model.locale);
   const back = stationHref(model.locale, 'games');
   const badges = dist.channels.length ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>` : '';
   const openChannels = dist.channels.filter(isChannelOpen);
@@ -253,12 +256,12 @@ function renderDetail(model, copy, pCopy) {
   const hero = `<header class="sc-game-hero">
     <div class="sc-game-hero-body">
       <p class="sc-game-kicker">${copy.kicker}</p>
-      <h1 class="sc-heading">${e(game.title)}</h1>
-      <p class="sc-game-lede">${e(game.summary)}</p>
+      <h1 class="sc-heading">${e(meta.title)}</h1>
+      <p class="sc-game-lede">${e(meta.summary)}</p>
       ${badges}
       ${heroActions}
     </div>
-    <div class="sc-game-hero-art">${artImage(dist.keyArt, game.title + ' · ' + copy.artAlt, { eager: true })}</div>
+    <div class="sc-game-hero-art">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { eager: true })}</div>
   </header>`;
 
   const body = dist.webRetired
