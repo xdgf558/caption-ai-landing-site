@@ -71,6 +71,7 @@ import { handleStationRouteMigration } from './redesign/routeMigrations.js';
 import { legacyContentClosed, closedLegacyCheckout, legacyContentGone } from './redesign/legacyClosure.js';
 import { applyMigrationMetadata } from './redesign/searchMetadata.js';
 import { handleStationGamePage } from './redesign/gamePages.js';
+import { handleCatDiaryVisit } from './redesign/catDiaryVisit.js';
 import { handleStationGameRuntime } from './redesign/gameRuntime.js';
 import { handleStationMemberPage } from './redesign/memberPages.js';
 import { privateReaderRequest } from './redesign/memberPrivacy.js';
@@ -22938,6 +22939,8 @@ export default {
     if (stationMemberPage) return stationMemberPage;
     const stationGameRuntime = await handleStationGameRuntime(request, env);
     if (stationGameRuntime) return stationGameRuntime;
+    const catDiaryVisit = handleCatDiaryVisit(request);
+    if (catDiaryVisit) return catDiaryVisit;
     const stationGamePage = await handleStationGamePage(request, env);
     if (stationGamePage) return stationGamePage;
 

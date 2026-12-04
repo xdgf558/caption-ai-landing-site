@@ -67,6 +67,8 @@ run_worker_first = [
   "/devlog/*",
   "/works",
   "/works/*",
+  "/visit",
+  "/visit/*",
 ]
 
 [ai]

@@ -9,7 +9,7 @@ import { NONPRODUCTION_DATABASE_IDS } from '../src/mobile/environment.js';
 export const productionRoot = fileURLToPath(new URL('../', import.meta.url));
 // Re-review the complete production baseline if it changes; never silently
 // inherit a changed Access boundary, routes, bindings, build, env or cron.
-const sourceDigest = 'f07e5c66f09c809acd53f6e6de223ba8ea01f03c0fed261c4733085b0edabad2';
+const sourceDigest = '457c2c522533bad51b2b8403b41d34738548c834f98ad61e865c84a464c08f7c';
 const productionAccount = '3f5394e0ef5a531c63c0ceaa74262e0d';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const stagingDatabases = NONPRODUCTION_DATABASE_IDS;

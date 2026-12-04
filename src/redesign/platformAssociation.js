@@ -2,6 +2,7 @@
 // webcredentials. Enabling it requires a separate reviewed deployment.
 export const platformAppLinkProfile = 'station-cat-music-platform-links-v1';
 export const platformAppID = '2AM5S7BM2N.org.stationcat.music';
+export const catDiaryAppID = '2AM5S7BM2N.com.stationcat.catlife.native';
 const origin = 'https://wwwstationcat.org';
 const prefixes = ['', '/zh-hant', '/zh-hans', '/en', '/ja'];
 export function platformAssociation(request, env) {
@@ -26,8 +27,21 @@ export function platformAssociation(request, env) {
       ];
     })
   ];
+  const catDiaryComponents = [
+    { '#': '?*', exclude: true },
+    { '/': '*%*', exclude: true },
+    { '/': '/visit', '?': { v: '1' } },
+    { '/': '/visit/', '?': { v: '1' } }
+  ];
   // AASA handles delivery only; the app additionally validates slug, UUID,
   // exact origin, duplicate/unknown queries, UTM lengths and encoded aliases.
-  const body = JSON.stringify({ applinks: { details: [{ appIDs: [platformAppID], components }] } });
+  const body = JSON.stringify({
+    applinks: {
+      details: [
+        { appIDs: [platformAppID], components },
+        { appIDs: [catDiaryAppID], components: catDiaryComponents }
+      ]
+    }
+  });
   return new Response(request.method === 'HEAD' ? null : body, { headers: { ...headers, 'Content-Type': 'application/json' } });
 }
