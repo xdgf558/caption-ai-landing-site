@@ -31,7 +31,7 @@ const COPY = {
     downloadAppStore: '前往 App Store 免费下载',
     learnMore: '查看游戏介绍',
     learnMoreHref: '/zh-hant/games/cat-life-game/',
-    privacyNote: '无账号登录 · 本地存档 · 串门链接仅含家具布局与进度数字，不含任何个人信息',
+    privacyNote: '无账号登录 · 本地存档 · 串门链接含家具布局、进度数字与随机串门编号（用于识别自己的卡片与回信）；回信另含收件编号与预设问候编号，不含任何个人信息',
     rooms: { l: '客厅', b: '卧室', e: '玄关', y: '阳台' },
     replies: [
       '小橘好可爱，摸摸！',
@@ -64,7 +64,7 @@ const COPY = {
     downloadAppStore: '前往 App Store 免費下載',
     learnMore: '查看遊戲介紹',
     learnMoreHref: '/games/cat-life-game/',
-    privacyNote: '免帳號登入 · 本機存檔 · 串門連結僅含家具佈局與進度數字，不含任何個人資訊',
+    privacyNote: '免帳號登入 · 本機存檔 · 串門連結含家具佈局、進度數字與隨機串門編號（用於識別自己的卡片與回信）；回信另含收件編號與預設問候編號，不含任何個人資訊',
     rooms: { l: '客廳', b: '臥室', e: '玄關', y: '陽台' },
     replies: [
       '小橘好可愛，摸摸！',
@@ -97,7 +97,7 @@ const COPY = {
     downloadAppStore: 'Download Free on the App Store',
     learnMore: 'Explore Cat Diary',
     learnMoreHref: '/en/games/cat-life-game/',
-    privacyNote: 'No account required · Local saves · Visit links contain only decor bitmasks and progress numbers',
+    privacyNote: 'No account required · Local saves · Visit links include decor layout, progress numbers, and a random visit ID (to recognize your own card and replies); replies add the recipient ID and preset greeting number, with no personal data',
     rooms: { l: 'Living Room', b: 'Bedroom', e: 'Entrance', y: 'Balcony' },
     replies: [
       'Marmalade is adorable—gentle pets!',
@@ -256,18 +256,41 @@ export function parseCatDiaryVisit(searchParams) {
   };
 }
 
+function parseLanguageQuality(parts) {
+  let q = 1;
+  for (let i = 1; i < parts.length; i++) {
+    const param = parts[i].trim();
+    if (!param) continue;
+    const eq = param.indexOf('=');
+    if (eq === -1) continue;
+    const name = param.slice(0, eq).trim().toLowerCase();
+    if (name !== 'q') continue;
+    const val = param.slice(eq + 1).trim();
+    if (!/^(?:0(?:\.[0-9]{1,3})?|1(?:\.0{1,3})?)$/.test(val)) return 0;
+    q = Number(val);
+  }
+  return q;
+}
+
 export function resolveCatDiaryVisitLocale(searchParams, acceptLanguage = '') {
   const explicit = searchParams.get('lang')?.trim().toLowerCase();
   if (explicit === 'en') return 'en';
   if (explicit === 'zh-hant' || explicit === 'zh-tw' || explicit === 'zh-hk') return 'zh-Hant';
   if (explicit === 'zh-hans' || explicit === 'zh-cn' || explicit === 'zh') return 'zh-Hans';
 
-  const entries = String(acceptLanguage).split(',');
-  for (const raw of entries) {
-    const tag = raw.split(';')[0].trim().toLowerCase().replaceAll('_', '-');
-    if (!tag) continue;
-    if (tag.startsWith('en')) return 'en';
-    if (tag.startsWith('zh')) {
+  const weighted = String(acceptLanguage)
+    .split(',')
+    .map((raw, idx) => {
+      const parts = raw.split(';');
+      const tag = parts[0].trim().toLowerCase().replaceAll('_', '-');
+      return { tag, q: parseLanguageQuality(parts), idx };
+    })
+    .filter(item => item.tag && item.q > 0)
+    .sort((a, b) => (b.q - a.q) || (a.idx - b.idx));
+
+  for (const { tag } of weighted) {
+    if (tag === 'en' || tag.startsWith('en-')) return 'en';
+    if (tag === 'zh' || tag.startsWith('zh-')) {
       if (tag.includes('hant') || tag.includes('-tw') || tag.includes('-hk') || tag.includes('-mo')) {
         return 'zh-Hant';
       }

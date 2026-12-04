@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { productionAssociation, productionAssociationPath } from '../src/mobile/productionAssociation.js';
 import { platformAppLinkProfile, platformAppID, catDiaryAppID } from '../src/redesign/platformAssociation.js';
-import { parseCatDiaryVisit, handleCatDiaryVisit } from '../src/redesign/catDiaryVisit.js';
+import { parseCatDiaryVisit, handleCatDiaryVisit, resolveCatDiaryVisitLocale } from '../src/redesign/catDiaryVisit.js';
 import { migrationServicePath } from '../src/redesign/routeMigrationPaths.js';
 
 const origin = 'https://wwwstationcat.org';
@@ -122,4 +122,23 @@ test('handleCatDiaryVisit renders localized HTML, WeChat guidance, zero scripts,
   assert.equal(headRes.status, 200);
   assert.equal(await headRes.text(), '');
   assert.equal(handleCatDiaryVisit(new Request(origin + '/games/')), null);
+});
+
+test('resolveCatDiaryVisitLocale honors Accept-Language q weights, q=0 exclusions, and privacy disclosure', async () => {
+  const emptyParams = new URLSearchParams();
+  assert.equal(resolveCatDiaryVisitLocale(emptyParams, 'en;q=0, zh-TW;q=0.9'), 'zh-Hant');
+  assert.equal(resolveCatDiaryVisitLocale(emptyParams, 'en;q=0.3, zh-Hant;q=0.9'), 'zh-Hant');
+  assert.equal(resolveCatDiaryVisitLocale(emptyParams, 'fr-FR, en;q=0.7, zh-CN;q=0.8'), 'zh-Hans');
+  assert.equal(resolveCatDiaryVisitLocale(emptyParams, 'en;q=0, fr;q=0.8'), 'zh-Hans');
+  assert.equal(resolveCatDiaryVisitLocale(emptyParams, 'zh-CN;q=0.5, en-US;q=0.9'), 'en');
+  assert.equal(resolveCatDiaryVisitLocale(new URLSearchParams('lang=en'), 'zh-TW;q=1.0'), 'en');
+
+  for (const [lang, expectedPattern] of [
+    ['zh-Hans', /随机串门编号.*收件编号与预设问候编号/],
+    ['zh-Hant', /隨機串門編號.*收件編號與預設問候編號/],
+    ['en', /random visit ID.*recipient ID and preset greeting number/]
+  ]) {
+    const res = handleCatDiaryVisit(new Request(`${origin}/visit?v=1&t=h&k=a1b2c3d4&rm=l&lv=5&p=12&lang=${lang}`));
+    assert.match(await res.text(), expectedPattern, lang);
+  }
 });
