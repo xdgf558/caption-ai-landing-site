@@ -44,7 +44,7 @@ export function migrationServicePath(path) {
   // These are namespaces, not a method/permission grant. Their actual handlers
   // continue to decide status, credentials and supported operations.
   if (/^\/(?:api|admin|admin-v2|auth|downloads|_astro|images|assets|fonts)(?:\/|$)/.test(path) || path === '/.well-known/apple-app-site-association') return true;
-  if (/^\/games\/cat-life(?:\/|$)/.test(path)) return true;
+  if (/^\/games\/cat-life(?:\/|$)/.test(path) || /^\/visit(?:\/|$)/.test(path)) return true;
   const { segments: s } = routeParts(path);
   if (['library', 'account', 'points', 'privacy', 'terms', 'support', 'android', 'download'].includes(s[0])) return true;
   if (s[0] === 'apps' && s.length >= 3 && ['download', 'privacy', 'terms', 'support', 'android'].includes(s[2])) return true;
