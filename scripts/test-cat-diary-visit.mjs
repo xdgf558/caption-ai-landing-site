@@ -142,3 +142,62 @@ test('resolveCatDiaryVisitLocale honors Accept-Language q weights, q=0 exclusion
     assert.match(await res.text(), expectedPattern, lang);
   }
 });
+
+test('parseCatDiaryVisit and handleCatDiaryVisit preserve v1.3 loft xrm, rf, and rn params', async () => {
+  const loftVisit = parseCatDiaryVisit('v=1&t=h&k=a1b2c3d4&rm=l&xrm=t&xq=1&r=1&rf=5&rn=11231&lv=9&p=24');
+  assert.ok(loftVisit);
+  assert.equal(loftVisit.room, 't');
+  assert.equal(loftVisit.loftRenovation, '11231');
+  // r=1 (bit 0) + rf=5 (bits 0, 2) -> 2 unique items
+  assert.equal(loftVisit.furnitureCount, 2);
+  assert.equal(
+    loftVisit.customSchemeHref,
+    'catlife://visit?v=1&t=h&k=a1b2c3d4&rm=l&xrm=t&xq=1&r=1&rf=5&rn=11231&lv=9&p=24'
+  );
+
+  // All-zero rn=00000 is valid and canonicalized away; loft-only rf without r is preserved.
+  const minimalLoft = parseCatDiaryVisit('v=1&t=h&k=a1b2c3d4&rm=l&xrm=t&rf=4&rn=00000&lv=9&p=10');
+  assert.ok(minimalLoft);
+  assert.equal(minimalLoft.loftRenovation, null);
+  assert.equal(minimalLoft.furnitureCount, 1);
+  assert.equal(
+    minimalLoft.customSchemeHref,
+    'catlife://visit?v=1&t=h&k=a1b2c3d4&rm=l&xrm=t&rf=4&lv=9&p=10'
+  );
+
+  for (const badLoft of [
+    'v=1&t=h&k=a1b2c3d4&rm=l&xrm=z&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&xrm=t&xrm=t&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&rf=<script>&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&rf=1&rf=2&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&rn=21111&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&rn=14111&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&rn=1111&lv=9&p=10',
+    'v=1&t=h&k=a1b2c3d4&rm=l&rn=11231&rn=11231&lv=9&p=10'
+  ]) {
+    assert.equal(parseCatDiaryVisit(badLoft), null, badLoft);
+  }
+
+  for (const [lang, expectedRoom] of [
+    ['zh-Hans', '小阁楼'],
+    ['zh-Hant', '小閣樓'],
+    ['en', 'Attic Loft']
+  ]) {
+    const res = handleCatDiaryVisit(new Request(
+      `${origin}/visit?v=1&t=h&k=a1b2c3d4&rm=l&xrm=t&rf=4&rn=11231&lv=9&p=24&lang=${lang}`
+    ));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.match(html, new RegExp(expectedRoom), lang);
+    assert.match(
+      html,
+      /href="catlife:\/\/visit\?v=1&amp;t=h&amp;k=a1b2c3d4&amp;rm=l&amp;xrm=t&amp;rf=4&amp;rn=11231&amp;lv=9&amp;p=24"/,
+      lang
+    );
+    assert.match(
+      html,
+      /href="\/visit\?v=1&amp;t=h&amp;k=a1b2c3d4&amp;rm=l&amp;xrm=t&amp;rf=4&amp;rn=11231&amp;lv=9&amp;p=24&amp;lang=en"/,
+      lang
+    );
+  }
+});
