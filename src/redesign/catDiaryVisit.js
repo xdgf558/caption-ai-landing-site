@@ -32,7 +32,7 @@ const COPY = {
     learnMore: '查看游戏介绍',
     learnMoreHref: '/zh-hant/games/cat-life-game/',
     privacyNote: '无账号登录 · 本地存档 · 串门链接含家具布局、进度数字与随机串门编号（用于识别自己的卡片与回信）；回信另含收件编号与预设问候编号，不含任何个人信息',
-    rooms: { l: '客厅', b: '卧室', e: '玄关', y: '阳台' },
+    rooms: { l: '客厅', b: '卧室', e: '玄关', y: '阳台', t: '小阁楼' },
     replies: [
       '小橘好可爱，摸摸！',
       '你家布置得真舒服',
@@ -65,7 +65,7 @@ const COPY = {
     learnMore: '查看遊戲介紹',
     learnMoreHref: '/games/cat-life-game/',
     privacyNote: '免帳號登入 · 本機存檔 · 串門連結含家具佈局、進度數字與隨機串門編號（用於識別自己的卡片與回信）；回信另含收件編號與預設問候編號，不含任何個人資訊',
-    rooms: { l: '客廳', b: '臥室', e: '玄關', y: '陽台' },
+    rooms: { l: '客廳', b: '臥室', e: '玄關', y: '陽台', t: '小閣樓' },
     replies: [
       '小橘好可愛，摸摸！',
       '你家佈置得真舒服',
@@ -98,7 +98,7 @@ const COPY = {
     learnMore: 'Explore Cat Diary',
     learnMoreHref: '/en/games/cat-life-game/',
     privacyNote: 'No account required · Local saves · Visit links include decor layout, progress numbers, and a random visit ID (to recognize your own card and replies); replies add the recipient ID and preset greeting number, with no personal data',
-    rooms: { l: 'Living Room', b: 'Bedroom', e: 'Entrance', y: 'Balcony' },
+    rooms: { l: 'Living Room', b: 'Bedroom', e: 'Entrance', y: 'Balcony', t: 'Attic Loft' },
     replies: [
       'Marmalade is adorable—gentle pets!',
       'Your room feels so warm and cozy',
@@ -108,7 +108,7 @@ const COPY = {
   }
 };
 
-const RESERVED_KEYS = new Set(['v', 't', 'k', 'to', 'm', 'rm', 'sk', 'xq', 'r', 'f', 'lv', 'p']);
+const RESERVED_KEYS = new Set(['v', 't', 'k', 'to', 'm', 'rm', 'xrm', 'sk', 'xq', 'r', 'rf', 'rn', 'f', 'lv', 'p']);
 const RESPONSE_HEADERS = {
   'Content-Type': 'text/html; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -168,6 +168,14 @@ export function parseCatDiaryVisit(searchParams) {
   if (typeof dict.k !== 'string' || !/^[0-9a-z]{8}$/.test(dict.k)) return null;
   if (typeof dict.rm !== 'string' || !/^[lbey]$/.test(dict.rm)) return null;
 
+  let displayRoom = dict.rm;
+  let hasLoftRoom = false;
+  if (dict.xrm !== undefined) {
+    if (dict.xrm !== 't') return null;
+    hasLoftRoom = true;
+    displayRoom = 't';
+  }
+
   const rawLv = parseStrictInt(dict.lv);
   const rawPhotos = parseStrictInt(dict.p);
   if (rawLv === null || rawPhotos === null) return null;
@@ -187,6 +195,7 @@ export function parseCatDiaryVisit(searchParams) {
 
   const seenBits = new Set();
   const canonicalRoomMasks = [];
+  let canonicalLegacyMask = null;
   if (dict.r !== undefined && dict.r !== '') {
     const parts = dict.r.split('-');
     if (parts.length > 4) return null;
@@ -203,7 +212,30 @@ export function parseCatDiaryVisit(searchParams) {
   } else if (dict.f !== undefined && dict.f !== '') {
     const mask = parseBase36Low64Bits(dict.f);
     if (mask === null) return null;
-    collectKnownBits(mask, seenBits);
+    const knownMask = mask & ((1n << BigInt(FURNITURE_COUNT)) - 1n);
+    if (knownMask > 0n) {
+      canonicalLegacyMask = knownMask;
+      collectKnownBits(knownMask, seenBits);
+    }
+  }
+
+  let canonicalLoftMask = null;
+  if (dict.rf !== undefined && dict.rf !== '') {
+    const mask = parseBase36Low64Bits(dict.rf);
+    if (mask === null) return null;
+    const knownMask = mask & ((1n << BigInt(FURNITURE_COUNT)) - 1n);
+    if (knownMask > 0n) {
+      canonicalLoftMask = knownMask;
+      collectKnownBits(knownMask, seenBits);
+    }
+  }
+
+  let loftRenovation = null;
+  if (dict.rn !== undefined && dict.rn !== '') {
+    if (!/^[01][0-3]{4}$/.test(dict.rn)) return null;
+    if (dict.rn !== '00000') {
+      loftRenovation = dict.rn;
+    }
   }
 
   let to = null;
@@ -228,15 +260,16 @@ export function parseCatDiaryVisit(searchParams) {
     canonicalPairs.push(['to', to], ['m', String(messageIndex)]);
   }
   canonicalPairs.push(['rm', dict.rm]);
+  if (hasLoftRoom) canonicalPairs.push(['xrm', 't']);
   if (skinIndex > 0) canonicalPairs.push(['sk', String(skinIndex)]);
   if (hasXueqiu) canonicalPairs.push(['xq', '1']);
   if (canonicalRoomMasks.length > 0) {
     canonicalPairs.push(['r', canonicalRoomMasks.map(m => m.toString(36)).join('-')]);
-  } else if (dict.f !== undefined && dict.f !== '' && seenBits.size > 0) {
-    let fMask = 0n;
-    for (const b of seenBits) fMask |= (1n << BigInt(b));
-    canonicalPairs.push(['f', fMask.toString(36)]);
+  } else if (canonicalLegacyMask !== null) {
+    canonicalPairs.push(['f', canonicalLegacyMask.toString(36)]);
   }
+  if (canonicalLoftMask !== null) canonicalPairs.push(['rf', canonicalLoftMask.toString(36)]);
+  if (loftRenovation !== null) canonicalPairs.push(['rn', loftRenovation]);
   canonicalPairs.push(['lv', String(level)], ['p', String(photos)]);
   const canonicalQuery = canonicalPairs.map(([k, v]) => `${k}=${v}`).join('&');
 
@@ -245,10 +278,11 @@ export function parseCatDiaryVisit(searchParams) {
     from: dict.k,
     to,
     messageIndex,
-    room: dict.rm,
+    room: displayRoom,
     skinIndex,
     hasXueqiu,
     furnitureCount: seenBits.size,
+    loftRenovation,
     level,
     photos,
     canonicalQuery,
