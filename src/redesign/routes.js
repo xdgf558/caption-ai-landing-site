@@ -29,6 +29,8 @@ export function stationHref(locale, section, search = '', { brandRoutes = false 
   return `${localePrefixes[locale]}/`;
 }
 
+export const catDiaryMacHref = locale => stationHref(locale, 'games') + 'cat-life-game/mac/';
+
 function logicalPath(pathname) {
   return pathname.replace(/^\/(?:en|zh-hant)(?=\/|$)/, '') || '/';
 }
@@ -56,6 +58,7 @@ export function stationLanguageHref(locale, pathname, search = '', context = {})
     return `${localePrefixes[locale]}${path.replace(/\/?$/, '/')}${query ? `?${query}` : ''}`;
   }
   if (isMusicPagePath(pathname)) return musicPageHref(locale, search);
+  if (/^\/games\/cat-life-game\/mac\/?$/.test(path)) return catDiaryMacHref(locale);
   if (/^\/games(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?\/?$/.test(path)) {
     return `${localePrefixes[locale]}${path.replace(/\/?$/, '/')}`;
   }

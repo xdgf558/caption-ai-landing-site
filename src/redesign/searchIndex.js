@@ -1,6 +1,6 @@
 import { checkedContentRuntime, sitemapBoundaries, sitemapRecords, requestDeadline } from './publicStore.js';
 import { projectTrack, projectGame } from './publicContent.js';
-import { stationLocales } from './routes.js';
+import { stationLocales, catDiaryMacHref } from './routes.js';
 import { brandHref } from './routeMigrationPaths.js';
 import { searchOrigin, searchIndexing } from './searchMetadata.js';
 import { checkMusicRateLimit } from '../music/rateLimits.js';
@@ -80,6 +80,7 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
   for (const row of rows) {
     const value = await (kind === 'tracks' ? projectTrack(runtime, row, options) : projectGame(runtime, row, options));
     if (value) paths.push(stationLocales.map(lang => [lang, localizedPath(lang, kind === 'tracks' ? 'music/tracks' : 'games', value.dto.slug)]));
+    if (kind === 'games' && value?.dto.slug === 'cat-life-game') paths.push(stationLocales.map(lang => [lang, catDiaryMacHref(lang)]));
   }
   return reply(request, urls(paths, origin), 'application/xml', indexing);
 }
