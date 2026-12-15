@@ -1,7 +1,8 @@
 import { gameCopy, gamePlatformCopy, gameFeatureCopy } from './gameCopy.js';
 import { gameHostCopy } from './gameHostCopy.js';
 import { GAME_PLATFORMS, ECOSYSTEM_PLATFORMS, GAMES_HUB_ART, resolveGameCopy, resolveGameDistribution } from './gamePlatforms.js';
-import { stationHref } from './routes.js';
+import { renderCatDiaryMac } from './catDiaryMac.js';
+import { stationHref, catDiaryMacHref } from './routes.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 
 const icon = (name, size = 20) =>
@@ -71,6 +72,11 @@ function openChannelActions(channels, copy, pCopy, { short = false, allSecondary
 
 /* ---------- Catalog ---------- */
 
+function macIntro(game, locale, pCopy) {
+  if (game.slug !== 'cat-life-game') return '';
+  return `<a class="sc-game-text-link" href="${catDiaryMacHref(locale)}">${e(pCopy.channels.catLifeMac.learn)}${icon('arrow', 16)}</a>`;
+}
+
 function renderSpotlight(game, copy, pCopy, locale) {
   const dist = resolveGameDistribution(game);
   const meta = resolveGameCopy(game, locale);
@@ -89,6 +95,7 @@ function renderSpotlight(game, copy, pCopy, locale) {
         <a class="sc-button" href="${e(game.href)}">${copy.detail}${icon('arrow', 18)}</a>
         ${openChannelActions(dist.channels, copy, pCopy, { short: openCount > 1, allSecondary: true, detailHref: e(game.href) })}
       </div>
+      ${macIntro(game, locale, pCopy)}
     </div>
   </article>`;
 }
@@ -260,6 +267,7 @@ function renderDetail(model, copy, pCopy) {
       <p class="sc-game-lede">${e(meta.summary)}</p>
       ${badges}
       ${heroActions}
+      ${macIntro(game, model.locale, pCopy)}
     </div>
     <div class="sc-game-hero-art">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { eager: true })}</div>
   </header>`;
@@ -285,5 +293,6 @@ export function renderGamePage(model) {
     const back = stationHref(model.locale, 'games');
     return `<section class="sc-game-page sc-container"><header class="sc-game-heading"><p class="sc-game-kicker">${copy.kicker}</p><h1 class="sc-heading">${e(model.game?.title || copy.title)}</h1><p>${e(model.game?.summary || copy.intro)}</p></header><div class="sc-game-empty"><h2>${copy.failed}</h2><a class="sc-button" href="${back}">${copy.retry}</a></div></section>`;
   }
+  if (model.mode === 'mac') return renderCatDiaryMac(model, pCopy.channels.catLifeMac.cta);
   return model.mode === 'catalog' ? renderCatalog(model, copy, pCopy) : renderDetail(model, copy, pCopy);
 }

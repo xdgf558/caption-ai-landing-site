@@ -1,11 +1,12 @@
 import { handleStationContent } from './publicHttp.js';
 import { requestDeadline } from './publicStore.js';
-import { stationHref, stationLanguageHref } from './routes.js';
+import { stationHref, stationLanguageHref, catDiaryMacHref } from './routes.js';
 import { contentBase, slug } from './publicValidation.js';
 import { readMusicResponse } from './musicResponse.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 import { gameCopy } from './gameCopy.js';
 import { resolveGameCopy } from './gamePlatforms.js';
+import { macCopy } from './catDiaryMac.js';
 import { renderGamePage } from './gameRender.js';
 import { eventPageConfiguration } from './analyticsModel.js';
 const locales = { en: 'en', 'zh-hant': 'zh-Hant' };
@@ -14,6 +15,8 @@ const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': '
   'X-Robots-Tag': 'noindex, nofollow', 'X-Content-Type-Options': 'nosniff' };
 function normalized(pathname) { try { return decodeURIComponent(pathname).replace(/\\/g, '/').replace(/\/{2,}/g, '/'); } catch { return ''; } }
 export function stationGameRoute(pathname) {
+  const mac = /^\/(?:(en|zh-hant)\/)?games\/cat-life-game\/mac\/?$/.exec(normalized(pathname));
+  if (mac) return { locale: locales[mac[1]] || 'zh-Hant', kind: 'mac', slug: 'cat-life-game' };
   const match = /^\/(?:((?:en|ja|zh-hans|zh-hant))\/)?games(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(normalized(pathname));
   if (!match || match[2] === 'cat-life' || (match[2] && !slug(match[2]))) return null;
   return { locale: locales[match[1]] || 'zh-Hant', kind: match[2] ? 'detail' : 'catalog', slug: match[2] || null };
@@ -30,9 +33,9 @@ async function template(request, env, model, status) {
   if (!html.includes('data-sc-game-page')) throw new Error('MISSING_SHELL');
   if (request.method === 'HEAD') return new Response(null, { status, headers });
   const url = new URL(request.url), origin = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ? url.origin : 'https://wwwstationcat.org';
-  const copy = gameCopy[model.locale], meta = model.game ? resolveGameCopy(model.game, model.locale) : null;
+  const copy = gameCopy[model.locale], meta = model.mode === 'mac' && model.game ? macCopy[model.locale] : model.game ? resolveGameCopy(model.game, model.locale) : null;
   const title = meta?.title || copy.title, description = meta?.summary || copy.intro;
-  const path = model.game?.href || stationHref(model.locale, 'games');
+  const path = model.mode === 'mac' ? catDiaryMacHref(model.locale) : model.game?.href || stationHref(model.locale, 'games');
   const metadata = `<title>${e(title)} | Station Cat</title><meta name="description" content="${e(description)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${e(origin + path)}">`;
   return new HTMLRewriter()
     .on('title, meta[name="description"], meta[name="robots"], link[rel="canonical"]', { element(node) { node.remove(); } })
@@ -60,13 +63,13 @@ export async function handleStationGamePage(request, env, { clock = Date.now, de
   try {
     if (url.searchParams.getAll('cursor').length > 1) return failure(request, route, 400);
     const cursor = url.searchParams.get('cursor');
-    if (cursor !== null && (!/^[A-Za-z0-9_-]{1,512}$/.test(cursor) || route.kind === 'detail')) return failure(request, route, 400);
+    if (cursor !== null && (!/^[A-Za-z0-9_-]{1,512}$/.test(cursor) || route.kind !== 'catalog')) return failure(request, route, 400);
     const model = { mode: route.kind, locale: route.locale, items: [], game: null, error: null, nextCursor: null };
     let status = 200, target;
     try {
-      if (route.kind === 'detail') { model.game = (await run(() => get('/games/' + route.slug + '?locale=' + route.locale))).game; target = model.game.href; }
+      if (route.kind !== 'catalog') { model.game = (await run(() => get('/games/' + route.slug + '?locale=' + route.locale))).game; target = route.kind === 'mac' ? catDiaryMacHref(route.locale) : model.game.href; }
       else { const body = await run(() => get('/games?locale=' + route.locale + '&limit=20' + (cursor ? '&cursor=' + cursor : ''))); model.items = body.items; model.nextCursor = body.nextCursor; target = stationHref(route.locale, 'games') + (cursor ? '?cursor=' + cursor : ''); }
-    } catch (error) { if (route.kind === 'detail' && error.status === 404) return null; model.error = { status: error.status || 503 }; status = model.error.status; }
+    } catch (error) { if (route.kind !== 'catalog' && error.status === 404) return null; model.error = { status: error.status || 503 }; status = model.error.status; }
     if (target && url.pathname + url.search !== target) return new Response(null, { status: 302, headers: { ...headers, Location: target } });
     return await run(() => template(request, env, model, status));
   } catch (error) { return failure(request, route, [400, 405, 429].includes(error.status) ? error.status : 503); }

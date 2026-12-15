@@ -143,6 +143,7 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
   }
   assert.ok(urls.length>16+20*2);assert.equal(new Set(urls).size,urls.length);
   for(const path of urls) assert.ok(publicSearchRoute(path),path);
+  for (const prefix of ['', '/en']) assert.ok(urls.includes(prefix + '/games/cat-life-game/mac/'));
   for(const fragment of ['/apps/','/signal/','/novel/','/library/','/games/cat-life/','/site-shell/']) assert.ok(!urls.some(path=>path.includes(fragment)));
   const first=locs.find(loc=>loc.pathname==='/sitemaps/tracks-1.xml');
   const before=await get(first.pathname+first.search), oldXml=await before.text();

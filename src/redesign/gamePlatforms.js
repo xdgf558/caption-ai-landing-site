@@ -9,41 +9,28 @@ export const GAME_PLATFORMS = {
 
 export const ECOSYSTEM_PLATFORMS = ['ios', 'macos', 'wechat', 'steam'];
 
-// Flip to true once the Mac TestFlight public link in App Store Connect is
-// actively accepting new testers.
-export const MAC_TESTFLIGHT_OPEN = true;
-export const MAC_TESTFLIGHT_URL = 'https://testflight.apple.com/join/vxUY5pqR';
+export const MAC_APP_STORE_URL = 'https://apps.apple.com/app/id6834426813';
 export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 
 const iosChannel = {
   id: 'ios-appstore',
   platform: 'ios',
   channel: 'App Store',
-  status: 'new',
+  status: 'live',
   primary: true,
   href: IOS_APP_STORE_URL,
   copyKey: 'catLifeIosAppStore',
 };
 
-const macChannel = MAC_TESTFLIGHT_OPEN
-  ? {
-      id: 'macos-testflight',
-      platform: 'macos',
-      channel: 'TestFlight',
-      status: 'beta',
-      primary: false,
-      href: MAC_TESTFLIGHT_URL,
-      copyKey: 'catLifeMac',
-    }
-  : {
-      id: 'macos-testflight',
-      platform: 'macos',
-      channel: 'TestFlight',
-      status: 'closed',
-      primary: false,
-      href: null,
-      copyKey: 'catLifeMacPending',
-    };
+const macChannel = {
+  id: 'macos-appstore',
+  platform: 'macos',
+  channel: 'App Store',
+  status: 'live',
+  primary: false,
+  href: MAC_APP_STORE_URL,
+  copyKey: 'catLifeMac',
+};
 
 // Extensible per-game release channels for the frontend layout.
 // Note: Content Admin publishing validation still expects browser runtime fields
@@ -76,11 +63,11 @@ export const GAME_RELEASES = {
     copy: {
       'zh-Hant': {
         title: '養貓日記本 · 小橘與雪球',
-        summary: '一款溫暖治癒的單機離線養貓與手作合成遊戲。免費無廣告、無需登入，陪橘貓「小橘」與白貓「雪球」在四間暖陽小屋裡合成手作、佈置房間，用 36 張拍立得記錄每一天。',
+        summary: '在 Mac 上打工賺金幣，為貓咪佈置新家，出門逛逛貓町。喜歡手作？在 iPhone 或 iPad 上合成玩具，和小橘、雪球一起收集日記照片。',
       },
       en: {
         title: 'Cat Diary · Marmalade',
-        summary: 'A cozy offline cat-care and craft-merge game — free to play with zero ads and no sign-in. Spend unhurried days with Marmalade and Snowball across four sunlit rooms and 36 Polaroid memories.',
+        summary: 'Take a job, furnish a home for your cats and explore Cat Town on Mac. On iPhone and iPad, craft toys and fill a photo diary with Marmalade and Snowball.',
       },
     },
     // Key art and feature sprites are promotional CG illustrations from the

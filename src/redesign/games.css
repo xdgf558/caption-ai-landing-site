@@ -235,3 +235,27 @@ body.station-gentle[data-game-runtime="true"] { overflow: hidden; }
 [data-sc-game-feedback] { flex-basis: 100%; }
 [data-sc-game-feedback][hidden] { display: none; }
 @media (max-width: 600px) { .sc-game-runtime-bar { gap: 8px 12px; } .sc-game-runtime-bar h2 { flex: 1 1 110px; font-size: 14px; } .sc-game-runtime-bar p { flex-basis: 100%; margin: 0; } .sc-game-runtime-bar p:empty { display: none; } }
+
+/* Cat Diary for Mac */
+.diary-hero, .diary-day { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.diary-hero { padding: clamp(26px, 4vw, 64px); border: 1px solid var(--g-line); border-radius: var(--g-radius); background: linear-gradient(120deg, #fffaf1, #f9ecd4 52%, #e4efe3); }
+.diary-hero h1, .diary-day h2 { margin: 16px 0; font: 700 clamp(36px, 4.4vw, 62px)/1.12 var(--g-serif); letter-spacing: -.025em; text-wrap: balance; }
+.diary-tagline { margin: 0 0 12px; font-size: clamp(19px, 1.7vw, 24px); color: var(--g-green); font-weight: 650; }
+.diary-hero .sc-game-actions { margin: 26px 0 12px; }
+.diary-hero small, .diary-moment p { color: var(--g-muted); line-height: 1.7; }
+.diary-screen { display: block; border-radius: 14px; box-shadow: 0 16px 40px -16px #623a1880; background: #fffaf1; border: 1px solid var(--g-line-strong); }
+.diary-screen img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.diary-day { margin: clamp(36px, 6vw, 84px) auto; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding-inline: 3%; }
+.diary-day .diary-screen { grid-column: 1; grid-row: 1; }
+.diary-day h2 { margin: 0 0 22px; font-size: clamp(26px, 3vw, 36px); }
+.diary-moment { display: flex; gap: 18px; align-items: center; }
+.diary-moment + .diary-moment { margin-top: 20px; }
+.diary-moment img { object-fit: contain; flex: none; }
+.diary-moment h3 { margin: 0; font-size: 17px; }
+.diary-moment p { margin: 4px 0 0; font-size: 14px; }
+@media (max-width: 900px) {
+  .diary-hero, .diary-day { grid-template-columns: minmax(0, 1fr); }
+  .diary-day .diary-screen { grid-row: auto; }
+  .diary-moment img { width: 52px; height: 52px; }
+  .diary-hero .sc-game-kicker { letter-spacing: .15em; }
+}

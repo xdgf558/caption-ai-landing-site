@@ -26,9 +26,9 @@ test('rendered DTO is escaped, has no unconfirmed continue button and unregister
   game.launchPath = '/games/cat-life/'; const registered = renderGamePage({ mode: 'detail', locale: 'en', game });
   assert.match(registered, /data-sc-game-launch hidden/); assert.ok(!registered.includes('Continue game'));
 });
-for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser launch and exposes iOS App Store + Mac TestFlight + WeChat Mini Game`, () => {
+for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser launch and exposes iOS App Store + Mac App Store + WeChat Mini Game`, () => {
   const game = { slug: 'cat-life-game', title: 'Cat Life Diary', summary: 'daily', href: '/games/cat-life-game/', screenshots: [], supportedDevices: ['desktop', 'mobile'], launchPath: '/games/cat-life/' };
-  const macInvite = 'href="https://testflight.apple.com/join/vxUY5pqR"';
+  const macStore = 'href="https://apps.apple.com/app/id6834426813"';
   const iosStore = 'href="https://apps.apple.com/app/id6830428076"';
   const expectedTitle = locale === 'zh-Hant' ? '養貓日記本 · 小橘與雪球' : 'Cat Diary · Marmalade';
   for (const mode of ['catalog', 'detail']) {
@@ -37,7 +37,9 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     assert.ok(html.includes(expectedTitle));
     assert.ok(html.includes(iosStore));
     assert.ok(!html.includes('https://testflight.apple.com/join/UV4nkZnA'));
-    assert.ok(html.includes(macInvite));
+    assert.ok(html.includes(macStore));
+    assert.doesNotMatch(html, /TestFlight|Mac beta|Mac 測試|macos-testflight/i);
+    assert.ok(html.includes('href="' + (locale === 'en' ? '/en' : '') + '/games/cat-life-game/mac/"'));
     assert.ok(html.includes('data-platform="macos"'));
     assert.ok(html.includes('data-platform="wechat"'));
     // CG key art replaces device screenshots; no capture paths remain.
@@ -47,7 +49,7 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     if (mode === 'detail') {
       assert.ok(html.includes('aria-labelledby="sc-game-features-title"'));
       assert.ok(html.includes('data-channel-id="ios-appstore"'));
-      assert.ok(html.includes('data-channel-id="macos-testflight"'));
+      assert.ok(html.includes('data-channel-id="macos-appstore"'));
       assert.ok(html.includes('data-channel-id="wechat-minigame"'));
       assert.ok(html.includes('/images/games/cat-life-art/wechat-qr.jpg'));
       assert.ok(html.includes('养猫日记本'));
@@ -55,9 +57,9 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     }
     assert.ok(!html.includes('data-sc-game-launch'));
     assert.ok(!html.includes('data-sc-game-entry'));
-    assert.ok(!render({ ...game, slug: 'another-game' }).includes(macInvite));
+    assert.ok(!render({ ...game, slug: 'another-game' }).includes(macStore));
     assert.ok(!render({ ...game, slug: 'another-game' }).includes(iosStore));
-    assert.ok(!renderGamePage({ mode, locale, game, items: [game], error: true }).includes(macInvite));
+    assert.ok(!renderGamePage({ mode, locale, game, items: [game], error: true }).includes(macStore));
     assert.ok(!renderGamePage({ mode, locale, game, items: [game], error: true }).includes(iosStore));
   }
 });

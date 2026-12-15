@@ -179,6 +179,21 @@ test('actual pruned Assets and game-only local publications produce both languag
     const dto = await get('/api/station/content/home?locale=' + locale); assert.equal(dto.status, 200);
     const home = (await dto.json()).home; assert.equal(home.music, null); assert.equal(home.clips.length, 0); assert.equal(home.selectedTracks.length, 0);
     assert.ok(home.game.href.endsWith('/games/cat-life-game/'));
+    const macPath = home.game.href + 'mac/';
+    assert.ok(body.includes('href="' + macPath + '"'));
+    const promo = await get(macPath);
+    assert.equal(promo.status, 200);
+    const macHtml = await promo.text();
+    assert.ok(macHtml.includes('href="https://apps.apple.com/app/id6834426813"'));
+    assert.ok(macHtml.includes('hreflang="en" href="http://127.0.0.1/en/games/cat-life-game/mac/"'));
+    const shots = [...macHtml.matchAll(/<img[^>]+src="([^"]+mac-[^"]+\.jpg)"/g)];
+    assert.equal(shots.length, 2);
+    for (const [, src] of shots) {
+      const image = await get(src);
+      assert.equal(image.status, 200);
+      assert.match(image.headers.get('content-type'), /image\/jpeg/);
+      await image.body?.cancel();
+    }
     const game = await get(prefix + '/games/cat-life-game/'); assert.equal(game.status, 200); await game.body?.cancel();
   }
   const guestMusic = await get('/api/station/content/tracks'); assert.equal(guestMusic.status, 200); assert.equal((await guestMusic.json()).items.length, 0);
