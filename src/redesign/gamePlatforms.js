@@ -16,6 +16,7 @@ export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
+export const ANTIQUE_COIN_MATCH_TAPTAP_URL = 'https://www.taptap.cn/app/1138130';
 
 const iosChannel = {
   id: 'ios-appstore',
@@ -42,6 +43,7 @@ const macChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 const ANGLER_ART = '/images/games/reed-hat-angler/';
+const COIN_ART = '/images/games/antique-coin-match/';
 const MINER_ART = '/images/games/starfall-miner/';
 const TRAIL_ART = '/images/games/starfall-trail/';
 
@@ -121,6 +123,22 @@ const reedHatAnglerTapTapPlayChannel = {
   copyKey: 'reedHatAnglerTapTapPlay',
 };
 
+const antiqueCoinMatchTapTapChannel = {
+  id: 'taptap-store',
+  platform: 'taptap',
+  status: 'live',
+  primary: true,
+  href: ANTIQUE_COIN_MATCH_TAPTAP_URL,
+  qr: {
+    url: COIN_ART + 'taptap-qr.svg',
+    width: 240,
+    height: 240,
+    captionKey: 'taptapQrHint',
+    altKey: 'taptapQrAlt',
+  },
+  copyKey: 'antiqueCoinMatchTapTap',
+};
+
 // Shared hub artwork for the games catalog (CG illustration, not a device capture).
 export const GAMES_HUB_ART = {
   panorama: { url: ART + 'street.webp', width: 2400, height: 480 },
@@ -194,6 +212,47 @@ export const GAME_RELEASES = {
       { key: 'anglerBook', icon: 'book', tone: 'sage' },
     ],
     channels: [reedHatAnglerTapTapPlayChannel],
+  },
+  'antique-coin-match': {
+    webRetired: false,
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '古泉翻翻樂',
+        summary: '夜色老城古玩街挑燈開攤，在墨綠絨布的舊物堆中翻找歷代古錢。收齊三枚消除續時，用放大鏡識破鐵芯假幣，輕刷包漿評級入冊，收藏 28 枚古泉圖錄。',
+        featuresKicker: 'ANTIQUE PUZZLE',
+        featuresTitle: '挑燈翻攤，細賞千年古泉',
+        platformsIntro: '現已登陸 TapTap，零內購、無強制廣告，點擊直達或手機掃碼即可體驗。',
+        languages: '遊戲介面提供簡體中文，收錄三首原創古風場景配樂。',
+        notesLabel: '平台與玩法說明',
+        notesText: '在 TapTap 免費體驗完整兩大章節（老城古玩街與古都鬼市共 36 關），支持隨時重新開檔。',
+        closingTitle: '挑燈開攤，細辨真品古泉。',
+        closingText: '前往 TapTap 官方頁面或掃碼開啟《古泉翻翻樂》，一口氣清完整攤！',
+      },
+      en: {
+        title: 'Antique Coin Match',
+        summary: 'Open a lantern-lit stall on an old antique street. Match triples of historic bronze coins on emerald velvet, spot iron-core fakes with a loupe, brush patina in your study, and catalog 28 rare coins.',
+        featuresKicker: 'ANTIQUE PUZZLE',
+        featuresTitle: 'Lantern-lit stalls, 28 historic coins',
+        platformsIntro: 'Available free on TapTap with zero ads or in-app purchases — open directly or scan the QR code.',
+        languages: 'Game interface is in Simplified Chinese, accompanied by three original traditional-style tracks.',
+        notesLabel: 'Platform & chapters',
+        notesText: 'Play free on TapTap across 36 stages spanning the Old Antique Street and the candlelight Ghost Market.',
+        closingTitle: 'Light the lantern and inspect the stall.',
+        closingText: 'Open Antique Coin Match on TapTap or scan the QR code to start sorting historic coins.',
+      },
+    },
+    art: {
+      key: { url: COIN_ART + 'card-art.webp', small: COIN_ART + 'card-art-720.webp', width: 1200, height: 675 },
+    },
+    features: [
+      { key: 'coinMatch', icon: 'layers', tone: 'warm' },
+      { key: 'coinLoupe', icon: 'search', tone: 'amber' },
+      { key: 'coinBrush', icon: 'sparkles', tone: 'sage' },
+      { key: 'coinAtlas', icon: 'book', tone: 'slate' },
+    ],
+    channels: [antiqueCoinMatchTapTapChannel],
   },
   'starfall-miner': {
     webRetired: false,
@@ -333,6 +392,7 @@ export function resolveGameDistribution(game) {
   // Prefer curated key art; fall back to the first published screenshot for other games.
   const keyArt = release?.art?.key
     || (screenshots[0] ? { url: screenshots[0].url, width: screenshots[0].width || 1280, height: screenshots[0].height || 900 } : null);
+  const cardArt = release?.art?.card || keyArt;
   const webRetired = Boolean(release?.webRetired);
   const modernLayout = Boolean(release?.modernLayout || webRetired);
   const supportsBrowserLaunch = !webRetired && game?.launchPath === '/games/cat-life/';
@@ -340,6 +400,7 @@ export function resolveGameDistribution(game) {
     channels,
     screenshots,
     keyArt,
+    cardArt,
     panorama: release?.art?.panorama || null,
     features: release?.features || [],
     webRetired,

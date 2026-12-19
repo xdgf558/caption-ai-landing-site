@@ -117,4 +117,13 @@ for (const [, locale] of locales) test(`${locale}: starfall-miner and starfall-t
   assert.ok(anglerHtml.includes('data-channel-id="taptap-play"'));
   assert.ok(!anglerHtml.includes('網頁版已停止公開入口'));
   assert.ok(!anglerHtml.includes('Browser version unlisted'));
+
+  const coin = { slug: 'antique-coin-match', title: 'Antique Coin Match', summary: 'coin', href: (locale === 'en' ? '/en' : '') + '/games/antique-coin-match/', screenshots: [] };
+  const coinHtml = renderGamePage({ mode: 'detail', locale, game: coin });
+  assert.ok(coinHtml.includes('https://www.taptap.cn/app/1138130'));
+  assert.ok(coinHtml.includes('/images/games/antique-coin-match/taptap-qr.svg'));
+  assert.ok(coinHtml.includes('/images/games/antique-coin-match/card-art.webp'));
+  assert.ok(coinHtml.includes('data-channel-id="taptap-store"'));
+  assert.ok(!coinHtml.includes('網頁版已停止公開入口'));
+  assert.ok(!coinHtml.includes('Browser version unlisted'));
 });

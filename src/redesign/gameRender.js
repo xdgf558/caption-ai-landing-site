@@ -109,7 +109,7 @@ function renderCard(game, copy, pCopy, locale) {
   const quickChannel = dist.channels.find(ch => ch.href);
   const quickMeta = quickChannel ? channelCopyFor(quickChannel, copy, pCopy) : null;
   return `<article class="sc-game-card" data-game-slug="${e(game.slug || '')}">
-    <a class="sc-game-card-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { sizes: '(max-width: 900px) 100vw, 50vw' })}</a>
+    <a class="sc-game-card-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.cardArt, meta.title + ' · ' + copy.artAlt, { sizes: '(max-width: 900px) 100vw, 50vw' })}</a>
     <div class="sc-game-card-body">
       ${badges}
       <h3><a href="${e(game.href)}">${e(meta.title)}</a></h3>
