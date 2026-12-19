@@ -108,4 +108,13 @@ for (const [, locale] of locales) test(`${locale}: starfall-miner and starfall-t
   assert.ok(trailHtml.includes('sc-game-feature-icon-well'));
   assert.ok(!trailHtml.includes('網頁版已停止公開入口'));
   assert.ok(!trailHtml.includes('Browser version unlisted'));
+
+  const angler = { slug: 'reed-hat-angler', title: 'Reed Hat Angler', summary: 'fish', href: (locale === 'en' ? '/en' : '') + '/games/reed-hat-angler/', screenshots: [] };
+  const anglerHtml = renderGamePage({ mode: 'detail', locale, game: angler });
+  assert.ok(anglerHtml.includes('https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu'));
+  assert.ok(anglerHtml.includes('/images/games/reed-hat-angler/taptap-play-qr.svg'));
+  assert.ok(anglerHtml.includes('/images/games/reed-hat-angler/key-art.webp'));
+  assert.ok(anglerHtml.includes('data-channel-id="taptap-play"'));
+  assert.ok(!anglerHtml.includes('網頁版已停止公開入口'));
+  assert.ok(!anglerHtml.includes('Browser version unlisted'));
 });

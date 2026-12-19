@@ -66,6 +66,8 @@ export const gameCopy = {
     crazygamesQrHint: '手機掃碼直接打開試玩',
     taptapQrAlt: 'TapTap 官方頁面二維碼',
     taptapQrHint: '手機掃碼前往 TapTap',
+    taptapPlayQrAlt: 'TapTap Play 試玩二維碼',
+    taptapPlayQrHint: '手機掃碼即開即玩',
   },
   en: {
     title: 'A world of games',
@@ -134,6 +136,8 @@ export const gameCopy = {
     crazygamesQrHint: 'Scan on phone to play',
     taptapQrAlt: 'TapTap official page QR code',
     taptapQrHint: 'Scan to open on TapTap',
+    taptapPlayQrAlt: 'TapTap Play instant-play QR code',
+    taptapPlayQrHint: 'Scan on phone to play',
   },
 };
 
@@ -200,6 +204,13 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap 體驗',
         steps: '點擊按鈕直達 TapTap 頁面，或使用手機掃描二維碼打開。',
       },
+      reedHatAnglerTapTapPlay: {
+        title: 'TapTap Play 即開即玩',
+        intro: '無需下載安裝，點開網頁即可戴上葦帽在三處湖泊悠閒垂釣、賣魚升級與收集圖鑑。',
+        cta: '在 TapTap Play 試玩',
+        shortCta: 'TapTap Play',
+        steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
+      },
     },
   },
   en: {
@@ -264,6 +275,13 @@ export const gamePlatformCopy = {
         shortCta: 'Open on TapTap',
         steps: 'Click to visit the official TapTap page, or scan the QR code with your phone.',
       },
+      reedHatAnglerTapTapPlay: {
+        title: 'Instant Play on TapTap Play',
+        intro: 'Launch right in your browser with zero install — cast across three lakes, trade fish, and complete your journal.',
+        cta: 'Play on TapTap Play',
+        shortCta: 'TapTap Play',
+        steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
+      },
     },
   },
 };
@@ -282,6 +300,10 @@ export const gameFeatureCopy = {
     trailTanks: { chip: '三款戰車', title: '三款可收集特色戰車', text: '駕馭靈活機動的山貓輕坦 LT-01、近戰清場的熔岩噴火 FT-06，以及控場佈陣的鐵砧佈雷 ML-09。' },
     trailWorkshop: { chip: '車間改裝', title: '八級車間與雙副武器', text: '自由強化主砲與裝甲，搭配星隼導彈、震環發射器與專屬技能樹，打造順手的火力配置。' },
     trailSeason: { chip: '賽季遠征', title: '賽季遠征與排行挑戰', text: '主線之外開啟高強度賽季遠征玩法，挑戰連戰極限並衝擊排行榜名次，贏取限定獎勵。' },
+    anglerLakes: { chip: '三湖游釣', title: '三座湖泊與天色流轉', text: '漫遊水流平緩的蘆花湖、秋意盎然的楓峽湖與霜雪晶瑩的霜鏡湖，體驗晴雨雪夜下的不同魚訊。' },
+    anglerCast: { chip: '控線手感', title: '提竿收線與猛衝博弈', text: '浮漂下沉時按住收線，在大魚猛衝、拉力將進紅區前果斷鬆手，享受張弛有度的垂釣節奏。' },
+    anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
+    anglerBook: { chip: '十二魚鑑', title: '十二種魚圖鑑與裝扮', text: '集齊銀鱗鯽、日冠錦鯉、赤霞龍魚到極光鱘等 12 種珍魚，刷新重量紀錄並收集多款小貓穿戴。' },
   },
   en: {
     work: { chip: 'Craft merge', title: 'Craft merge workshop', text: 'Merge yarn balls, teaser wands, cozy beds, dried fish and warm meals on a 6×6 wooden board to fulfill orders.' },
@@ -296,5 +318,9 @@ export const gameFeatureCopy = {
     trailTanks: { chip: '3 tanks', title: 'Three collectible tanks', text: 'Command the agile Lynx LT-01, close-quarters Magma Flamer FT-06, and tactical Anvil Minelayer ML-09.' },
     trailWorkshop: { chip: 'Workshop', title: '8-tier upgrades & twin weapons', text: 'Upgrade armor and cannons, equip Starhawk Missiles or Shockring Launchers, and customize skill trees.' },
     trailSeason: { chip: 'Expedition', title: 'Seasonal expeditions', text: 'Push past the main story in high-intensity seasonal runs and climb the leaderboard for exclusive rewards.' },
+    anglerLakes: { chip: '3 lakes', title: 'Three lakes & shifting skies', text: 'Travel across calm Reed Lake, autumn Maple Lake, and icy Frost Lake as mist, rain, dusk, and snow shift rare bites.' },
+    anglerCast: { chip: 'Tension reel', title: 'Tactile tension & rushes', text: 'Hold to hook when the float dips, ease off before line tension enters red, and outplay sudden fish rushes.' },
+    anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
+    anglerBook: { chip: '12 species', title: '12-species journal & styles', text: 'Land every species from Silver Bream and Sun Crown to Aurora King, beat weight records, and unlock cat outfits.' },
   },
 };

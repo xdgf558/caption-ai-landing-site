@@ -15,6 +15,7 @@ export const MAC_APP_STORE_URL = 'https://apps.apple.com/app/id6834426813';
 export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
+export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
 
 const iosChannel = {
   id: 'ios-appstore',
@@ -40,6 +41,7 @@ const macChannel = {
 // Note: Content Admin publishing validation still expects browser runtime fields
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
+const ANGLER_ART = '/images/games/reed-hat-angler/';
 const MINER_ART = '/images/games/starfall-miner/';
 const TRAIL_ART = '/images/games/starfall-trail/';
 
@@ -102,6 +104,23 @@ const starfallTrailTapTapChannel = {
   copyKey: 'starfallTrailTapTap',
 };
 
+const reedHatAnglerTapTapPlayChannel = {
+  id: 'taptap-play',
+  platform: 'taptap',
+  channel: 'Play',
+  status: 'live',
+  primary: true,
+  href: REED_HAT_ANGLER_TAPTAP_PLAY_URL,
+  qr: {
+    url: ANGLER_ART + 'taptap-play-qr.svg',
+    width: 240,
+    height: 240,
+    captionKey: 'taptapPlayQrHint',
+    altKey: 'taptapPlayQrAlt',
+  },
+  copyKey: 'reedHatAnglerTapTapPlay',
+};
+
 // Shared hub artwork for the games catalog (CG illustration, not a device capture).
 export const GAMES_HUB_ART = {
   panorama: { url: ART + 'street.webp', width: 2400, height: 480 },
@@ -134,6 +153,47 @@ export const GAME_RELEASES = {
       { key: 'town', image: ART + 'feature-town.webp', width: 400, height: 470 },
     ],
     channels: [iosChannel, macChannel, wechatChannel],
+  },
+  'reed-hat-angler': {
+    webRetired: false,
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '葦帽漁鋪',
+        summary: '戴上葦帽，陪小橘游釣蘆花湖、楓峽湖與霜鏡湖。浮漂沉水時提竿收線，賣魚升級釣具與魚餌，找齊十二種湖中珍魚。',
+        featuresKicker: 'COZY FISHING',
+        featuresTitle: '三湖慢釣，一竿一世界',
+        platformsIntro: '支援在 TapTap Play 瀏覽器即點即玩，也可手機掃碼隨時甩竿。',
+        languages: '遊戲介面支援簡體中文與 English。',
+        notesLabel: '遊玩與存檔說明',
+        notesText: '在 TapTap Play 打開即玩，無需下載安裝；遊戲內支援存檔碼備份與 TapTap 排行榜紀錄。',
+        closingTitle: '戴上葦帽，到湖邊甩出一竿。',
+        closingText: '立即前往 TapTap Play 免費即開即玩，或掃碼在手機上體驗《葦帽漁鋪》。',
+      },
+      en: {
+        title: 'Reed Hat Angler',
+        summary: 'Put on your reed hat and fish Reed Lake, Maple Lake, and Frost Lake. Hold to reel before tension hits red, trade your catch to upgrade tackle, and land all twelve species.',
+        featuresKicker: 'COZY FISHING',
+        featuresTitle: 'Three tranquil lakes, twelve rare catches',
+        platformsIntro: 'Play instantly in your browser on TapTap Play, or scan the QR code on your phone.',
+        languages: 'Game interface supports English and Simplified Chinese.',
+        notesLabel: 'Play & saves',
+        notesText: 'Launch free right inside TapTap Play with zero download; includes in-game backup codes and TapTap leaderboards.',
+        closingTitle: 'Pull on your reed hat and cast a line.',
+        closingText: 'Jump straight into Reed Hat Angler on TapTap Play, or scan the QR code on mobile.',
+      },
+    },
+    art: {
+      key: { url: ANGLER_ART + 'key-art.webp', small: ANGLER_ART + 'key-art-720.webp', width: 1000, height: 1000 },
+    },
+    features: [
+      { key: 'anglerLakes', icon: 'waves', tone: 'slate' },
+      { key: 'anglerCast', icon: 'fish', tone: 'warm' },
+      { key: 'anglerShop', icon: 'store', tone: 'amber' },
+      { key: 'anglerBook', icon: 'book', tone: 'sage' },
+    ],
+    channels: [reedHatAnglerTapTapPlayChannel],
   },
   'starfall-miner': {
     webRetired: false,

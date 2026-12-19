@@ -10,11 +10,17 @@ for (const [prefix, locale] of [['', 'zh-Hant'], ['/en', 'en']]) test(`${locale}
   assert.match(html, new RegExp('lang="' + locale + '"')); assert.ok(html.includes('data-sc-game-page')); assert.ok(html.includes(prefix + '/games/cat-life-game/'));
   assert.ok(html.includes('href="https://apps.apple.com/app/id6834426813"'));
   assert.ok(html.includes('href="https://apps.apple.com/app/id6830428076"'));
+  assert.ok(html.includes(prefix + '/games/reed-hat-angler/'));
   assert.ok(html.includes(prefix + '/games/starfall-miner/'));
   assert.ok(html.includes(prefix + '/games/starfall-trail/'));
+  assert.ok(html.includes('https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu'));
   assert.ok(html.includes('https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r'));
   assert.ok(html.includes('https://www.taptap.cn/app/1141281'));
   assert.equal(catalog.headers.get('X-Robots-Tag'), 'noindex, nofollow'); assert.equal(catalog.headers.get('Cache-Control'), 'private, no-store');
+  const anglerDetail = await get('/fixture-pages-on' + prefix + '/games/reed-hat-angler/'); assert.equal(anglerDetail.status, 200); const anglerBody = await anglerDetail.text();
+  assert.ok(anglerBody.includes('https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu'));
+  assert.ok(anglerBody.includes('/images/games/reed-hat-angler/taptap-play-qr.svg'));
+  for (const lang of ['', '/en']) assert.ok(anglerBody.includes('href="' + lang + '/games/reed-hat-angler/"'));
   const minerDetail = await get('/fixture-pages-on' + prefix + '/games/starfall-miner/'); assert.equal(minerDetail.status, 200); const minerBody = await minerDetail.text();
   assert.ok(minerBody.includes('https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r'));
   assert.ok(minerBody.includes('/images/games/starfall-miner/crazygames-qr.svg'));
