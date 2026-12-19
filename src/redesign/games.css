@@ -64,24 +64,25 @@
 .sc-game-spotlight-body h2 { margin: 0; font-family: var(--g-serif); font-size: clamp(32px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -.015em; }
 .sc-game-spotlight-body h2 a { color: inherit; text-decoration: none; }
 
-.sc-game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
-.sc-game-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--g-line); border-radius: 22px; background: var(--g-card); box-shadow: var(--g-shadow); transition: transform .5s var(--g-ease), box-shadow .5s var(--g-ease); }
+.sc-game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sc-game-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--g-line); border-radius: 24px; background: var(--g-card); box-shadow: var(--g-shadow); transition: transform .5s var(--g-ease), box-shadow .5s var(--g-ease); }
 .sc-game-card:hover { transform: translateY(-4px); box-shadow: var(--g-shadow-lift); }
-.sc-game-card-art { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #f3e6cf; }
+.sc-game-card-art { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #efe4cf; }
 .sc-game-card-art img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--g-ease); }
 .sc-game-card:hover .sc-game-card-art img { transform: scale(1.04); }
-.sc-game-card-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 22px 24px 26px; }
-.sc-game-card-body h3 { margin: 4px 0 0; font-family: var(--g-serif); font-size: 24px; }
+.sc-game-card-body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 24px 26px 28px; }
+.sc-game-card-body h3 { margin: 2px 0 0; font-family: var(--g-serif); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
 .sc-game-card-body h3 a { color: inherit; text-decoration: none; }
-.sc-game-card-body p { margin: 0 0 6px; color: var(--g-muted); font-size: 14.5px; line-height: 1.75; }
-.sc-game-card-body .sc-game-text-link { margin-top: auto; }
+.sc-game-card-body p { margin: 0 0 4px; color: var(--g-muted); font-size: 14.5px; line-height: 1.8; }
+.sc-game-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+.sc-game-card-actions .sc-button { min-height: 44px; padding-inline: 18px; font-size: 13.5px; }
 
 /* Roadmap with the town panorama */
 .sc-game-roadmap { position: relative; overflow: hidden; margin-top: 56px; padding: 44px 48px clamp(150px, 17vw, 230px); border: 1px solid var(--g-line); border-radius: var(--g-radius); background: linear-gradient(180deg, #eaf3f8 0%, #f6f4ea 55%, #f5ead8 100%); }
 .sc-game-roadmap-copy { position: relative; z-index: 1; max-width: 560px; }
 .sc-game-roadmap-copy h2 { margin: 0 0 10px; font-family: var(--g-serif); font-size: clamp(24px, 2.6vw, 30px); }
 .sc-game-roadmap-copy p { margin: 0; color: var(--g-muted); font-size: 14.5px; line-height: 1.85; }
-.sc-game-eco-list { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 26px 0 0; padding: 0; list-style: none; }
+.sc-game-eco-list { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 820px; margin: 26px 0 0; padding: 0; list-style: none; }
 .sc-game-eco { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid #ffffffcc; border-radius: 16px; background: #ffffffb8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .sc-game-eco-icon { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #f1ece2; color: var(--g-muted); }
 .sc-game-eco strong { font-size: 14px; color: var(--g-ink); }
@@ -101,6 +102,11 @@
 .sc-game-hero-art { position: relative; min-height: 540px; overflow: hidden; background: #f3e6cf; }
 .sc-game-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .sc-game-hero-art::before { content: ''; position: absolute; inset: 0 auto 0 0; z-index: 1; width: 64px; background: linear-gradient(90deg, #f8f2e4, transparent); pointer-events: none; }
+.sc-game-hero-wide { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr); align-items: center; }
+.sc-game-hero-wide .sc-game-hero-body { padding: 48px 36px 48px 52px; }
+.sc-game-hero-wide .sc-game-hero-art { min-height: 0; aspect-ratio: 16 / 9; margin: 28px 28px 28px 0; border: 1px solid var(--g-line); border-radius: 20px; box-shadow: 0 20px 44px -22px #2c262040; }
+.sc-game-hero-wide .sc-game-hero-art::before { display: none; }
+.sc-game-hero-wide .sc-game-hero-art img { object-position: center; }
 
 .sc-game-features { margin-bottom: 72px; }
 .sc-game-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
@@ -109,13 +115,26 @@
 .sc-game-feature-art { display: grid; place-items: center; height: 168px; margin-bottom: 16px; border-radius: 16px; background: radial-gradient(120% 90% at 50% 100%, #f3e4c8 0%, #f8f1e3 55%, #fbf7ee 100%); }
 .sc-game-feature[data-feature="home"] .sc-game-feature-art { background: radial-gradient(120% 90% at 50% 100%, #dfe9d3 0%, #eef3e6 55%, #f7f8f0 100%); }
 .sc-game-feature[data-feature="town"] .sc-game-feature-art { background: radial-gradient(120% 90% at 50% 100%, #dcebe4 0%, #ecf4ef 55%, #f6f9f5 100%); }
+.sc-game-feature[data-feature="minerDig"] .sc-game-feature-art { background: radial-gradient(120% 90% at 50% 100%, #efe0c5 0%, #f7efe0 55%, #fbf7ee 100%); }
+.sc-game-feature[data-feature="minerBuild"] .sc-game-feature-art { background: radial-gradient(120% 90% at 50% 100%, #dce7ee 0%, #edf2f5 55%, #f7f9fa 100%); }
+.sc-game-feature[data-feature="minerForge"] .sc-game-feature-art { background: radial-gradient(120% 90% at 50% 100%, #f1dcc9 0%, #f7ece2 55%, #fbf6f1 100%); }
+.sc-game-feature[data-feature="minerCabin"] .sc-game-feature-art { background: radial-gradient(120% 90% at 50% 100%, #e0ead9 0%, #eef4ea 55%, #f7faf5 100%); }
 .sc-game-feature-art img { width: auto; max-width: 78%; height: 140px; object-fit: contain; filter: drop-shadow(0 14px 14px #5a40201f); transition: transform .6s var(--g-ease); }
 .sc-game-feature:hover .sc-game-feature-art img { transform: translateY(-4px) scale(1.03); }
+.sc-game-feature-icon-well { display: grid; place-items: center; height: 140px; margin-bottom: 16px; border-radius: 16px; background: radial-gradient(120% 90% at 50% 100%, #efe1c6 0%, #f8f1e3 55%, #fbf7ee 100%); }
+.sc-game-feature-icon-well[data-tone="sage"] { background: radial-gradient(120% 90% at 50% 100%, #dce9d9 0%, #edf4eb 55%, #f7faf6 100%); }
+.sc-game-feature-icon-well[data-tone="amber"] { background: radial-gradient(120% 90% at 50% 100%, #f2decb 0%, #f8eee4 55%, #fcf7f2 100%); }
+.sc-game-feature-icon-well[data-tone="slate"] { background: radial-gradient(120% 90% at 50% 100%, #dde6ec 0%, #eef2f5 55%, #f7f9fa 100%); }
+.sc-game-feature-icon-badge { display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid #ffffffcc; border-radius: 22px; background: #fffdf8eb; color: var(--g-green); box-shadow: 0 12px 24px -14px #5a402059; transition: transform .5s var(--g-ease); }
+.sc-game-feature-icon-well[data-tone="amber"] .sc-game-feature-icon-badge { color: var(--g-accent); }
+.sc-game-feature:hover .sc-game-feature-icon-badge { transform: translateY(-3px) scale(1.05); }
 .sc-game-feature h3 { margin: 0 0 8px; font-family: var(--g-serif); font-size: 20px; }
 .sc-game-feature p { margin: 0; color: var(--g-muted); font-size: 14px; line-height: 1.75; }
 
 .sc-game-channels { margin-bottom: 56px; scroll-margin-top: 96px; }
 .sc-game-channel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.sc-game-channel-grid.is-single { max-width: 760px; }
+.sc-game-channel-grid.is-single .sc-game-channel-combo { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 18px 28px; }
 .sc-game-channel { display: flex; gap: 20px; padding: 28px; border: 1px solid var(--g-line); border-radius: 24px; background: var(--g-card); box-shadow: var(--g-shadow); transition: transform .45s var(--g-ease), box-shadow .45s var(--g-ease); }
 .sc-game-channel.is-open { border-color: #cfe0cd; background: linear-gradient(150deg, #fbfdf7, #eef5ea); }
 .sc-game-channel.is-closed { background: #fbf7ef; box-shadow: none; }
@@ -130,6 +149,8 @@
 .sc-game-channel p { margin: 0; color: var(--g-muted); font-size: 14px; line-height: 1.75; }
 .sc-game-channel-action { margin-top: 18px; }
 .sc-game-channel-action .sc-button { white-space: normal; text-align: center; }
+.sc-game-channel-combo { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+.sc-game-channel-combo .sc-game-channel-action, .sc-game-channel-combo .sc-game-qr-box { margin-top: 0; }
 .sc-game-channel-soon { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed var(--g-line-strong); border-radius: 999px; color: var(--g-muted); font-size: 13px; }
 .sc-game-channel .sc-game-channel-steps { margin-top: 12px; font-size: 12.5px; }
 .sc-game-channel[id] { scroll-margin-top: 96px; }
@@ -138,8 +159,10 @@
 .sc-game-qr-link:hover { transform: scale(1.04); box-shadow: 0 10px 20px #3b6c5c22; }
 .sc-game-qr-img { display: block; width: 112px; height: 112px; object-fit: contain; border-radius: 8px; }
 .sc-game-qr-meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.sc-game-qr-meta span { color: var(--g-muted); font-size: 12px; font-weight: 600; }
+.sc-game-qr-meta span { color: var(--g-muted); font-size: 12.5px; font-weight: 600; line-height: 1.5; }
 .sc-game-search-name { display: inline-block; align-self: flex-start; padding: 5px 12px; border: 1px solid #c9dec7; border-radius: 10px; background: #ffffffd9; color: var(--g-ink); font-size: 15px; font-weight: 700; letter-spacing: .02em; user-select: all; }
+.sc-game-search-box { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border: 1px solid #cfe0cd; border-radius: 16px; background: #ffffffcc; }
+.sc-game-search-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #e6f2e4; color: var(--g-green); }
 
 .sc-game-facts { margin-bottom: 56px; padding: 28px 32px; border: 1px solid var(--g-line); border-radius: 24px; background: #fffaf1b3; }
 .sc-game-facts h2 { margin: 0 0 18px; font-family: var(--g-serif); font-size: 20px; }
@@ -151,7 +174,8 @@
 .sc-game-fact-platforms small { color: var(--g-muted); font-size: 12px; }
 .sc-game-member { display: inline-flex; align-items: center; gap: 4px; color: var(--g-green); font-weight: 650; }
 
-.sc-game-closing { position: relative; overflow: hidden; padding: 52px 52px clamp(150px, 17vw, 230px); border: 1px solid var(--g-line); border-radius: var(--g-radius); background: linear-gradient(180deg, #eaf3f8 0%, #f6f4ea 60%, #f5ead8 100%); text-align: center; }
+.sc-game-closing { position: relative; overflow: hidden; padding: 48px 44px; border: 1px solid var(--g-line); border-radius: var(--g-radius); background: linear-gradient(155deg, #fffbf3 0%, #f4efe2 100%); text-align: center; }
+.sc-game-closing.has-art { padding: 52px 52px clamp(150px, 17vw, 230px); background: linear-gradient(180deg, #eaf3f8 0%, #f6f4ea 60%, #f5ead8 100%); }
 .sc-game-closing-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .sc-game-closing h2 { margin: 0; font-family: var(--g-serif); font-size: clamp(28px, 3.4vw, 40px); }
 .sc-game-closing p { margin: 0 0 6px; color: var(--g-muted); font-size: 15px; }
@@ -188,8 +212,10 @@
   .sc-game-spotlight-body, .sc-game-hero-body { padding: 40px; }
 }
 @media (max-width: 900px) {
-  .sc-game-spotlight, .sc-game-hero { grid-template-columns: minmax(0, 1fr); }
+  .sc-game-spotlight, .sc-game-hero, .sc-game-hero-wide { grid-template-columns: minmax(0, 1fr); }
   .sc-game-spotlight-art, .sc-game-hero-art { min-height: 0; aspect-ratio: 4 / 3; order: -1; }
+  .sc-game-hero-wide .sc-game-hero-art { aspect-ratio: 16 / 9; margin: 18px 18px 0; }
+  .sc-game-hero-wide .sc-game-hero-body { padding: 32px 28px 36px; }
   .sc-game-hero-art::before { inset: auto 0 0 0; width: auto; height: 56px; background: linear-gradient(0deg, #fbf6ea, transparent); }
   .sc-game-eco-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-game-facts dl { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -198,20 +224,28 @@
 @media (max-width: 767px) {
   .sc-game-page { padding-block: 20px 48px; }
   .sc-games-hub-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+  .sc-game-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sc-game-card-body { padding: 20px 20px 24px; }
   .sc-game-spotlight, .sc-game-hero, .sc-game-roadmap, .sc-game-closing { border-radius: 22px; }
-  .sc-game-spotlight-body, .sc-game-hero-body { gap: 16px; padding: 26px 22px 28px; }
+  .sc-game-spotlight-body, .sc-game-hero-body, .sc-game-hero-wide .sc-game-hero-body { gap: 16px; padding: 24px 20px 26px; }
+  .sc-game-hero-wide .sc-game-hero-art { margin: 14px 14px 0; border-radius: 14px; }
   .sc-game-hero { margin-bottom: 48px; }
   .sc-game-features, .sc-game-channels { margin-bottom: 44px; }
   .sc-game-feature-grid { gap: 12px; }
   .sc-game-feature { padding: 12px 12px 16px; border-radius: 18px; }
-  .sc-game-feature-art { height: 112px; margin-bottom: 12px; }
+  .sc-game-feature-art, .sc-game-feature-icon-well { height: 112px; margin-bottom: 12px; }
   .sc-game-feature-art img { height: 92px; }
+  .sc-game-feature-icon-badge { width: 52px; height: 52px; border-radius: 16px; }
   .sc-game-feature h3 { font-size: 16.5px; }
   .sc-game-feature p { font-size: 12.5px; line-height: 1.65; }
   .sc-game-channel { flex-direction: column; gap: 14px; padding: 22px; }
   .sc-game-channel-icon { width: 46px; height: 46px; border-radius: 14px; }
   .sc-game-roadmap { margin-top: 40px; padding: 28px 22px 140px; }
-  .sc-game-closing { padding: 36px 22px 140px; }
+  .sc-game-eco { padding: 10px 10px; column-gap: 9px; border-radius: 14px; }
+  .sc-game-eco-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .sc-game-eco strong { font-size: 13px; }
+  .sc-game-closing { padding: 32px 22px; }
+  .sc-game-closing.has-art { padding: 36px 22px 140px; }
   .sc-game-roadmap-art, .sc-game-closing-art { height: 140px; object-position: 82% 100%; }
   .sc-game-facts { padding: 22px; }
   .sc-game-actions .sc-button { flex: 1 1 auto; }

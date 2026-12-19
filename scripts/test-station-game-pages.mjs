@@ -85,3 +85,27 @@ test('catalog scales to multiple cat games across WeChat Mini Game and Steam cha
   assert.ok(detailHtml.includes('href="https://example.com/wechat"'));
   assert.ok(detailHtml.includes('Coming soon'));
 });
+for (const [, locale] of locales) test(`${locale}: starfall-miner and starfall-trail render dedicated channels, QR codes and copy without cat-diary notices`, () => {
+  const miner = { slug: 'starfall-miner', title: 'Starfall Miner', summary: 'mine', href: (locale === 'en' ? '/en' : '') + '/games/starfall-miner/', screenshots: [] };
+  const trail = { slug: 'starfall-trail', title: 'Starfall Trail', summary: 'tank', href: (locale === 'en' ? '/en' : '') + '/games/starfall-trail/', screenshots: [] };
+  const minerHtml = renderGamePage({ mode: 'detail', locale, game: miner });
+  assert.ok(minerHtml.includes('https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r'));
+  assert.ok(minerHtml.includes('/images/games/starfall-miner/crazygames-qr.svg'));
+  assert.ok(minerHtml.includes('/images/games/starfall-miner/key-art.webp'));
+  assert.ok(minerHtml.includes('星陨矿主'));
+  assert.ok(minerHtml.includes('data-channel-id="crazygames-web"'));
+  assert.ok(minerHtml.includes('data-channel-id="wechat-minigame"'));
+  assert.ok(minerHtml.includes('sc-game-search-box'));
+  assert.ok(!minerHtml.includes('/images/games/cat-life-art/wechat-qr.jpg'));
+  assert.ok(!minerHtml.includes('網頁版已停止公開入口'));
+  assert.ok(!minerHtml.includes('Browser version unlisted'));
+
+  const trailHtml = renderGamePage({ mode: 'detail', locale, game: trail });
+  assert.ok(trailHtml.includes('https://www.taptap.cn/app/1141281'));
+  assert.ok(trailHtml.includes('/images/games/starfall-trail/taptap-qr.svg'));
+  assert.ok(trailHtml.includes('/images/games/starfall-trail/key-art.webp'));
+  assert.ok(trailHtml.includes('data-channel-id="taptap-store"'));
+  assert.ok(trailHtml.includes('sc-game-feature-icon-well'));
+  assert.ok(!trailHtml.includes('網頁版已停止公開入口'));
+  assert.ok(!trailHtml.includes('Browser version unlisted'));
+});

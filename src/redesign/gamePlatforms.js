@@ -2,15 +2,19 @@ export const GAME_PLATFORMS = {
   macos: { icon: 'laptop', tone: 'mac' },
   ios: { icon: 'mobile', tone: 'ios' },
   wechat: { icon: 'wechat', tone: 'wechat' },
+  crazygames: { icon: 'web', tone: 'crazygames' },
+  taptap: { icon: 'zap', tone: 'taptap' },
   steam: { icon: 'gamepad', tone: 'steam' },
   web: { icon: 'web', tone: 'web' },
   android: { icon: 'mobile', tone: 'android' },
 };
 
-export const ECOSYSTEM_PLATFORMS = ['ios', 'macos', 'wechat', 'steam'];
+export const ECOSYSTEM_PLATFORMS = ['ios', 'macos', 'wechat', 'crazygames', 'taptap', 'steam'];
 
 export const MAC_APP_STORE_URL = 'https://apps.apple.com/app/id6834426813';
 export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
+export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
+export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 
 const iosChannel = {
   id: 'ios-appstore',
@@ -36,6 +40,8 @@ const macChannel = {
 // Note: Content Admin publishing validation still expects browser runtime fields
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
+const MINER_ART = '/images/games/starfall-miner/';
+const TRAIL_ART = '/images/games/starfall-trail/';
 
 const wechatChannel = {
   id: 'wechat-minigame',
@@ -52,6 +58,50 @@ const wechatChannel = {
   copyKey: 'catLifeWechat',
 };
 
+const starfallMinerCrazyGamesChannel = {
+  id: 'crazygames-web',
+  platform: 'crazygames',
+  status: 'live',
+  primary: true,
+  href: STARFALL_MINER_CRAZYGAMES_URL,
+  qr: {
+    url: MINER_ART + 'crazygames-qr.svg',
+    width: 240,
+    height: 240,
+    captionKey: 'crazygamesQrHint',
+    altKey: 'crazygamesQrAlt',
+  },
+  copyKey: 'starfallMinerCrazyGames',
+};
+
+const starfallMinerWechatChannel = {
+  id: 'wechat-minigame',
+  platform: 'wechat',
+  status: 'live',
+  primary: false,
+  href: null,
+  searchOnly: {
+    searchName: '星陨矿主',
+  },
+  copyKey: 'starfallMinerWechat',
+};
+
+const starfallTrailTapTapChannel = {
+  id: 'taptap-store',
+  platform: 'taptap',
+  status: 'live',
+  primary: true,
+  href: STARFALL_TRAIL_TAPTAP_URL,
+  qr: {
+    url: TRAIL_ART + 'taptap-qr.svg',
+    width: 240,
+    height: 240,
+    captionKey: 'taptapQrHint',
+    altKey: 'taptapQrAlt',
+  },
+  copyKey: 'starfallTrailTapTap',
+};
+
 // Shared hub artwork for the games catalog (CG illustration, not a device capture).
 export const GAMES_HUB_ART = {
   panorama: { url: ART + 'street.webp', width: 2400, height: 480 },
@@ -60,6 +110,7 @@ export const GAMES_HUB_ART = {
 export const GAME_RELEASES = {
   'cat-life-game': {
     webRetired: true,
+    modernLayout: true,
     copy: {
       'zh-Hant': {
         title: '養貓日記本 · 小橘與雪球',
@@ -84,7 +135,117 @@ export const GAME_RELEASES = {
     ],
     channels: [iosChannel, macChannel, wechatChannel],
   },
+  'starfall-miner': {
+    webRetired: false,
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '星隕礦主',
+        summary: '五分鐘一局的深層星礦掘金與撤離冒險：挖穿星隕礦脈、搭配局內肉鴿強化，帶回珍稀礦石鍛造隨機詞條工具，把礦主小屋裝滿星際藏品。',
+        featuresKicker: 'CORE LOOP',
+        featuresTitle: '五分鐘一局，越挖越上頭',
+        platformsIntro: '支援瀏覽器即時公開試玩，也可在微信小遊戲裡直接搜尋遊玩。',
+        languages: 'CrazyGames 網頁版支援英文與簡體中文；微信小遊戲版提供簡體中文。',
+        notesLabel: '遊玩與進度說明',
+        notesText: 'CrazyGames 打開網頁即可免費即時試玩；手機端可掃碼前往，或直接打開微信小遊戲搜尋「星陨矿主」隨時開局。',
+        closingTitle: '拎起星能礦鎬，立刻下礦。',
+        closingText: '五分鐘就能跑完一趟撤離循環——馬上在 CrazyGames 試玩，或到微信小遊戲搜尋「星陨矿主」。',
+      },
+      en: {
+        title: 'Starfall Miner',
+        summary: 'A punchy 5-minute deep-mining and extraction loop: carve through meteoric veins, stack roguelite upgrades mid-run, forge random-affix tools, and deck out your miner cabin with relics.',
+        featuresKicker: 'CORE LOOP',
+        featuresTitle: 'Five-minute runs, endless builds',
+        platformsIntro: 'Jump straight in on CrazyGames in your browser, or search inside WeChat Mini Games.',
+        languages: 'CrazyGames supports English and Simplified Chinese; the WeChat Mini Game is in Simplified Chinese.',
+        notesLabel: 'Play & saves',
+        notesText: 'Play free right in your browser on CrazyGames with zero download, scan the QR code on mobile, or search "星陨矿主" in WeChat Mini Games.',
+        closingTitle: 'Grab your drill and head underground.',
+        closingText: 'Run a full 5-minute mining extraction on CrazyGames, or search "星陨矿主" inside WeChat Mini Games.',
+      },
+    },
+    art: {
+      key: { url: MINER_ART + 'key-art.webp', small: MINER_ART + 'key-art-720.webp', width: 1200, height: 675 },
+    },
+    features: [
+      { key: 'minerDig', image: MINER_ART + 'feature-mine.webp', width: 400, height: 433 },
+      { key: 'minerBuild', image: MINER_ART + 'feature-roguelite.webp', width: 320, height: 866 },
+      { key: 'minerForge', image: MINER_ART + 'feature-forge.webp', width: 420, height: 576 },
+      { key: 'minerCabin', image: MINER_ART + 'feature-cabin.webp', width: 400, height: 525 },
+    ],
+    channels: [starfallMinerCrazyGamesChannel, starfallMinerWechatChannel],
+  },
+  'starfall-trail': {
+    webRetired: false,
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '鐵履逐星',
+        summary: '明快手繪賽璐璐風格的俯視角坦克動作冒險：駕駛三款特色戰車，橫跨六大戰役 36 道關卡，改造車間火力與星隼導彈，衝擊賽季遠征榜單。',
+        featuresKicker: 'TANK ACTION',
+        featuresTitle: '經典坦克手感的現代化進階',
+        platformsIntro: '現已登陸 TapTap，支援點擊直達或手機掃碼進入官方頁面體驗。',
+        languages: '遊戲介面提供簡體中文。',
+        notesLabel: '平台與體驗說明',
+        notesText: '透過 TapTap 進入官方頁面，手機可直接掃描二維碼打開，隨時開啟單局爽快戰役與賽季遠征。',
+        closingTitle: '發動履帶，駛向星隕要塞。',
+        closingText: '前往 TapTap 官方頁面或掃碼開啟《鐵履逐星》，體驗 36 關戰役與車間改裝。',
+      },
+      en: {
+        title: 'Starfall Trail',
+        summary: 'Cel-shaded top-down tank action across 6 hand-painted campaigns and 36 missions. Pilot three distinct tanks, upgrade twin secondary weapons in the workshop, and climb seasonal expedition leaderboards.',
+        featuresKicker: 'TANK ACTION',
+        featuresTitle: 'Crisp arcade tank combat, rebuilt',
+        platformsIntro: 'Available on TapTap — open the official page directly or scan the QR code on your phone.',
+        languages: 'Game interface is in Simplified Chinese.',
+        notesLabel: 'Platform & access',
+        notesText: 'Open the official TapTap page directly or scan the QR code on mobile to launch into campaigns and seasonal expeditions.',
+        closingTitle: 'Roll out toward the Starfall Fortress.',
+        closingText: 'Visit the official TapTap page or scan the QR code to jump into Starfall Trail.',
+      },
+    },
+    art: {
+      key: { url: TRAIL_ART + 'key-art.webp', small: TRAIL_ART + 'key-art-720.webp', width: 1200, height: 675 },
+      emblem: { url: TRAIL_ART + 'emblem.webp', width: 400, height: 400 },
+    },
+    features: [
+      { key: 'trailCampaigns', icon: 'map', tone: 'warm' },
+      { key: 'trailTanks', icon: 'crosshair', tone: 'sage' },
+      { key: 'trailWorkshop', icon: 'wrench', tone: 'amber' },
+      { key: 'trailSeason', icon: 'trophy', tone: 'slate' },
+    ],
+    channels: [starfallTrailTapTapChannel],
+  },
 };
+
+const STATIC_GAME_SLUGS = Object.keys(GAME_RELEASES).filter(key => GAME_RELEASES[key].staticCatalog);
+
+function buildStaticGameDto(slug, locale) {
+  const release = GAME_RELEASES[slug];
+  if (!release || !release.staticCatalog) return null;
+  const localized = release.copy?.[locale] || release.copy?.['zh-Hant'] || {};
+  const prefix = locale === 'en' ? '/en' : '';
+  return {
+    id: `static-${slug}`,
+    slug,
+    href: `${prefix}/games/${slug}/`,
+    title: localized.title || slug,
+    summary: localized.summary || '',
+    screenshots: [],
+    supportedDevices: [],
+    launchPath: null,
+  };
+}
+
+export function staticCatalogItems(locale) {
+  return STATIC_GAME_SLUGS.map(slug => buildStaticGameDto(slug, locale)).filter(Boolean);
+}
+
+export function findStaticGame(slug, locale) {
+  return buildStaticGameDto(slug, locale);
+}
 
 export function resolveGameCopy(game, locale) {
   const release = game?.slug ? GAME_RELEASES[game.slug] : null;
@@ -92,6 +253,14 @@ export function resolveGameCopy(game, locale) {
   return {
     title: localized?.title || game?.title || '',
     summary: localized?.summary || game?.summary || '',
+    featuresKicker: localized?.featuresKicker || null,
+    featuresTitle: localized?.featuresTitle || null,
+    platformsIntro: localized?.platformsIntro || null,
+    languages: localized?.languages || null,
+    notesLabel: localized?.notesLabel || null,
+    notesText: localized?.notesText || null,
+    closingTitle: localized?.closingTitle || null,
+    closingText: localized?.closingText || null,
   };
 }
 
@@ -105,6 +274,7 @@ export function resolveGameDistribution(game) {
   const keyArt = release?.art?.key
     || (screenshots[0] ? { url: screenshots[0].url, width: screenshots[0].width || 1280, height: screenshots[0].height || 900 } : null);
   const webRetired = Boolean(release?.webRetired);
+  const modernLayout = Boolean(release?.modernLayout || webRetired);
   const supportsBrowserLaunch = !webRetired && game?.launchPath === '/games/cat-life/';
   return {
     channels,
@@ -113,6 +283,7 @@ export function resolveGameDistribution(game) {
     panorama: release?.art?.panorama || null,
     features: release?.features || [],
     webRetired,
+    modernLayout,
     supportsBrowserLaunch,
   };
 }

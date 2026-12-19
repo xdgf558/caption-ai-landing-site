@@ -5,7 +5,7 @@ import { contentBase, slug } from './publicValidation.js';
 import { readMusicResponse } from './musicResponse.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 import { gameCopy } from './gameCopy.js';
-import { resolveGameCopy } from './gamePlatforms.js';
+import { resolveGameCopy, staticCatalogItems, findStaticGame } from './gamePlatforms.js';
 import { macCopy } from './catDiaryMac.js';
 import { renderGamePage } from './gameRender.js';
 import { eventPageConfiguration } from './analyticsModel.js';
@@ -67,8 +67,23 @@ export async function handleStationGamePage(request, env, { clock = Date.now, de
     const model = { mode: route.kind, locale: route.locale, items: [], game: null, error: null, nextCursor: null };
     let status = 200, target;
     try {
-      if (route.kind !== 'catalog') { model.game = (await run(() => get('/games/' + route.slug + '?locale=' + route.locale))).game; target = route.kind === 'mac' ? catDiaryMacHref(route.locale) : model.game.href; }
-      else { const body = await run(() => get('/games?locale=' + route.locale + '&limit=20' + (cursor ? '&cursor=' + cursor : ''))); model.items = body.items; model.nextCursor = body.nextCursor; target = stationHref(route.locale, 'games') + (cursor ? '?cursor=' + cursor : ''); }
+      if (route.kind !== 'catalog') {
+        const staticGame = route.kind === 'detail' ? findStaticGame(route.slug, route.locale) : null;
+        if (staticGame) {
+          model.game = staticGame;
+          target = staticGame.href;
+        } else {
+          model.game = (await run(() => get('/games/' + route.slug + '?locale=' + route.locale))).game;
+          target = route.kind === 'mac' ? catDiaryMacHref(route.locale) : model.game.href;
+        }
+      } else {
+        const body = await run(() => get('/games?locale=' + route.locale + '&limit=20' + (cursor ? '&cursor=' + cursor : '')));
+        const existingSlugs = new Set((body.items || []).map(item => item.slug));
+        const extras = cursor ? [] : staticCatalogItems(route.locale).filter(item => !existingSlugs.has(item.slug));
+        model.items = [...(body.items || []), ...extras];
+        model.nextCursor = body.nextCursor;
+        target = stationHref(route.locale, 'games') + (cursor ? '?cursor=' + cursor : '');
+      }
     } catch (error) { if (route.kind !== 'catalog' && error.status === 404) return null; model.error = { status: error.status || 503 }; status = model.error.status; }
     if (target && url.pathname + url.search !== target) return new Response(null, { status: 302, headers: { ...headers, Location: target } });
     return await run(() => template(request, env, model, status));
