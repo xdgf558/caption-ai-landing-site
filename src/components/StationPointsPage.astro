@@ -1,10 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import IslandServiceLayout from '../layouts/IslandServiceLayout.astro';
 import CreemTrustBadge from './CreemTrustBadge.astro';
 import VipMark from './VipMark.astro';
-import '../styles/home-night.css';
-import '../styles/points-night.css';
-import { musicEntryEnabled } from '../data/music-entry.js';
+import IslandDrawer from './redesign/IslandDrawer.astro';
+import IslandToken from './redesign/IslandToken.astro';
+import { ArrowRight, ChevronLeft, ChevronRight } from '@lucide/astro';
+import '../styles/island-shop.css';
 import { getVipMembershipCopy } from '../data/vip-membership.js';
 import { stationPointsProduct } from '../data/products/station-points';
 
@@ -13,31 +14,28 @@ interface Props {
 }
 
 const { lang = 'zh-Hant' } = Astro.props;
-const vip = getVipMembershipCopy(lang, musicEntryEnabled);
+const vip = getVipMembershipCopy(lang);
 const localeKey = lang === 'zh-Hant' ? 'zhHant' : lang === 'zh-Hans' ? 'zhHans' : lang;
 const copy = {
   'zh-Hant': {
     title: 'Station 積分價格與使用說明',
     description: 'Station Cat 全站通用積分的公開價格、目前用途、未來規劃、退款與帳戶規則。公開價格與實際結帳設定保持一致。',
-    kicker: 'STATION POINTS',
-    heading: '一份餘額，通用於整個 Station Cat。',
-    intro: musicEntryEnabled ? 'Station 積分是 Station Cat 的全站通用數位權益單位，可兌換 VIP 會員及已開放的內容。VIP 服務涵蓋指定小說章節與 VIP 音樂完整收聽；指定軟體下載仍在規劃中。' : 'Station 積分是 Station Cat 的全站通用數位權益單位，可兌換 VIP 會員及已開放的內容。音樂與指定軟體下載規劃作為 VIP 服務提供，目前尚未開放。',
+    heading: '島上商店',
+    intro: '積分可以兌換 VIP 會員。登入貓咪小屋後，選擇方案並確認付款。',
     billing: '一次性購買 · 無自動續費',
-    cta: '登入會員中心購買',
+    cta: '前往小屋購買積分',
     support: '付款或積分協助',
-    useHeading: '一套積分，連接內容與工具',
+    useHeading: '積分可以換什麼？',
     useIntro: vip.useIntro,
     availableHeading: '目前已開放',
     availableStatus: '可使用',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: '付費小說章節', body: '兌換指定章節的閱讀權限。' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: '付費小說章節', body: '兌換指定章節的閱讀權限。', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: '規劃中',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: '每次兌換都由你確認',
@@ -49,11 +47,9 @@ const copy = {
       '未使用積分的退款可聯絡支援申請，是否符合退款條件將依適用法律及結帳服務商政策處理；已兌換或部分使用的數位權益通常不能退款，法律另有規定除外。',
       '稅費、可用付款方式與最終應付金額會在結帳前顯示。購買後，積分會存入登入時使用的 Station Cat 會員帳戶。'
     ],
-    availability: '目前公開商品',
     loading: '正在讀取目前可購買的積分包...',
     unavailable: '積分結帳目前暫停，恢復後會在這裡顯示可購買的積分包。',
     loadFailed: '暫時無法確認積分價格，請稍後重試或聯絡支援。',
-    availabilityBody: '下列價格直接來自目前的結帳設定。購買後會加入同一份全站積分餘額，不會綁定某一本小說或某一款軟體。',
     legal: '購買或使用 Station 積分，即表示你同意本頁規則與 Station Cat 的一般服務條款。',
     terms: '一般服務條款',
     privacy: '隱私政策'
@@ -61,25 +57,22 @@ const copy = {
   'zh-Hans': {
     title: 'Station 积分价格与使用说明',
     description: 'Station Cat 全站通用积分的公开价格、目前用途、未来规划、退款与账户规则。公开价格与实际结账设置保持一致。',
-    kicker: 'STATION POINTS',
-    heading: '一份余额，通用于整个 Station Cat。',
-    intro: musicEntryEnabled ? 'Station 积分是 Station Cat 的全站通用数字权益单位，可兑换 VIP 会员及已开放的内容。VIP 服务涵盖指定小说章节与 VIP 音乐完整收听；指定软件下载仍在规划中。' : 'Station 积分是 Station Cat 的全站通用数字权益单位，可兑换 VIP 会员及已开放的内容。音乐与指定软件下载规划作为 VIP 服务提供，目前尚未开放。',
+    heading: '岛上商店',
+    intro: '积分可以兑换 VIP 会员。登录猫咪小屋后，选择方案并确认付款。',
     billing: '一次性购买 · 无自动续费',
-    cta: '登录会员中心购买',
+    cta: '前往小屋购买积分',
     support: '付款或积分协助',
-    useHeading: '一套积分，连接内容与工具',
+    useHeading: '积分可以换什么？',
     useIntro: vip.useIntro,
     availableHeading: '目前已开放',
     availableStatus: '可使用',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: '付费小说章节', body: '兑换指定章节的阅读权限。' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: '付费小说章节', body: '兑换指定章节的阅读权限。', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: '规划中',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: '每次兑换都由你确认',
@@ -91,11 +84,9 @@ const copy = {
       '未使用积分的退款可联系支持申请，是否符合退款条件将依适用法律及结账服务商政策处理；已兑换或部分使用的数字权益通常不能退款，法律另有规定除外。',
       '税费、可用付款方式与最终应付金额会在结账前显示。购买后，积分会存入登录时使用的 Station Cat 会员账户。'
     ],
-    availability: '目前公开商品',
     loading: '正在读取目前可购买的积分包...',
     unavailable: '积分结账目前暂停，恢复后会在这里显示可购买的积分包。',
     loadFailed: '暂时无法确认积分价格，请稍后重试或联系支持。',
-    availabilityBody: '下列价格直接来自目前的结账设置。购买后会加入同一份全站积分余额，不会绑定某一本小说或某一款软件。',
     legal: '购买或使用 Station 积分，即表示你同意本页规则与 Station Cat 的一般服务条款。',
     terms: '一般服务条款',
     privacy: '隐私政策'
@@ -103,25 +94,22 @@ const copy = {
   en: {
     title: 'Station Points Pricing and Use',
     description: 'Public pricing, current uses, planned capabilities, refunds, and account rules for the site-wide Station Points balance.',
-    kicker: 'STATION POINTS',
-    heading: 'One balance across Station Cat.',
-    intro: musicEntryEnabled ? 'Station Points are Station Cat’s site-wide digital access units for VIP membership and available content. VIP services cover eligible fiction chapters and full playback of VIP music. Selected software downloads are still planned.' : 'Station Points are Station Cat’s site-wide digital access units for VIP membership and available content. Music and selected software downloads are planned as VIP services and are not available yet.',
+    heading: 'Island Shop',
+    intro: 'Redeem points for VIP membership. Sign in at Cat Cottage to choose your pack and confirm payment.',
     billing: 'One-time purchase · No automatic renewal',
-    cta: 'Sign in to purchase',
+    cta: 'Continue to Cat Cottage',
     support: 'Payment or points support',
-    useHeading: 'One points system for content and tools',
+    useHeading: 'What can I redeem?',
     useIntro: vip.useIntro,
     availableHeading: 'Available now',
     availableStatus: 'LIVE',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: 'Paid fiction chapters', body: 'Redeem access to a specific chapter.' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: 'Paid fiction chapters', body: 'Redeem access to a specific chapter.', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: 'PLANNED',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: 'You confirm every redemption',
@@ -133,11 +121,9 @@ const copy = {
       'Contact support to request a refund for unused points. Eligibility follows applicable law and the checkout provider policy. Redeemed or partially used digital rights are generally non-refundable except where law requires otherwise.',
       'Taxes, available payment methods, and the final amount are displayed before payment. Points are credited to the Station Cat member account used at checkout.'
     ],
-    availability: 'Public products available now',
     loading: 'Loading the Station Points packs currently available for purchase...',
     unavailable: 'Station Points checkout is temporarily unavailable. Available packs will appear here when checkout resumes.',
     loadFailed: 'We could not verify the current points price. Please try again later or contact support.',
-    availabilityBody: 'The prices below come directly from the active checkout configuration. A purchase adds to one site-wide balance rather than being tied to a specific novel or app.',
     legal: 'By purchasing or using Station Points, you agree to these rules and Station Cat’s general terms.',
     terms: 'General terms',
     privacy: 'Privacy policy'
@@ -145,25 +131,22 @@ const copy = {
   ja: {
     title: 'Station Points の価格と利用方法',
     description: 'Station Cat 共通の Station Points に関する公開価格、現在の用途、今後の予定、返金、アカウント規則。',
-    kicker: 'STATION POINTS',
-    heading: 'Station Cat 全体で使う、ひとつの残高。',
-    intro: musicEntryEnabled ? 'Station Points は Station Cat 共通のデジタル利用単位で、VIP 会員権や公開済みのコンテンツと交換できます。VIP サービスには対象の小説の章と VIP 楽曲のフル再生が含まれます。対象ソフトウェアのダウンロードは引き続き予定段階です。' : 'Station Points は Station Cat 共通のデジタル利用単位で、VIP 会員権や公開済みのコンテンツと交換できます。音楽と対象ソフトウェアのダウンロードは VIP サービスとして予定しており、現在は未公開です。',
+    heading: '島のショップ',
+    intro: 'ポイントは VIP 会員権に交換できます。猫の家でログインして購入内容を確認してください。',
     billing: '一回払い · 自動更新なし',
-    cta: 'ログインして購入',
+    cta: '猫の家でポイントを購入',
     support: '支払い・ポイントのサポート',
     useHeading: 'コンテンツとツールをつなぐ共通ポイント',
     useIntro: vip.useIntro,
     availableHeading: '現在利用可能',
     availableStatus: '利用可能',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: '有料小説の章', body: '指定した章の閲覧権と交換できます。' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: '有料小説の章', body: '指定した章の閲覧権と交換できます。', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: '予定',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: '交換内容は毎回確認できます',
@@ -175,11 +158,9 @@ const copy = {
       '未使用ポイントの返金はサポートへ申請できます。可否は適用法令と決済事業者の方針に従います。交換済みまたは一部使用済みのデジタル権利は、法令上必要な場合を除き原則返金できません。',
       '税、利用可能な支払方法、最終金額は決済前に表示されます。ポイントは決済時に使用した Station Cat 会員アカウントへ付与されます。'
     ],
-    availability: '現在の公開商品',
     loading: '現在購入できる Station Points パックを読み込んでいます...',
     unavailable: 'Station Points の決済は一時停止中です。再開後、購入可能なパックがここに表示されます。',
     loadFailed: '現在の価格を確認できませんでした。後でもう一度お試しいただくか、サポートへご連絡ください。',
-    availabilityBody: '以下の価格は現在の決済設定から直接取得しています。購入分は特定の小説やアプリに固定されず、共通のポイント残高に追加されます。',
     legal: 'Station Points の購入または利用により、本ページの規則と Station Cat の一般利用規約に同意したものとみなされます。',
     terms: '一般利用規約',
     privacy: 'プライバシーポリシー'
@@ -188,12 +169,17 @@ const copy = {
 
 
 const design = {
-  'zh-Hant': { guide:'查看使用說明', buy:'前往購買', steps:'兌換很簡單', stepTitles:['購買積分','確認兌換內容','權益立即生效'], stepBodies:['登入會員中心，選擇方案並完成付款。','查看所需積分與權益，再確認兌換。','兌換完成後，即可使用指定內容。'], ruleTitles:['數位權益性質','一般不會過期','關於退款','稅費與帳戶'], ctaTitle:'把喜歡的內容慢慢帶回家。', ctaBody:'一份積分，讓喜歡的故事與創作陪伴日常。', member:'前往會員中心' },
-  'zh-Hans': { guide:'查看使用说明', buy:'前往购买', steps:'兑换很简单', stepTitles:['购买积分','确认兑换内容','权益立即生效'], stepBodies:['登录会员中心，选择方案并完成付款。','查看所需积分与权益，再确认兑换。','兑换完成后，即可使用指定内容。'], ruleTitles:['数字权益性质','一般不会过期','关于退款','税费与账户'], ctaTitle:'把喜欢的内容慢慢带回家。', ctaBody:'一份积分，让喜欢的故事与创作陪伴日常。', member:'前往会员中心' },
-  en: { guide:'How points work', buy:'View purchase options', steps:'A simple way to redeem', stepTitles:['Buy points','Confirm your choice','Enjoy your content'], stepBodies:['Sign in, choose a pack and complete payment.','Check the points required and the access included.','Your access starts once redemption is complete.'], ruleTitles:['Digital access units','Generally no expiry','Refunds','Taxes and your account'], ctaTitle:'Bring your favourite stories home.', ctaBody:'One balance connects you with more independent creations.', member:'Open member centre' },
-  ja: { guide:'使い方を見る', buy:'購入へ進む', steps:'交換はシンプルに', stepTitles:['ポイントを購入','交換内容を確認','コンテンツを楽しむ'], stepBodies:['ログインしてプランを選び、お支払い。','必要なポイントと利用できる内容を確認。','交換完了後、対象コンテンツを利用できます。'], ruleTitles:['デジタル利用権','原則有効期限なし','返金について','税金とアカウント'], ctaTitle:'好きな作品を、あなたの日常に。', ctaBody:'ひとつの残高で、もっと多くの創作とつながる。', member:'会員センターへ' }
+  'zh-Hant': { steps:'兌換很簡單', stepTitles:['購買積分','確認兌換內容','權益立即生效'], stepBodies:['登入會員中心，選擇方案並完成付款。','查看所需積分與權益，再確認兌換。','兌換完成後，即可使用指定內容。'], ruleTitles:['數位權益性質','一般不會過期','關於退款','稅費與帳戶'], member:'前往會員中心' },
+  'zh-Hans': { steps:'兑换很简单', stepTitles:['购买积分','确认兑换内容','权益立即生效'], stepBodies:['登录会员中心，选择方案并完成付款。','查看所需积分与权益，再确认兑换。','兑换完成后，即可使用指定内容。'], ruleTitles:['数字权益性质','一般不会过期','关于退款','税费与账户'], member:'前往会员中心' },
+  en: { steps:'A simple way to redeem', stepTitles:['Buy points','Confirm your choice','Enjoy your content'], stepBodies:['Sign in, choose a pack and complete payment.','Check the points required and the access included.','Your access starts once redemption is complete.'], ruleTitles:['Digital access units','Generally no expiry','Refunds','Taxes and your account'], member:'Open member centre' },
+  ja: { steps:'交換はシンプルに', stepTitles:['ポイントを購入','交換内容を確認','コンテンツを楽しむ'], stepBodies:['ログインしてプランを選び、お支払い。','必要なポイントと利用できる内容を確認。','交換完了後、対象コンテンツを利用できます。'], ruleTitles:['デジタル利用権','原則有効期限なし','返金について','税金とアカウント'], member:'会員センターへ' }
 }[lang];
-const icon = (name: string) => `/images/points-night/icons/${name}.svg`;
+const labels = {
+  'zh-Hant': ['積分用途', '購買須知', '帳號支援', '上一個方案', '下一個方案', '積分包'],
+  'zh-Hans': ['积分用途', '购买须知', '账号支持', '上一个方案', '下一个方案', '积分包'],
+  en: ['Using points', 'Shop rules', 'Get help', 'Previous pack', 'Next pack', 'Points pack'],
+  ja: ['使い方', '購入規則', 'サポート', '前のパック', '次のパック', 'ポイントパック']
+}[lang];
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -205,21 +191,20 @@ const structuredData = {
 const clientConfig = {
   copy: {
     billing: copy.billing,
-    buy: design.buy,
     unavailable: copy.unavailable,
     loadFailed: copy.loadFailed
   },
   locale: lang,
-  libraryPath: stationPointsProduct.libraryPaths[localeKey],
   productName: stationPointsProduct.name,
   productUrl: new URL(stationPointsProduct.paths[localeKey], Astro.site || 'https://wwwstationcat.org').toString(),
   statusEndpoint: stationPointsProduct.statusEndpoint
 };
 ---
 
-<BaseLayout
+<IslandServiceLayout
+  activeSection="points"
   homeChrome={true}
-  bodyClass="station-points-night"
+  bodyClass="island-shop"
   title={copy.title}
   description={copy.description}
   lang={lang}
@@ -235,65 +220,79 @@ const clientConfig = {
   <script id="station-points-structured-data" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <script id="station-points-client-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
 
-  <section class="points-hero" aria-labelledby="points-title">
-    <picture><source media="(max-width: 600px)" srcset="/images/points-night/hero-960.webp"/><img class="points-hero-art" src="/images/points-night/hero.webp" width="1792" height="560" alt="" fetchpriority="high" /></picture>
-    <div class="points-hero-copy">
-      <p class="points-eyebrow">{copy.kicker}</p>
-      <h1 id="points-title">{lang.startsWith('zh') ? <><span class="points-title-lead">{copy.heading.split('，')[0]}，</span>{copy.heading.split('，').slice(1).join('，')}</> : copy.heading}</h1>
-      <p class="points-intro">{copy.intro}</p>
-      <div class="points-actions">
-        <a class="points-button points-button-gold is-disabled" id="station-points-purchase" href={stationPointsProduct.libraryPaths[localeKey]} aria-disabled="true" tabindex="-1"><img src={icon('shopping-cart')} alt="" width="20" height="20"/>{copy.cta}</a>
-        <a class="points-button points-button-outline" href="#points-usage">{design.guide}</a>
+  <div class="is-visit">
+    <section class="shop-counter" aria-labelledby="points-title">
+      <div class="shop-picture">
+        <img class="is-scene-art" src="/images/games/island/shop-1440.webp"
+          srcset="/images/games/island/shop-720.webp 720w, /images/games/island/shop-1440.webp 1440w"
+          sizes="(max-width:720px) 100vw, (max-width:1240px) 53vw, 620px"
+          width="1440" height="960" alt="" fetchpriority="high" />
       </div>
-      <CreemTrustBadge lang={lang} id="station-points-trust" hidden />
+      <div class="shop-sales">
+        <h1 id="points-title"><IslandToken kind="coin" />{copy.heading}</h1>
+        <p data-sc-vip-paused={vip.paused}>{copy.intro}</p>
+        <div class="shop-ticket">
+          <div class="shop-ticket-top">
+            <h2>{labels[5]}</h2>
+            <div id="shop-pages" hidden>
+              <button type="button" aria-label={labels[3]}><ChevronLeft size={20} aria-hidden="true" /></button>
+              <output></output>
+              <button type="button" aria-label={labels[4]}><ChevronRight size={20} aria-hidden="true" /></button>
+            </div>
+          </div>
+          <div id="station-points-packs" class="station-points-pack-list" aria-live="polite" aria-atomic="true">{copy.loading}</div>
+        </div>
+        <a class="shop-buy is-disabled" id="station-points-purchase" data-astro-reload
+          href={stationPointsProduct.libraryPaths[localeKey] + '#points'} aria-disabled="true" tabindex="-1">
+          {copy.cta}<ArrowRight aria-hidden="true" size={21}/>
+        </a>
+        <CreemTrustBadge lang={lang} id="station-points-trust" hidden />
+      </div>
+    </section>
+    <div class="is-latches">
+      <IslandDrawer id="points-usage" icon="guide" label={labels[0]} title={copy.useHeading} lang={lang}>
+        <p data-sc-legacy-offer>{copy.useIntro}</p>
+        <section class="shop-benefits">
+          <h3 data-sc-vip-offer>{copy.availableHeading}</h3>
+          {copy.availableUses.map(item => (
+            <article data-sc-legacy-offer={item.chapter || undefined}>
+              <h4>{!item.chapter && <VipMark />}{item.title}<small data-state="active" data-sc-vip-offer>{copy.availableStatus}</small></h4>
+              <p data-sc-vip-summary={item.chapter ? undefined : vip.priceFallback}
+                data-sc-vip-paused={item.chapter ? undefined : vip.paused}>{item.body}</p>
+            </article>
+          ))}
+          <h3>{copy.plannedHeading}</h3>
+          {copy.plannedUses.map(item => <article>
+            <h4>{item.title}<small data-state="planned">{copy.plannedStatus}</small></h4>
+            <p>{item.body}</p>
+          </article>)}
+          <p>{vip.notice}</p>
+        </section>
+        <h3 data-sc-vip-offer>{design.steps}</h3>
+        <ol class="shop-steps" data-sc-vip-offer>{design.stepTitles.map((title,i) => <li><strong>{title}</strong><p>{design.stepBodies[i]}</p></li>)}</ol>
+        <div data-sc-legacy-offer><strong>{copy.redemptionHeading}</strong><p>{copy.redemptionBody}</p></div>
+      </IslandDrawer>
+      <IslandDrawer id="points-rules" icon="rules" label={labels[1]} title={copy.rulesHeading} lang={lang}>
+        {copy.rules.map((text,i) => <section><h3>{design.ruleTitles[i]}</h3><p>{text}</p></section>)}
+        <a class="shop-text-link" href={stationPointsProduct.termsPaths[localeKey]}>{copy.terms}<ArrowRight size={18} /></a>
+      </IslandDrawer>
+      <IslandDrawer id="points-support" icon="help" label={labels[2]} title={copy.support} lang={lang}>
+        <a class="shop-text-link" href={stationPointsProduct.libraryPaths[localeKey]}>{design.member}<ArrowRight size={18} /></a>
+        <a class="shop-text-link" href={`mailto:${stationPointsProduct.supportEmail}`}>{stationPointsProduct.supportEmail}<ArrowRight size={18} /></a>
+      </IslandDrawer>
     </div>
-  </section>
-  <div class="points-content">
-    <section class="points-offer" aria-labelledby="station-points-product-title">
-      <div class="points-section-heading"><h2 id="station-points-product-title">Station Points</h2><p>{copy.availabilityBody}</p></div>
-      <div id="station-points-packs" class="station-points-pack-list" aria-live="polite"><p class="points-loading">{copy.loading}</p></div>
-    </section>
-    <section id="points-usage" class="station-points-capabilities" aria-labelledby="station-points-capabilities-title">
-      <div class="station-points-capabilities__heading points-section-heading"><h2 id="station-points-capabilities-title">{copy.useHeading}</h2><p>{copy.useIntro}</p></div>
-      <div class="station-points-capability-columns">
-        <section class="station-points-capability-group" aria-labelledby="station-points-available-title">
-          <div class="station-points-capability-heading"><img src={icon('book-open')} alt="" width="28" height="28"/><h3 id="station-points-available-title">{copy.availableHeading}</h3></div>
-          <div class="station-points-capability-list">{copy.availableUses.map(item => <article class:list={{'points-vip-benefit': item.title === vip.name}}>
-            {item.title === vip.name ? <VipMark /> : <img src={icon(item.title === vip.music ? 'music-notes' : 'file-text')} alt="" width="30" height="30"/>}
-            <strong>{item.title}</strong><p>{item.body}</p><span class="points-state" data-state="active">{copy.availableStatus}</span>
-          </article>)}</div>
-        </section>
-        <section class="station-points-capability-group" aria-labelledby="station-points-planned-title">
-          <div class="station-points-capability-heading"><img src={icon('cube')} alt="" width="28" height="28"/><h3 id="station-points-planned-title">{copy.plannedHeading}</h3></div>
-          <div class="station-points-capability-list">{copy.plannedUses.map(item => <article>
-            <img src={icon(item.title === vip.music ? 'music-notes' : 'download-simple')} alt="" width="30" height="30"/>
-            <strong>{item.title}</strong><p>{item.body}</p><span class="points-state" data-state="planned">{copy.plannedStatus}</span>
-          </article>)}</div>
-          <p class="points-planned-note">{vip.notice}</p>
-        </section>
-      </div>
-    <section class="points-redemption" aria-labelledby="points-steps-title">
-      <div class="points-section-heading"><h2 id="points-steps-title">{design.steps}</h2></div>
-      <ol class="points-steps">{design.stepTitles.map((title,i) => <li><span class="points-step-number">{i+1}</span><img src={icon(['shopping-cart','file-text','check-circle'][i])} alt="" width="30" height="30"/><div><h3>{title}</h3><p>{design.stepBodies[i]}</p></div></li>)}</ol>
-      <div class="station-points-redemption-note"><strong>{copy.redemptionHeading}</strong><p>{copy.redemptionBody}</p></div>
-    </section>
-    </section>
-    <section class="points-rules" aria-labelledby="station-points-rules-title">
-      <div class="points-section-heading"><h2 id="station-points-rules-title">{copy.rulesHeading}</h2></div>
-      <ul class="points-rules-grid">{copy.rules.map((item,i) => <li><img src={icon(['coins','clock','file-text','credit-card'][i])} alt="" width="28" height="28"/><h3>{design.ruleTitles[i]}</h3><p>{item}</p></li>)}</ul>
-    </section>
-    <section class="points-closing" aria-labelledby="points-closing-title">
-      <img class="points-closing-art" src="/images/points-night/cta.webp" width="1600" height="240" alt="" loading="lazy"/>
-      <div><h2 id="points-closing-title">{design.ctaTitle}</h2><p>{design.ctaBody}</p><div class="points-actions"><a class="points-button points-button-gold" href={stationPointsProduct.libraryPaths[localeKey]}>{design.member}<span aria-hidden="true">→</span></a><a class="points-support" href={`mailto:${stationPointsProduct.supportEmail}`}>{copy.support}</a></div></div>
-    </section>
-    <aside class="points-legal"><p>{copy.legal}</p><div><a href={stationPointsProduct.termsPaths[localeKey]}>{copy.terms}</a><a href={stationPointsProduct.privacyPaths[localeKey]}>{copy.privacy}</a><a href={`mailto:${stationPointsProduct.supportEmail}`}>{stationPointsProduct.supportEmail}</a></div></aside>
+    <aside class="shop-legal">
+      <p>{copy.legal}</p>
+      <a href={stationPointsProduct.termsPaths[localeKey]}>{copy.terms}</a>
+      <a href={stationPointsProduct.privacyPaths[localeKey]}>{copy.privacy}</a>
+    </aside>
   </div>
 
   <script>
     const configNode = document.getElementById('station-points-client-config');
     const structuredDataNode = document.getElementById('station-points-structured-data');
     const packsNode = document.getElementById('station-points-packs');
-    const purchaseLink = document.getElementById('station-points-purchase');
+    const purchaseLink = document.querySelector<HTMLAnchorElement>('#station-points-purchase');
     const config = JSON.parse(configNode?.textContent || '{}');
 
     const formatPrice = (amount, currency) => new Intl.NumberFormat(config.locale || 'en', {
@@ -327,36 +326,37 @@ const clientConfig = {
         return;
       }
 
-      packsNode.classList.toggle('is-single', packs.length === 1);
-      packs.forEach((pack) => {
+      const pages = document.getElementById('shop-pages');
+      const [prev, next] = pages.querySelectorAll('button');
+      const label = pages.querySelector('output');
+      let index = 0;
+      const showPack = (position) => {
+        index = position;
+        const pack = packs[index];
         const item = document.createElement('article');
         item.className = 'station-points-pack';
         const name = document.createElement('strong');
-        name.textContent = pack.label || `${pack.credits} Station Points`;
+        const amount = `${pack.credits} Station Points`;
+        name.textContent = pack.label && !pack.label.includes(String(pack.credits))
+          ? `${pack.label} · ${amount}` : pack.label || amount;
         const price = document.createElement('span');
         price.className = 'station-points-price';
         price.textContent = formatPrice(pack.priceAmount, pack.priceCurrency);
         const billing = document.createElement('small');
         billing.className = 'station-points-billing';
         billing.textContent = config.copy.billing;
-        const art = document.createElement('img');
-        art.src = '/images/points-night/coins.webp';
-        art.alt = '';
-        art.width = 128;
-        art.height = 128;
-        const detail = document.createElement('div');
-        detail.className = 'points-pack-detail';
-        detail.append(name, billing);
-        const purchase = document.createElement('a');
-        purchase.className = 'points-button points-button-gold';
-        purchase.href = config.libraryPath;
-        purchase.textContent = config.copy.buy;
-        const action = document.createElement('div');
-        action.className = 'points-pack-action';
-        action.append(price, purchase);
-        item.append(art, detail, action);
-        packsNode.append(item);
-      });
+        item.append(name, price, billing);
+        packsNode.replaceChildren(item);
+        label.textContent = `${index + 1} / ${packs.length}`;
+        // Carry only the displayed quantity to the member page. It reloads prices before checkout.
+        if (purchaseLink) purchaseLink.hash = packs.length > 1 ? 'points?credits=' + encodeURIComponent(pack.credits) : 'points';
+        prev.disabled = index === 0;
+        next.disabled = index === packs.length - 1;
+      };
+      pages.hidden = packs.length < 2;
+      prev.addEventListener('click', () => showPack(index - 1));
+      next.addEventListener('click', () => showPack(index + 1));
+      showPack(0);
       setPurchaseAvailability(true);
 
       if (structuredDataNode) {
@@ -369,8 +369,7 @@ const clientConfig = {
             '@type': 'Offer',
             price: pack.priceAmount,
             priceCurrency: pack.priceCurrency,
-            availability: 'https://schema.org/InStock',
-            url: config.productUrl
+                    url: config.productUrl
           }))
         });
       }
@@ -388,4 +387,4 @@ const clientConfig = {
         setPurchaseAvailability(false);
       });
   </script>
-</BaseLayout>
+</IslandServiceLayout>

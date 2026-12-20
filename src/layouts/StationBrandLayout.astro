@@ -1,9 +1,8 @@
 ---
 import IslandNavigation from '../components/redesign/IslandNavigation.astro';
 import BrandNavigation from '../components/redesign/BrandNavigation.astro';
-import Glyph from '../components/redesign/Glyph.astro';
-import { stationCopy, stationSections, stationHref, stationPolicyHref } from '../redesign/routes.js';
-import { siteConfig } from '../data/site';
+import StationFooter from '../components/redesign/StationFooter.astro';
+import { stationCopy } from '../redesign/routes.js';
 import '../redesign/gentle.css';
 import '../redesign/paper.css';
 interface Props {
@@ -14,7 +13,6 @@ interface Props {
 }
 const { lang = 'zh-Hant', title, description = '', gameRuntime = false, playerSelected = false, preview = false, persistentPlayer = false, island = false, activeSection } = Astro.props;
 const copy = stationCopy[lang];
-const pending = { 'zh-Hant': '平台連結待更新', en: 'Platform link coming soon' }[lang];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -30,28 +28,9 @@ const pending = { 'zh-Hant': '平台連結待更新', en: 'Platform link coming 
   <body class:list={["station-gentle", island ? "station-island" : "station-paper"]} data-station-shell data-game-runtime={String(gameRuntime)} transition:animate={persistentPlayer ? 'none' : undefined}>
     <a class="sc-skip" href="#station-main">{copy.skip}</a>
     <div class="sc-site-width">
-      {island ? <IslandNavigation lang={lang}/> : <BrandNavigation lang={lang} activeSection={activeSection} />}
+      {island ? <IslandNavigation service={activeSection === 'member'} lang={lang} activeSection={activeSection} /> : <BrandNavigation lang={lang} activeSection={activeSection} />}
       <main id="station-main" tabindex="-1"><slot /></main>
-      <footer class="sc-footer sc-container" data-station-chrome>
-        <a class="sc-brand sc-footer-brand" href={stationHref(lang, 'home')}>
-          <img src="/images/station-gentle/cat-mark.webp" width="30" height="30" alt="" />
-          <span><strong>Station Cat</strong>{!island && <small>Independent games by Station Cat.</small>}</span>
-        </a>
-        <nav class="sc-footer-links" aria-label={copy.navigation}>{stationSections.map(section => <a href={stationHref(lang, section)} data-astro-reload={section === 'member' ? true : undefined}>{copy[section]}</a>)}</nav>
-        <div class="sc-footer-end">
-          <div class="sc-social">
-            <button type="button" disabled title={pending} aria-label={'Spotify · ' + pending}><Glyph name="spotify" size={17} /></button>
-            <button type="button" disabled title={pending} aria-label={'YouTube · ' + pending}><Glyph name="youtube" size={17} /></button>
-            <button type="button" disabled title={pending} aria-label={'Instagram · ' + pending}><Glyph name="instagram" size={17} /></button>
-            <a href={siteConfig.xUrl} aria-label="Station Cat on X" target="_blank" rel="noopener noreferrer"><Glyph name="x" size={17} /></a>
-          </div>
-          <nav class="sc-footer-policies" aria-label={copy.privacy + ' · ' + copy.terms}>
-            <a href={stationPolicyHref(lang, 'privacy')}>{copy.privacy}</a><a href={stationPolicyHref(lang, 'terms')}>{copy.terms}</a>
-          </nav>
-          <span>© {new Date().getUTCFullYear()} Station Cat · <a href={'mailto:' + siteConfig.supportEmail}>{copy.support}</a></span>
-        </div>
-        <slot name="analytics-controls" />
-      </footer>
+      <StationFooter lang={lang} island={island} service={island && activeSection === 'member'}><slot name="analytics-controls" /></StationFooter>
     </div>
     <div class="sc-player-dock" data-sc-player-dock data-station-chrome transition:persist={persistentPlayer ? 'station-music-player' : undefined} transition:animate="none" hidden={!playerSelected || !Astro.slots.has('player')}><slot name="player" /></div>
     <slot name="fixture-controls" />

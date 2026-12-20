@@ -1,26 +1,47 @@
 ---
 import { ChevronDown, UserRound } from '@lucide/astro';
-import { stationHref, stationLanguageHref, stationLanguageNames, stationLocales } from '../../redesign/routes.js';
-const { lang } = Astro.props;
+import { islandGameLinks, stationCopy, stationPolicyHref, stationHref, stationLanguageHref, stationLanguageNames, stationLocales } from '../../redesign/routes.js';
+const { lang, activeSection, service = false } = Astro.props;
 const en = lang === 'en';
-const games = stationHref(lang,'games');
-const path = Astro.url.pathname;
+// Service pages can be served before the Worker enables game routes.
+const copy = stationCopy[lang];
+const links = service ? [
+  { section: 'home', href: stationHref(lang, 'home'), label: copy.home },
+  { section: 'privacy', href: stationPolicyHref(lang, 'privacy'), label: copy.privacy },
+  { section: 'terms', href: stationPolicyHref(lang, 'terms'), label: copy.terms },
+] : islandGameLinks(lang);
+const path = activeSection === 'member' || activeSection === 'about'
+  ? stationHref(lang, activeSection, '', { brandRoutes: true })
+  : Astro.url.pathname;
 ---
 <header class="is-header" data-station-chrome>
   <a class="is-wordmark" href={stationHref(lang, 'home')}>
     <img src="/images/station-gentle/cat-mark.webp" width="55" height="55" alt="" />Station Cat
   </a>
-  <nav aria-label={en ? 'Games' : '遊戲導覽'}>
-    <a href={stationHref(lang,'home')} data-section="home">{en ? 'Game map' : '遊戲地圖'}</a>
-    <a href={games + 'single-player/'} data-section="single-player">{en ? 'Single-player' : '單機遊戲'}</a>
-    <a href={games + 'online/'} data-section="online">{en ? 'Online games' : '網路遊戲'}</a>
+  <nav aria-label={copy.navigation} data-sc-service-nav={service || undefined}>
+    {links.map(({ section, href, label }) => <a href={href} data-section={section}>{label}</a>)}
   </nav>
   <div class="is-account">
     <details class="is-languages">
       <summary aria-label={en ? 'Language' : '語言'}>{stationLanguageNames[lang]}<ChevronDown size={18}/></summary>
-      <div>{stationLocales.map(locale => <a data-sc-language={locale} href={stationLanguageHref(locale, path)} lang={locale} aria-current={locale === lang ? 'true' : undefined}>{locale === 'en' ? 'English' : '繁體中文'}</a>)}</div>
+      <div>{stationLocales.map(locale => <a data-sc-language={locale} href={stationLanguageHref(locale, path, '', { brandRoutes: true })} lang={locale} aria-current={locale === lang ? 'true' : undefined}>{locale === 'en' ? 'English' : '繁體中文'}</a>)}</div>
     </details>
-    <a data-astro-reload href={en ? '/en/points/' : '/zh-hant/points/'}>{en ? 'Points' : '積分'}</a>
-    <a class="is-member" data-astro-reload href={stationHref(lang,'member')}><UserRound aria-hidden="true" size={22} fill="currentColor"/>{en ? 'Member' : '會員中心'}</a>
+    <a data-astro-reload aria-current={activeSection === 'points' ? 'page' : undefined} href={en ? '/en/points/' : '/zh-hant/points/'}>{en ? 'Points' : '積分'}</a>
+    <a class="is-member" aria-current={activeSection === 'member' ? 'page' : undefined} data-astro-reload href={stationHref(lang,'member')}><UserRound aria-hidden="true" size={22} fill="currentColor"/>{en ? 'Member' : '會員中心'}</a>
   </div>
 </header>
+<script>
+  // Also used outside the game shell and after Astro page transitions.
+  document.addEventListener('click', event => {
+    const menu = document.querySelector<HTMLDetailsElement>('.is-languages[open]');
+    if (menu && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const menu = document.querySelector<HTMLDetailsElement>('.is-languages[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

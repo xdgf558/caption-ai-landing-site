@@ -1,0 +1,83 @@
+body.island-shop { margin:0; background:#fffaf0 }
+.shop-picture { grid-column:2; grid-row:1; border-left:var(--edge) }
+.is-visit .shop-counter { grid-template-columns:1fr 1.12fr }
+.shop-ticket {
+  position:relative; margin:20px 0 16px; color:var(--ink); background:#fff1c9;
+  border:1px solid #d4b26e; border-radius:14px; padding:12px 18px 16px;
+}
+.shop-ticket-top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; padding:0 0 9px; border-bottom:2px dashed #dbb560 }
+.shop-ticket-top h2 { font-size:15px; line-height:1.33; font-weight:800 }
+#shop-pages:not([hidden]) { display:flex; gap:6px; font-weight:750; font-size:14px; align-items:center }
+#shop-pages button { border:1px solid var(--ink); border-radius:8px; background:var(--cream); color:var(--ink); padding:0; display:grid; place-items:center; width:38px; height:38px }
+#shop-pages button:disabled { opacity:.42; cursor:default }
+.island-shop #station-points-packs { display:block; margin:0; padding:12px 0 0; color:var(--soft); font-size:15px }
+.island-shop #station-points-packs .reader-status { background:none; border:none; padding:0; color:inherit; margin:0; font-size:inherit }
+.island-shop .station-points-pack {
+  display:flex; flex-wrap:wrap; align-items:baseline; column-gap:12px; row-gap:4px;
+  background:none; border:none; box-shadow:none; padding:0; margin:0; color:var(--ink);
+}
+.island-shop .station-points-pack strong { font-size:clamp(18px,1.55vw,24px); font-weight:850; line-height:1.2; overflow-wrap:anywhere }
+.island-shop .station-points-pack .station-points-price { font-family:var(--sc-sans); color:#8f400f; margin-left:auto; font-size:clamp(23px,2.2vw,32px); line-height:1.25; font-weight:900 }
+.island-shop .station-points-pack .station-points-billing { width:100%; font-size:14px; color:#634622; font-weight:600 }
+.shop-buy.is-disabled { color:#526071; background:#e1e4de; border-color:#98a5a9; box-shadow:none; cursor:not-allowed }
+.shop-buy svg { flex:none }
+.island-shop #station-points-trust:not([hidden]) { display:flex; justify-content:center; margin:16px 0 0 }
+#station-points-trust .creem-trust__link { min-height:44px; color:var(--ink) }
+.shop-legal {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:16px; width:fit-content;
+  margin:20px auto 0; color:#263b51; border-radius:10px; background:#fffaf0f7; padding:6px 16px;
+  font-size:13px; line-height:1.45; text-align:center;
+}
+.is-visit .shop-legal p { font-size:inherit; line-height:inherit }
+.shop-legal a, .shop-text-link { display:inline-flex; gap:8px; align-items:center; color:var(--sea); font-weight:700; text-underline-offset:3px; min-height:36px }
+.shop-text-link { overflow-wrap:anywhere; min-height:44px }
+.shop-benefits { display:grid; gap:12px; border-bottom:1px dashed #cdb27e; padding-bottom:18px }
+.is-visit .is-drawer-content h3 { font-weight:850; font-size:18px; margin-bottom:3px }
+.is-visit .is-drawer-content p { font-size:15px; color:var(--soft); line-height:1.6 }
+.shop-benefits h4 { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-weight:750 }
+.shop-benefits h4 small { color:#744704; background:#ffe9aa; border-radius:6px; font-size:12px; padding:2px 8px }
+.shop-benefits h4 small[data-state="active"] { background:#d8f0df; color:#105c47 }
+.shop-steps { padding-left:22px; display:grid; gap:10px }
+.shop-steps li::marker { color:var(--sea); font-weight:800 }
+@media(max-width:950px) { .is-visit .shop-counter { grid-template-columns:1.1fr 1fr } }
+@media(max-width:720px) and (orientation:portrait), (max-width:620px) {
+  .is-visit .shop-counter { grid-template-columns:minmax(0,1fr) }
+  .shop-picture { grid-column:auto; border-left:0; border-bottom:var(--edge) }
+  .shop-picture img { object-position:50% 44% }
+  .shop-ticket { margin:10px 0 12px; padding:9px 12px }
+  .shop-ticket-top { padding-bottom:6px }
+  .island-shop .station-points-pack strong { font-size:clamp(15px,4.35vw,19px) }
+  .island-shop .station-points-pack .station-points-price { font-size:21px }
+  .island-shop #station-points-packs { padding-top:8px; font-size:14px }
+  .island-shop .station-points-pack .station-points-billing { font-size:13px }
+  .shop-legal { padding:10px; font-size:12px }
+  .island-shop .shop-buy { font-size:16px; min-height:44px }
+}
+@media(max-height:540px) and (orientation:landscape) and (min-width:541px) {
+  .is-visit .shop-counter { grid-template-columns:minmax(300px,1.15fr) minmax(0,.85fr) }
+  .shop-picture { grid-column:2; border-left:var(--edge); border-bottom:0 }
+  .shop-ticket { margin:8px 0; padding:6px 10px }
+  .shop-ticket-top { padding-bottom:4px }
+  .island-shop #station-points-packs { padding-top:4px; font-size:13px }
+  .island-shop .station-points-pack .station-points-billing { font-size:12px }
+  .island-shop #station-points-trust:not([hidden]) { margin-top:8px }
+  .island-shop .shop-legal { margin-top:12px }
+}
+
+@media(max-height:670px) and (orientation:portrait) {
+  .island-shop .shop-picture { height:15svh }
+  .island-shop .shop-sales { padding:12px 14px }
+  .island-shop .shop-sales>p { font-size:12px }
+  .island-shop #station-points-trust:not([hidden]) { margin-top:8px }
+  .island-shop .shop-legal { margin-top:13px }
+}
+
+@media(max-height:500px) and (min-width:620px) {
+  .shop-sales { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 14px; align-items:center }
+  .shop-sales>p,.shop-ticket,.shop-buy { grid-column:1/-1; margin:0 }
+  .island-shop #station-points-trust:not([hidden]) { grid-column:2; grid-row:1; margin:0 }
+  .island-shop #station-points-trust .creem-trust__link { font-size:11px; min-height:40px; padding:4px 6px; gap:3px }
+}
+@media(max-height:500px) and (min-width:620px) and (max-width:773px) {
+  .island-shop #station-points-trust .creem-trust__link { max-width:124px; text-align:center }
+}

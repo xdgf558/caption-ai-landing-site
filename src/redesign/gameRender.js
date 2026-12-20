@@ -73,24 +73,38 @@ function macIntro(game, locale, pCopy) {
 
 /* ---------- Detail ---------- */
 
-function renderFeatures(features, copy, meta, locale) {
+function renderFeatures(dist, copy, meta, locale) {
   const fCopy = gameFeatureCopy[locale] || gameFeatureCopy['zh-Hant'];
-  const cards = features.filter(f => fCopy[f.key]).map(f => {
-    const media = f.image
+  const features = dist.features.filter(f => fCopy[f.key]);
+  if (!features.length) return '';
+
+  // Illustrated collections (cats and mining) already have game-specific art.
+  // Other releases use a short walkthrough alongside a screen or key art.
+  const illustrated = features.every(f => f.image);
+  const media = dist.screen || dist.keyArt;
+  const story = !illustrated && media;
+  const cards = features.map(f => {
+    const art = f.image
       ? `<div class="sc-game-feature-art"><img src="${e(f.image)}" alt="" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></div>`
-      : `<div class="sc-game-feature-icon-well" data-tone="${e(f.tone || 'warm')}" aria-hidden="true"><span class="sc-game-feature-icon-badge">${icon(f.icon || 'gamepad', 30)}</span></div>`;
+      : '';
     return `<article class="sc-game-feature" data-feature="${e(f.key)}">
-      ${media}
+      ${art}
       <h3>${e(fCopy[f.key].title)}</h3>
       <p>${e(fCopy[f.key].text)}</p>
     </article>`;
   }).join('');
-  if (!cards) return '';
+  const figure = story ? `<figure class="is-story-art">
+    <a href="${e(media.url)}" target="_blank" rel="noopener">${artImage(media, meta.title + ' · ' + (dist.screen ? copy.alt : copy.artAlt))}</a>
+    ${dist.screen ? `<figcaption>${e(copy.screen)}</figcaption>` : ''}
+  </figure>` : '';
   const kicker = meta?.featuresKicker || copy.featuresKicker;
   const heading = meta?.featuresTitle || copy.featuresTitle;
-  return `<section class="sc-game-features" aria-labelledby="sc-game-features-title">
-    <header class="sc-game-section-head">${kicker ? `<p class="sc-game-kicker">${e(kicker)}</p>` : ''}<h2 id="sc-game-features-title">${e(heading)}</h2></header>
-    <div class="sc-game-feature-grid">${cards}</div>
+  return `<section class="sc-game-features${story ? ' is-story' : ''}" aria-labelledby="sc-game-features-title">
+    ${figure}
+    <div>
+      <header class="sc-game-section-head">${kicker ? `<p class="sc-game-kicker">${e(kicker)}</p>` : ''}<h2 id="sc-game-features-title">${e(heading)}</h2></header>
+      <div class="${story ? 'is-story-text' : 'sc-game-feature-grid'}">${cards}</div>
+    </div>
   </section>`;
 }
 
@@ -116,7 +130,12 @@ function renderChannels(channels, copy, pCopy, meta = null) {
     const statusText = ch.status && pCopy.statuses[ch.status] ? pCopy.statuses[ch.status] : '';
     const unavailable = ch.status === 'closed' ? copy.closedAction : copy.comingSoonAction;
     let action;
-    if (ch.href && ch.qr) {
+    let heading = e(c.title);
+    if (channels.length === 1 && ch.href && ch.qr) {
+      // The hero already has the primary launch button. Keep a text link by the code for phones.
+      heading = `<a href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${heading}${icon('external', 16)}</a>`;
+      action = `<div class="sc-game-channel-combo">${renderQrBlock(ch.qr, copy)}</div>`;
+    } else if (ch.href && ch.qr) {
       action = `<div class="sc-game-channel-combo">
         <div class="sc-game-channel-action"><a class="sc-button${ch.primary ? '' : ' sc-button-secondary'}" href="${e(ch.href)}" target="_blank" rel="noopener noreferrer">${e(c.cta)}${icon('external', 16)}</a></div>
         ${renderQrBlock(ch.qr, copy)}
@@ -143,7 +162,7 @@ function renderChannels(channels, copy, pCopy, meta = null) {
           <span class="sc-game-channel-label">${e(channelLabel(ch, pCopy))}</span>
           ${statusText ? `<span class="sc-game-status-tag sc-game-status-${e(ch.status)}">${e(statusText)}</span>` : ''}
         </div>
-        <h3>${e(c.title)}</h3>
+        <h3>${heading}</h3>
         ${c.intro ? `<p>${e(c.intro)}</p>` : ''}
         ${action}
         ${c.steps ? `<p class="sc-game-channel-steps">${e(c.steps)}</p>` : ''}
@@ -233,14 +252,16 @@ function renderDetail(model, copy, pCopy) {
   if (dist.modernLayout) {
     // A feature without localized copy is omitted by renderFeatures.
     const sections = [
-      ['sc-game-features-title', copy.gameplay, renderFeatures(dist.features, copy, meta, model.locale)],
+      ['sc-game-features-title', copy.gameplay, renderFeatures(dist, copy, meta, model.locale)],
       ['sc-game-channels', copy.platformsTitle, channels],
       ['sc-game-facts-title', copy.factsTitle, renderFacts(dist, copy, pCopy, meta, model.locale)],
     ].filter(([, , html]) => html);
     const tabs = sections.map(([id, label]) => `<a href="#${id}">${e(label)}</a>`).join('');
     body = `<nav class="is-tabs" aria-label="${e(copy.sections)}">${tabs}</nav>
       ${sections.map(([, , html]) => html).join('')}
-      ${renderClosing(dist, copy, pCopy, meta)}`;
+      ${dist.channels.length === 1
+        ? `<a href="${back}" class="is-return">${icon('arrow', 18)}${copy.back}</a>`
+        : renderClosing(dist, copy, pCopy, meta)}`;
   } else {
     body = channels + renderLegacyDetail(game, dist, copy, model.locale);
   }

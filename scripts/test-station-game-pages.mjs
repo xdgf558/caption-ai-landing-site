@@ -33,7 +33,9 @@ test('limited category scan distinguishes an unfinished page from a genuinely em
   assert.equal((await readGameCatalog(route, partial.nextCursor, last)).emptyCategory, false);
   const empty = await readGameCatalog(route, null, last);
   assert.equal(empty.emptyCategory, true);
-  assert.match(renderGamePage({ mode: 'catalog', ...route, ...empty }), /目前沒有上架的遊戲/);
+  const emptyPage = renderGamePage({ mode: 'catalog', ...route, ...empty });
+  assert.match(emptyPage, /島上的網路遊戲還沒開張/);
+  assert.match(emptyPage, /href="\/games\/single-player\/"/);
 });
 for (const [prefix, locale] of locales) test(`${locale}: detail navigation links only to rendered, localized sections`, t => {
   const game = { slug: 'test-sections', title: 'Test', href: prefix + '/games/test-sections/' };
@@ -162,7 +164,10 @@ for (const [, locale] of locales) test(`${locale}: starfall-miner and starfall-t
   assert.ok(trailHtml.includes('/images/games/starfall-trail/taptap-qr.svg'));
   assert.ok(trailHtml.includes('/images/games/starfall-trail/key-art.webp'));
   assert.ok(trailHtml.includes('data-channel-id="taptap-store"'));
-  assert.ok(trailHtml.includes('sc-game-feature-icon-well'));
+  assert.ok(trailHtml.includes('is-story-art'));
+  assert.ok(trailHtml.includes('data-feature="trailTanks"'));
+  assert.ok(!trailHtml.includes('sc-game-closing'));
+  assert.equal(trailHtml.split('href="https://www.taptap.cn/app/1141281"').length - 1, 2);
   assert.ok(!trailHtml.includes('網頁版已停止公開入口'));
   assert.ok(!trailHtml.includes('Browser version unlisted'));
 

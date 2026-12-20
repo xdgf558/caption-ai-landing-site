@@ -1,0 +1,136 @@
+/* The cottage and shop sit on the same shore as the game catalogue. */
+.island-shop #main, .station-island #station-main:has([data-sc-member]) {
+  --ink:#091941;
+  --sea:#086987;
+  --cream:#fffaf0;
+  --gold:#ffcf34;
+  --soft:#405473;
+  --edge:2px solid var(--ink);
+  --sc-ink:var(--ink);
+  --sc-muted:var(--soft);
+  --sc-accent:var(--sea);
+  --sc-line:#bccbd1;
+  --sc-promo-surface:#fff0c4;
+  --sc-sans:"Avenir Next",system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  margin:0;
+  max-width:none;
+  width:100%;
+  padding:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  min-height:calc(100svh - clamp(60px,5.05vw,85px));
+  color:var(--ink);
+  font:500 16px/1.5 var(--sc-sans);
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(#57b1f7,#b5e6ff);
+}
+.island-shop #main::before, .station-island #station-main:has([data-sc-member])::before {
+  content:""; position:absolute; inset:auto 0 0; z-index:-1; height:min(100%,max(66vw,645px));
+  background:url('/images/games/island/sky.webp') center bottom / max(100%,980px) auto no-repeat;
+  mask-image:linear-gradient(transparent,#000 18%); pointer-events:none;
+}
+.is-visit, .station-island .reader-center-v2[data-sc-member] {
+  width:min(1152px,92%);
+  padding:clamp(24px,4vh,48px) 0;
+  margin:auto;
+}
+.is-visit *, .is-visit *::before, .is-visit *::after { box-sizing:border-box }
+.is-visit :is(h1,h2,h3,h4,p,ol), .is-drawer :is(h2,h3,h4,p) { margin:0; color:inherit; font-family:inherit; letter-spacing:normal }
+.is-visit :is(button,a) { font-family:inherit; cursor:pointer }
+.is-visit :is(button,a):focus-visible, .reader-center-v2[data-sc-member] :focus-visible { outline:3px solid #04668d; outline-offset:3px }
+.is-visit [hidden],.is-drawer:not([open]) { display:none }
+.is-visually-hidden, .cottage-form-title { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.is-token { flex:none; display:block }
+.shop-counter, .station-island .reader-auth-shell {
+  display:grid;
+  grid-template-columns:1.17fr 1fr;
+  align-items:stretch;
+  overflow:hidden;
+  border:var(--edge);
+  border-radius:26px;
+  background:var(--cream);
+  box-shadow:0 5px 0 var(--ink),0 16px 30px #14548526;
+  min-height:0;
+  gap:0;
+}
+.shop-picture, .cottage-picture { position:relative; min-width:0; min-height:0 }
+.is-scene-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
+.shop-sales, .station-island .reader-auth-card-wrap {
+  min-width:0; align-self:center; padding:clamp(22px,3vw,42px) clamp(24px,3.2vw,48px);
+}
+.shop-sales h1, .station-island .cottage-welcome h1 {
+  display:flex; align-items:center; gap:.28em; font-size:clamp(30px,3.35vw,48px); font-weight:900;
+  letter-spacing:-.035em; line-height:1.15; margin:0;
+}
+:is(.shop-sales,.cottage-welcome) h1 .is-token { width:1.15em; height:1.15em }
+.shop-sales>p,.cottage-welcome>p { margin:8px 0 0; font-size:clamp(14px,1.16vw,16px); color:var(--soft); line-height:1.55 }
+.shop-buy, .station-island [data-sc-member] .reader-v2-button--primary {
+  display:flex; justify-content:center; align-items:center; gap:10px;
+  color:var(--ink); background:var(--gold); border:var(--edge); border-radius:13px;
+  padding:10px 18px; font-size:17px; font-weight:850; line-height:1.25; min-height:50px;
+  box-shadow:0 3px var(--ink); text-decoration:none; text-align:center;
+}
+.shop-buy:hover, .station-island [data-sc-member] .reader-v2-button--primary:not(:disabled):hover { background:#ffdf75; color:var(--ink) }
+.shop-buy:active, .station-island [data-sc-member] .reader-v2-button--primary:not(:disabled):active { transform:translateY(2px); box-shadow:0 1px var(--ink) }
+.is-latches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.5vw,20px); margin-top:26px }
+.is-latches>.sc-member-music { grid-column:1/-1; order:1 }
+.is-latches .is-latch {
+  display:flex; align-items:center; justify-content:center; gap:14px; min-width:0; padding:14px clamp(14px,2.2vw,36px);
+  background:var(--cream); border:var(--edge); border-radius:16px; box-shadow:0 3px var(--ink);
+  font-size:clamp(16px,1.45vw,21px); text-decoration:none; font-weight:800; color:var(--ink); line-height:1.25;
+}
+.is-latch .is-token { width:2.1em; height:2.1em }
+.is-latch>svg:last-child { margin-left:auto; flex:none }
+.is-latches .is-latch:hover, .is-latches .is-latch:focus-visible { color:var(--ink); background:#ffebae }
+.is-drawer {
+  width:min(510px,calc(100% - 28px)); max-height:calc(100dvh - 40px); overflow:auto; overscroll-behavior:contain;
+  padding:0; margin:auto; border:var(--edge); border-radius:19px; box-shadow:0 5px var(--ink);
+  color:var(--ink); background:var(--cream); font:500 15px/1.6 var(--sc-sans);
+}
+.is-drawer::backdrop { background:#06183da8 }
+.is-drawer>header {
+  position:sticky; z-index:1; top:0; display:flex; align-items:center; gap:12px;
+  background:#ffedb9; border-bottom:1px solid #d7bd87; padding:12px 18px;
+}
+.is-drawer>header h2 { font-weight:850; font-size:21px; line-height:1.2 }
+.is-drawer>header .is-token { width:38px; height:38px }
+.is-drawer>header form { margin:0 0 0 auto }
+.is-drawer>header button { display:grid; place-items:center; background:none; color:inherit; border:0; width:44px; height:44px; cursor:pointer }
+.is-drawer-content { padding:22px 24px; display:grid; gap:18px }
+.is-drawer-content>* { min-width:0 }
+@media(max-width:950px) {
+  .shop-counter, .station-island .reader-auth-shell { grid-template-columns:1fr 1.1fr }
+  .shop-sales,.station-island .reader-auth-card-wrap { padding:22px }
+}
+@media(max-width:720px) and (orientation:portrait), (max-width:620px) {
+  .island-shop #main, .station-island #station-main:has([data-sc-member]) { min-height:calc(100svh - 96px) }
+  .is-visit, .station-island .reader-center-v2[data-sc-member] { width:min(530px,calc(100% - 28px)); padding:16px 0 22px }
+  .shop-counter, .station-island .reader-auth-shell { grid-template-columns:minmax(0,1fr); border-radius:19px }
+  .shop-picture, .cottage-picture { height:clamp(112px,22svh,230px) }
+  .shop-sales, .station-island .reader-auth-card-wrap { padding:16px 18px 21px }
+  .shop-sales h1, .station-island .cottage-welcome h1 { font-size:28px }
+  .shop-sales>p,.cottage-welcome>p { font-size:13px; margin-top:5px }
+  .is-latches { gap:8px; margin-top:17px }
+  .is-latches .is-latch { flex-direction:column; gap:5px; padding:9px 2px; font-size:clamp(12px,3.44vw,16px); border-radius:12px; text-align:center }
+  .is-latch .is-token { width:32px; height:32px }
+  .is-latch>svg:last-child { display:none }
+  .is-drawer-content { padding:16px }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .is-visit,.station-island .reader-center-v2[data-sc-member] { width:96%; padding:12px 0 18px }
+  .shop-counter, .station-island .reader-auth-shell { grid-template-columns:minmax(0,.9fr) minmax(306px,1.1fr); border-radius:16px }
+  .shop-picture,.cottage-picture { height:auto }
+  .shop-sales,.station-island .reader-auth-card-wrap { padding:12px 18px 16px }
+  .shop-sales h1, .station-island .cottage-welcome h1 { font-size:24px }
+  .shop-sales>p,.cottage-welcome>p { font-size:12px; margin-top:2px }
+  .is-latches { margin-top:15px; gap:10px }
+  .is-latches .is-latch { flex-direction:row; gap:6px; padding:7px 14px; font-size:14px }
+  .is-latch .is-token { width:28px; height:28px }
+  .shop-buy, .station-island [data-sc-member] .reader-v2-button--primary { min-height:40px; padding:6px 12px; font-size:15px }
+}
+@media(max-width:540px) and (orientation:landscape) {
+  .station-island .reader-auth-shell,.shop-counter { grid-template-columns:1fr }
+  .shop-picture,.cottage-picture { height:100px }
+}

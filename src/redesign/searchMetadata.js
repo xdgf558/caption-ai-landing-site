@@ -1,7 +1,7 @@
 import { musicWebRetired, routeMigrationEnabled, migrationPath, migrationServicePath, publicSearchRoute, brandHref, routeParts, flagOn, legacyFamily, chapterRoute } from './routeMigrationPaths.js';
-import { stationCopy, stationSections, stationLanguageHref, stationHref } from './routes.js';
+import { islandGameLinks, stationCopy, stationSections, stationLanguageHref, stationHref } from './routes.js';
 import { escapeMusicHtml as e } from './musicRender.js';
-import { legacyContentClosed, closedLegacyExtraPage } from './legacyClosure.js';
+import { legacyContentClosed, closedLegacyExtraPage, webVipRedemptionPaused } from './legacyClosure.js';
 
 export const searchOrigin = url => ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ? url.origin : 'https://wwwstationcat.org';
 // The real production host and a separately reviewed switch are both required.
@@ -31,6 +31,15 @@ export function applyMigrationMetadata(request, env, response) {
     .on('head', { element(node) { node.append(metadata, { html: true }); } })
     .on('html', { element(node) { node.setAttribute('data-sc-route-profile', 'brand'); } })
     .on('[data-sc-language]', { element(node) { const lang = node.getAttribute('data-sc-language'); node.setAttribute('href', stationLanguageHref(lang, path, url.search, { brandRoutes: true })); } })
+    .on('[data-sc-service-nav]', { element(node) {
+      node.setInnerContent(islandGameLinks(locale).map(({ section, href, label }) =>
+        `<a href="${e(href)}" data-section="${e(section)}">${e(label)}</a>`).join(''), { html: true });
+      node.removeAttribute('data-sc-service-nav');
+    } })
+    .on('[data-sc-service-home]', { element(node) {
+      node.after(`<a href="${brandHref(locale, 'games')}">${e(copy.games)}</a>`, { html: true });
+      node.removeAttribute('data-sc-service-home');
+    } })
     .on('.night-desktop-nav, .night-mobile-menu > nav, .site-header .nav-links', { element(node) { node.setInnerContent(links, { html: true }); } })
     .on('.night-footer nav, .site-footer .footer-links', { element(node) {
       node.setInnerContent(links +
@@ -49,13 +58,30 @@ export function applyMigrationMetadata(request, env, response) {
       if (parts.segments.length === 1 && parts.segments[0] === 'about') node.setAttribute('href', brandHref(locale, 'about'));
       const family = legacyFamily(targetPath);
       if (legacyContentClosed(env) && (chapterRoute(targetPath) || closedLegacyExtraPage(targetPath))) {
-        node.removeAndKeepContent(); return;
+        // A retired directory entry has no surrounding sentence to preserve.
+        if (node.getAttribute('data-sc-policy-link') !== null) node.remove();
+        else node.removeAndKeepContent();
+        return;
       }
       if (family && !migrationServicePath(targetPath) && !chapterRoute(targetPath)) {
         if (family.game) node.setAttribute('href', brandHref(family.explicit ? family.locale : 'en', 'games') + 'cat-life-game/');
         else node.removeAndKeepContent();
       }
     } });
+  if (legacyContentClosed(env)) {
+    const paused = webVipRedemptionPaused(env);
+    rewrite.on('[data-sc-legacy-offer]', { element(node) { node.remove(); } })
+      .on('[data-sc-vip-paused]', { element(node) {
+        const summary = node.getAttribute(paused ? 'data-sc-vip-paused' : 'data-sc-vip-summary');
+        if (summary) node.setInnerContent(summary);
+        node.removeAttribute('data-sc-vip-summary');
+        node.removeAttribute('data-sc-vip-paused');
+      } });
+    if (paused) {
+      rewrite.on('[data-sc-vip-offer]', { element(node) { node.remove(); } })
+        .on('#reader-membership-panel', { element(node) { node.setAttribute('data-redemption-paused', ''); } });
+    }
+  }
   if (retired) {
     // Remove the entry itself, including the search result row and local-only
     // playlists, without deleting saved tracks or changing account access.

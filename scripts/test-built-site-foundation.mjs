@@ -153,8 +153,11 @@ for (const [locale, route] of [['zh-hant', 'music'], ['en', 'en/music']]) {
   assert.doesNotMatch(footer, /href="[^"]*caption-ai\/(?:privacy|terms|support)\//);
   const terms = await readDist(`${locale}/terms/index.html`);
   assert.match(terms, /id="music-listening-title"/);
-  // Generic product footers and the member center must not become music launch announcements.
-  assert.match(terms, new RegExp(`href="/${locale}/apps/caption-ai/privacy/"`));
+  const privacy = await readDist(`${locale}/privacy/index.html`);
+  const directory = page => page.match(/<div class="link-panel">([\s\S]*?)<\/div>/)?.[1] || '';
+  assert.ok(directory(terms).includes(`href="/${locale}/apps/caption-ai/terms/"`));
+  assert.ok(!directory(terms).includes('/apps/caption-ai/privacy/'));
+  assert.ok(directory(privacy).includes(`href="/${locale}/apps/caption-ai/privacy/"`));
   assert.equal((html.match(/<audio\b/g) || []).length, 1);
 }
 console.log('Built music notices and scoped footer links passed for both locales.');

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createStationRouteRuntime } from '../helpers/station-route-runtime.mjs';
 import { getVipMembershipCopy } from '../../src/data/vip-membership.js';
 import { getReaderLibraryMessages } from '../../src/data/reader-library-client.js';
 
@@ -32,7 +33,6 @@ async function mockMembership(page, options = {}) {
   return writes;
 }
 
-const musicEnabled = process.env.PUBLIC_MUSIC_ENTRY_ENABLED === 'true';
 // zh-hans and ja pages were retired on 2026-11-15.
 const locales = { 'zh-hant': 'zh-Hant', en: 'en' };
 async function expectVipBadge(root) {
@@ -60,13 +60,13 @@ for (const width of [390, 768, 1280]) for (const [path, locale] of Object.entrie
     const button = panel.locator('#reader-membership-redeem');
     const messages = getReaderLibraryMessages(locale);
     await expect(panel).toBeVisible();
-    await expect(panel.locator('#reader-vip-title')).toHaveText(getVipMembershipCopy(locale, musicEnabled).name);
+    await expect(panel.locator('#reader-vip-title')).toHaveText(getVipMembershipCopy(locale).name);
     await expect(panel.locator('#reader-membership-summary-title')).toHaveText(messages.membershipInactive);
     await expect(button).toContainText('VIP');
     await expect(button).toBeEnabled();
     await expect(panel.locator('button')).toHaveCount(1);
-    await expect(panel.locator('[data-vip-planned]')).toHaveCount(2);
-    await expect(panel.locator('[data-vip-planned]').first()).toContainText(getVipMembershipCopy(locale, musicEnabled).musicDescription);
+    await expect(panel.locator('[data-vip-planned]')).toHaveCount(1);
+    await expect(panel.locator('[data-vip-planned]').first()).toContainText(getVipMembershipCopy(locale).softwareDescription);
     await expect(panel.locator('[data-vip-planned] button, [data-vip-planned] a')).toHaveCount(0);
     await expectVipBadge(panel);
     expect(writes).toEqual([]);
@@ -91,18 +91,54 @@ for (const width of [390, 768, 1280]) for (const [path, locale] of Object.entrie
     }
     expect(errors).toEqual([]);
     await page.goto(`/${path}/points/`);
-    const vip = getVipMembershipCopy(locale, musicEnabled);
-    const capabilities = page.locator('.station-points-capabilities');
+    const vip = getVipMembershipCopy(locale);
+    await page.locator('[aria-controls="points-usage"]').click();
+    const capabilities = page.locator('#points-usage[open]');
     await expectVipBadge(capabilities);
     await expect(capabilities).toContainText(vip.name);
-    await expect(capabilities.locator('.station-points-capabilities__heading > p').last()).toHaveText(vip.useIntro);
-    await expect(capabilities.locator('.station-points-capability-group').first().locator('article').first().locator('p')).toHaveText(vip.readingDescription);
-    await expect(capabilities.locator('.station-points-redemption-note > p')).toHaveText(vip.redemptionBody);
-    await expect(capabilities.locator('.station-points-capability-group').last()).toContainText(vip.notice);
-    await expect(capabilities.locator('.station-points-capability-group').last().locator('a, button')).toHaveCount(0);
-    await expect(page.locator('#station-points-planned-title')).toHaveText(vip.plannedHeading);
+    await expect(page.locator('body')).not.toContainText(/音樂|音乐|音楽|楽曲|\bmusic\b/i);
+    await expect(capabilities.locator('p[data-sc-legacy-offer]')).toHaveText(vip.useIntro);
+    await expect(capabilities.locator('[data-sc-vip-summary]')).toHaveText(vip.readingDescription);
+    await expect(capabilities.locator('div[data-sc-legacy-offer] > p')).toHaveText(vip.redemptionBody);
+    const benefits = capabilities.locator('.shop-benefits');
+    await expect(benefits).toContainText(vip.notice);
+    await expect(benefits.locator('a, button')).toHaveCount(0);
+    await expect(benefits.locator('h3').last()).toHaveText(vip.plannedHeading);
+    await page.keyboard.press('Escape');
+    await expect(capabilities).toHaveCount(0);
   });
 }
+
+test('retired web benefits stay closed after sign-in even with stale VIP pricing', async ({ page, baseURL }) => {
+  const runtime = await createStationRouteRuntime({
+    bindings: { STATION_LEGACY_CONTENT_CLOSED: 'true', STATION_MUSIC_PAGES_ENABLED: 'retired' },
+  });
+  try {
+    const writes = await mockMembership(page, { active: true, enabled: true, coversPaid: true });
+    for (const [path, locale] of Object.entries(locales)) {
+      const url = `${baseURL}/${path}/library/`;
+      const response = await runtime.mf.dispatchFetch(url);
+      expect(response.status).toBe(200);
+      const body = await response.text();
+      await page.route(url, route => route.fulfill({ contentType: 'text/html', body }), { times: 1 });
+      await page.setViewportSize(locale === 'en' ? { width: 844, height: 390 } : { width: 390, height: 844 });
+      await page.goto(url);
+      await page.locator('[data-reader-view="vip"]:visible').click();
+      const panel = page.locator('#reader-membership-panel');
+      const vip = getVipMembershipCopy(locale);
+      await expect(panel.locator('#reader-membership-summary-title')).toHaveText(getReaderLibraryMessages(locale).membershipActive);
+      await expect(panel.locator('#reader-membership-summary-detail')).toContainText('2027');
+      await expect(panel.locator('#reader-membership-overview-credits')).toContainText('100');
+      await expect(panel.locator('#reader-membership-rule')).toHaveText(vip.paused);
+      await expect(panel).not.toContainText(vip.reading);
+      await expect(panel.locator('#reader-membership-redeem')).toBeHidden();
+      await expect(panel.locator('#reader-membership-redeem')).toBeDisabled();
+    }
+    expect(writes).toEqual([]);
+  } finally {
+    await runtime.close();
+  }
+});
 
 test('VIP states follow server settings, balance, coverage and session', async ({ page }) => {
   const messages = getReaderLibraryMessages('en');

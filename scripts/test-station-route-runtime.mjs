@@ -11,6 +11,32 @@ after(async () => { await runtime?.close(); });
 const get = (path, { mode, cookie, ...options } = {}) => runtime.mf.dispatchFetch('http://127.0.0.1' + path, {
   redirect: 'manual', ...options, headers: { 'CF-Connecting-IP': '192.0.' + Math.floor(ip / 250) + '.' + (ip++ % 250 + 1),
     ...(mode ? { 'x-sc-fixture-mode': mode } : {}), ...(cookie ? { Cookie: cookie } : {}), ...options.headers } });
+
+test('service navigation resolves against real Assets before migration and with only the member shell enabled', async () => {
+  for (const mode of ['closed', 'member-only']) {
+    const targets = new Set();
+    for (const locale of ['zh-hant', 'en']) {
+      for (const page of mode === 'closed' ? ['points', 'privacy', 'terms'] : ['library']) {
+        const path = `/${locale}/${page}/`;
+        const response = await get(path, { mode });
+        assert.equal(response.status, 200, path);
+        const html = await response.text();
+        const header = html.match(/<header class="is-header"[\s\S]*?<\/header>/)?.[0];
+        const footer = html.match(/<footer class="sc-footer [\s\S]*?<\/footer>/)?.[0];
+        assert.ok(header && footer, path);
+        assert.match(footer, /href="\/about\/"/);
+        assert.doesNotMatch(header + footer, /href="\/(?:en\/)?games\/|href="\/en\/about\//);
+        for (const [, target] of (header + footer).matchAll(/href="(\/[^"]*)"/g)) targets.add(target);
+      }
+    }
+    for (const target of targets) {
+      const linked = await get(target, { mode });
+      assert.equal(linked.status, 200, `${mode} → ${target}`);
+      await linked.body?.cancel();
+    }
+  }
+});
+
 for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) test(`${locale}: new home/about and music/game navigation use actual Worker + native Assets`, async () => {
   for (const path of [prefix+'/', prefix+'/about/', prefix+'/music/', prefix+'/music/iphone/', prefix+'/games/']) {
     const response = await get(path); assert.equal(response.status, 200, path);

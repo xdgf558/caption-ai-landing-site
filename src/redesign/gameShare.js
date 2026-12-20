@@ -23,7 +23,7 @@ export function renderGameShare(model) {
       <div class="is-share-head"><h2 id="is-share-title">${en ? 'Share ' : '分享'}${e(title)}</h2>
         <form method="dialog"><button aria-label="${en ? 'Close' : '關閉'}"><svg aria-hidden="true" width="24" height="24"><use href="#sc-game-close"></use></svg></button></form>
       </div>
-      ${card ? `<img width="1200" height="600" loading="lazy" src="${card}" alt="${e(title)} · ${en ? 'Scan to view game' : '掃碼查看遊戲'}">
+      ${card ? `<img width="1200" height="600" loading="lazy" src="${card}" alt="${e(title)} · ${en ? 'Scan for game details' : '掃碼看遊戲介紹'}">
         <p>${en ? 'For WeChat, save or long-press the image and send it to friends. The QR code opens this game page.' : '微信分享可儲存或長按上方圖片，再傳給好友。掃描圖中 QR Code 即可開啟遊戲介紹。'}</p>` : ''}
       <div class="is-share-actions">
         ${card ? `<a class="is-btn is-gold" href="${card}" download>${en ? 'Save card' : '儲存分享卡'}</a>` : ''}
