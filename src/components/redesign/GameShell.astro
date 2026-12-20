@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ShieldCheck, Monitor, Smartphone, Laptop, Gamepad2, MessageCircle, Globe, ExternalLink, Play, Pause, Headphones, Zap, Map, Crosshair, Wrench, Trophy, Search, Waves, Fish, Store, BookOpen, Layers, Sparkles } from '@lucide/astro';
+import { Share2, X, List, ChevronLeft, ChevronRight, ChevronDown, ArrowRight, ShieldCheck, Monitor, Smartphone, Laptop, Gamepad2, MessageCircle, Globe, ExternalLink, Play, Pause, Headphones, Zap, Map, Crosshair, Wrench, Trophy, Search, Waves, Fish, Store, BookOpen, Layers, Sparkles } from '@lucide/astro';
 import StationBrandLayout from '../../layouts/StationBrandLayout.astro';
 import StationPlayer from './StationPlayer.astro';
 import AnalyticsConsent from './AnalyticsConsent.astro';
@@ -8,17 +8,25 @@ import { ClientRouter } from 'astro:transitions';
 import '../../redesign/music.css';
 import { gameCopy } from '../../redesign/gameCopy.js';
 import '../../redesign/games.css';
+import '../../redesign/island.css';
 interface Props { lang: 'zh-Hant' | 'en' }
 const { lang } = Astro.props;
 const copy = gameCopy[lang];
 ---
-<StationBrandLayout lang={lang} title={copy.title} description={copy.intro} activeSection="games" persistentPlayer preview>
+<StationBrandLayout lang={lang} title={copy.title} description={copy.intro} activeSection="games" persistentPlayer preview island>
   <ClientRouter slot="head" fallback="swap" />
   <StationPlayer slot="player" lang={lang} />
   <AnalyticsConsent slot="analytics-controls" lang={lang} />
   <GameDialog lang={lang} />
   <div data-sc-game-page></div>
   <svg slot="fixture-controls" class="sc-game-symbols" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <symbol id="sc-game-share" viewBox="0 0 24 24"><Share2 size={24}/></symbol>
+    <symbol id="sc-game-close" viewBox="0 0 24 24"><X size={24}/></symbol>
+    <symbol id="sc-game-left" viewBox="0 0 24 24"><ChevronLeft size={24}/></symbol>
+    <symbol id="sc-game-right" viewBox="0 0 24 24"><ChevronRight size={24}/></symbol>
+    <symbol id="sc-game-down" viewBox="0 0 24 24"><ChevronDown size={24}/></symbol>
+    <symbol id="sc-game-list" viewBox="0 0 24 24"><List size={24}/></symbol>
+    <symbol id="sc-game-play" viewBox="0 0 24 24"><Play size={24} fill="currentColor"/></symbol>
     <symbol id="sc-game-arrow" viewBox="0 0 24 24"><ArrowRight size={24} /></symbol>
     <symbol id="sc-game-shield" viewBox="0 0 24 24"><ShieldCheck size={24} /></symbol>
     <symbol id="sc-game-desktop" viewBox="0 0 24 24"><Monitor size={24} /></symbol>
@@ -46,6 +54,7 @@ const copy = gameCopy[lang];
   </defs></svg>
 </StationBrandLayout>
 <script>
+  import { mountIsland } from '../../redesign/islandClient.js';
   import { mountGameEntry } from '../../redesign/gameClient.js';
   import { mountStationGameHost } from '../../redesign/gameHost.js';
   import { getStationMusicSession, disposeStationMusicSession } from '../../redesign/musicPlayerView.js';
@@ -54,9 +63,14 @@ const copy = gameCopy[lang];
     const root = document.querySelector('[data-sc-game-page]');
     if (!root || root.hasAttribute('data-mounted')) return;
     root.setAttribute('data-mounted', 'true');
+    const island = mountIsland(root);
+    if (!document.querySelector('[data-sc-game-dialog]')) {
+      dispose = () => { island(); root.removeAttribute('data-mounted'); };
+      return;
+    }
     getStationMusicSession(document.documentElement.lang);
     const entry = mountGameEntry(), host = mountStationGameHost();
-    dispose = () => { host(); entry(); root.removeAttribute('data-mounted'); };
+    dispose = () => { island(); host(); entry(); root.removeAttribute('data-mounted'); };
   }
   mountPage();
   document.addEventListener('astro:before-swap', event => {

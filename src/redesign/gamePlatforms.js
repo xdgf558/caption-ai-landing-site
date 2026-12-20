@@ -146,6 +146,7 @@ export const GAMES_HUB_ART = {
 
 export const GAME_RELEASES = {
   'cat-life-game': {
+    category: 'single-player',
     webRetired: true,
     modernLayout: true,
     copy: {
@@ -173,6 +174,7 @@ export const GAME_RELEASES = {
     channels: [iosChannel, macChannel, wechatChannel],
   },
   'reed-hat-angler': {
+    category: 'single-player',
     webRetired: false,
     modernLayout: true,
     staticCatalog: true,
@@ -214,6 +216,7 @@ export const GAME_RELEASES = {
     channels: [reedHatAnglerTapTapPlayChannel],
   },
   'antique-coin-match': {
+    category: 'single-player',
     webRetired: false,
     modernLayout: true,
     staticCatalog: true,
@@ -255,6 +258,7 @@ export const GAME_RELEASES = {
     channels: [antiqueCoinMatchTapTapChannel],
   },
   'starfall-miner': {
+    category: 'single-player',
     webRetired: false,
     modernLayout: true,
     staticCatalog: true,
@@ -296,6 +300,7 @@ export const GAME_RELEASES = {
     channels: [starfallMinerCrazyGamesChannel, starfallMinerWechatChannel],
   },
   'starfall-trail': {
+    category: 'single-player',
     webRetired: false,
     modernLayout: true,
     staticCatalog: true,

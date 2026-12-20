@@ -147,14 +147,15 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('production home shell and Worker replacement keep optimized music covers in both locales', async () => {
+test('game island replaces home promotions with five published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
-    const music = html.split('data-home-slot="music"')[1]?.split('data-home-slot="game"')[0];
-    assert(music); assert.match(music, /<img[^>]*src="\/api\/station\/content\/assets\/[a-f0-9-]+\?size=display"/);
-    assert.match(music, /loading="eager" decoding="async"/);
-    assert.doesNotMatch(music, /__cover-files/);
+    assert.match(html, /data-map/);
+    assert.equal((html.match(/data-pin=/g) || []).length, 5);
+    assert.match(html, /map\.webp" fetchpriority="high"/);
+    assert.ok(html.includes('href="' + prefix + '/games/"'));
+    assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
   }
 });
 test('actual pruned Assets and game-only local publications produce both language homes without music or media', async () => {
@@ -203,4 +204,27 @@ test('actual pruned Assets and game-only local publications produce both languag
   }
   const oldStaticFallback = await get('/en/apps/privatepinyin/', { headers: { 'x-sc-fixture-mode': 'closed' } });
   assert.equal(oldStaticFallback.status, 404); await oldStaticFallback.body?.cancel();
+});
+
+test('both languages serve downloadable QR cards and X intents pointing at each canonical game', async () => {
+  for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) {
+    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match']) {
+      const path = prefix + '/games/' + slug + '/';
+      const card = '/images/games/island/share/' + locale + '/' + slug.replace('/', '-') + '.jpg';
+      const detail = await get(path);
+      assert.equal(detail.status, 200, path);
+      const page = await detail.text();
+      assert.ok(page.includes('href="' + card + '" download'), path);
+      assert.ok(page.includes('name="twitter:card" content="summary_large_image"'));
+      for (const key of ['og:image','twitter:image']) {
+        assert.ok(page.includes(key + '" content="http://127.0.0.1' + card + '"'), key);
+      }
+      const intent = new URL(page.match(/href="(https:\/\/twitter.com\/intent\/tweet\?[^"]+)"/)[1].replaceAll('&amp;', '&'));
+      assert.equal(intent.searchParams.get('url'), 'https://wwwstationcat.org' + path);
+      const image = await get(card);
+      assert.equal(image.status, 200, card);
+      assert.match(image.headers.get('content-type'), /image\/jpeg/);
+      await image.body.cancel();
+    }
+  }
 });

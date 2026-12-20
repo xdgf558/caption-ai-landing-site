@@ -1,6 +1,8 @@
+import { renderGameShare } from './gameShare.js';
+import { renderLibrary, renderMap, islandGame } from './island.js';
 import { gameCopy, gamePlatformCopy, gameFeatureCopy } from './gameCopy.js';
 import { gameHostCopy } from './gameHostCopy.js';
-import { GAME_PLATFORMS, ECOSYSTEM_PLATFORMS, GAMES_HUB_ART, resolveGameCopy, resolveGameDistribution } from './gamePlatforms.js';
+import { GAME_PLATFORMS, resolveGameCopy, resolveGameDistribution } from './gamePlatforms.js';
 import { renderCatDiaryMac } from './catDiaryMac.js';
 import { stationHref, catDiaryMacHref } from './routes.js';
 import { escapeMusicHtml as e } from './musicRender.js';
@@ -48,12 +50,6 @@ function artImage(art, alt, { className = '', eager = false, sizes = '(max-width
   return `<img class="${className}" src="${e(art.url)}"${srcset} alt="${e(alt)}" width="${art.width}" height="${art.height}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-function featureChips(features, locale) {
-  const fCopy = gameFeatureCopy[locale] || gameFeatureCopy['zh-Hant'];
-  if (!features.length) return '';
-  return `<ul class="sc-game-chips">${features.map(f => fCopy[f.key] ? `<li><span class="sc-game-chip-art"><img src="${e(f.image)}" alt="" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></span>${e(fCopy[f.key].chip || fCopy[f.key].title)}</li>` : '').join('')}</ul>`;
-}
-
 function openChannelActions(channels, copy, pCopy, { short = false, allSecondary = false, detailHref = '' } = {}) {
   return channels
     .filter(isChannelOpen)
@@ -70,95 +66,9 @@ function openChannelActions(channels, copy, pCopy, { short = false, allSecondary
     .join('');
 }
 
-/* ---------- Catalog ---------- */
-
 function macIntro(game, locale, pCopy) {
   if (game.slug !== 'cat-life-game') return '';
   return `<a class="sc-game-text-link" href="${catDiaryMacHref(locale)}">${e(pCopy.channels.catLifeMac.learn)}${icon('arrow', 16)}</a>`;
-}
-
-function renderSpotlight(game, copy, pCopy, locale) {
-  const dist = resolveGameDistribution(game);
-  const meta = resolveGameCopy(game, locale);
-  const badges = dist.channels.length
-    ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>`
-    : `<div class="sc-game-devices">${devicePills(game, copy)}</div>`;
-  const openCount = dist.channels.filter(isChannelOpen).length;
-  return `<article class="sc-game-spotlight" data-game-slug="${e(game.slug || '')}">
-    <a class="sc-game-spotlight-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { eager: true })}</a>
-    <div class="sc-game-spotlight-body">
-      ${badges}
-      <h2><a href="${e(game.href)}">${e(meta.title)}</a></h2>
-      <p class="sc-game-lede">${e(meta.summary)}</p>
-      ${featureChips(dist.features, locale)}
-      <div class="sc-game-actions">
-        <a class="sc-button" href="${e(game.href)}">${copy.detail}${icon('arrow', 18)}</a>
-        ${openChannelActions(dist.channels, copy, pCopy, { short: openCount > 1, allSecondary: true, detailHref: e(game.href) })}
-      </div>
-      ${macIntro(game, locale, pCopy)}
-    </div>
-  </article>`;
-}
-
-function renderCard(game, copy, pCopy, locale) {
-  const dist = resolveGameDistribution(game);
-  const meta = resolveGameCopy(game, locale);
-  const badges = dist.channels.length
-    ? `<div class="sc-game-badges">${channelPills(dist.channels, pCopy)}</div>`
-    : `<div class="sc-game-devices">${devicePills(game, copy)}</div>`;
-  const quickChannel = dist.channels.find(ch => ch.href);
-  const quickMeta = quickChannel ? channelCopyFor(quickChannel, copy, pCopy) : null;
-  return `<article class="sc-game-card" data-game-slug="${e(game.slug || '')}">
-    <a class="sc-game-card-art" href="${e(game.href)}" tabindex="-1" aria-hidden="true">${artImage(dist.cardArt, meta.title + ' · ' + copy.artAlt, { sizes: '(max-width: 900px) 100vw, 50vw' })}</a>
-    <div class="sc-game-card-body">
-      ${badges}
-      <h3><a href="${e(game.href)}">${e(meta.title)}</a></h3>
-      <p>${e(meta.summary)}</p>
-      <div class="sc-game-card-actions">
-        <a class="sc-button" href="${e(game.href)}">${copy.detail}${icon('arrow', 16)}</a>
-        ${quickChannel ? `<a class="sc-button sc-button-secondary" href="${e(quickChannel.href)}" target="_blank" rel="noopener noreferrer">${icon(platformMeta(quickChannel.platform).icon, 16)}${e(quickMeta.shortCta)}</a>` : ''}
-      </div>
-    </div>
-  </article>`;
-}
-
-function renderRoadmap(items, copy, pCopy) {
-  const activePlatforms = new Set();
-  for (const game of items) for (const ch of resolveGameDistribution(game).channels) if (isChannelOpen(ch)) activePlatforms.add(ch.platform);
-  const chips = ECOSYSTEM_PLATFORMS.map(platform => {
-    const meta = platformMeta(platform);
-    const active = activePlatforms.has(platform);
-    return `<li class="sc-game-eco${active ? ' is-active' : ''}" data-platform="${e(platform)}"><span class="sc-game-eco-icon">${icon(meta.icon, 20)}</span><strong>${e(pCopy.platforms[platform] || platform)}</strong><small>${e(active ? pCopy.statuses.live : pCopy.statuses.coming)}</small></li>`;
-  }).join('');
-  const art = GAMES_HUB_ART.panorama;
-  return `<section class="sc-game-roadmap" aria-labelledby="sc-game-roadmap-title">
-    <div class="sc-game-roadmap-copy">
-      <h2 id="sc-game-roadmap-title">${copy.roadmapTitle}</h2>
-      <p>${copy.roadmapIntro}</p>
-    </div>
-    <ul class="sc-game-eco-list" aria-label="${e(copy.ecosystemLabel)}">${chips}</ul>
-    <img class="sc-game-roadmap-art" src="${e(art.url)}" alt="" width="${art.width}" height="${art.height}" loading="lazy" decoding="async">
-  </section>`;
-}
-
-function renderCatalog(model, copy, pCopy) {
-  const back = stationHref(model.locale, 'games');
-  const items = model.items || [];
-  const [featured, ...rest] = items;
-  return `<section class="sc-game-page sc-games-hub sc-container">
-    <header class="sc-game-heading sc-games-hub-head">
-      <div>
-        <p class="sc-game-kicker">${copy.kicker}</p>
-        <h1 class="sc-heading">${e(copy.title)}</h1>
-        <p>${e(copy.intro)}</p>
-      </div>
-      ${items.length ? `<span class="sc-game-count">${e(copy.count(items.length))}</span>` : ''}
-    </header>
-    ${featured ? renderSpotlight(featured, copy, pCopy, model.locale) : `<p class="sc-game-empty">${copy.empty}</p>`}
-    ${rest.length ? `<h2 class="sc-game-section-title">${copy.moreTitles}</h2><div class="sc-game-grid">${rest.map(game => renderCard(game, copy, pCopy, model.locale)).join('')}</div>` : ''}
-    ${model.nextCursor ? `<a class="sc-button sc-button-secondary sc-game-more" href="${back}?cursor=${encodeURIComponent(model.nextCursor)}">${copy.next}</a>` : ''}
-    ${renderRoadmap(items, copy, pCopy)}
-  </section>`;
 }
 
 /* ---------- Detail ---------- */
@@ -303,17 +213,19 @@ function renderDetail(model, copy, pCopy) {
   const heroActions = dist.channels.length
     ? `<div class="sc-game-actions">${openChannels.length > 3 ? openChannelActions(openChannels.slice(0, 1), copy, pCopy) + `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : openChannelActions(openChannels, copy, pCopy) + (openChannels.length < dist.channels.length ? `<a class="sc-button sc-button-secondary" href="#sc-game-channels">${copy.allPlatforms}</a>` : '')}</div>`
     : '';
-  const isWideArt = Boolean(dist.keyArt && dist.keyArt.width > dist.keyArt.height * 1.3);
+  const entry = islandGame(game, model.locale);
+  const cover = entry.place ? { url: entry.cover, width: 440, height: 420 } : dist.keyArt;
+  const isWideArt = Boolean(cover && cover.width > cover.height * 1.3);
   const hero = `<header class="sc-game-hero${isWideArt ? ' sc-game-hero-wide' : ''}">
     <div class="sc-game-hero-body">
-      <p class="sc-game-kicker">${copy.kicker}</p>
+      <p class="sc-game-kicker">${e(entry.genre || copy.kicker)}</p>
       <h1 class="sc-heading">${e(meta.title)}</h1>
       <p class="sc-game-lede">${e(meta.summary)}</p>
       ${badges}
       ${heroActions}
       ${macIntro(game, model.locale, pCopy)}
     </div>
-    <div class="sc-game-hero-art">${artImage(dist.keyArt, meta.title + ' · ' + copy.artAlt, { eager: true })}</div>
+    <div class="sc-game-hero-art">${cover ? `<a href="${e(dist.keyArt?.url || cover.url)}" target="_blank" rel="noopener">${artImage(cover, meta.title + ' · ' + copy.artAlt, { eager: true })}</a>` : artImage(null)}</div>
   </header>`;
 
   const body = dist.modernLayout
@@ -324,8 +236,9 @@ function renderDetail(model, copy, pCopy) {
     : `${dist.channels.length ? renderChannels(dist.channels, copy, pCopy, meta) : ''}${renderLegacyDetail(game, dist, copy, model.locale)}`;
 
   return `<section class="sc-game-page sc-game-detail-page sc-container">
-    <a class="sc-game-back" href="${back}">${icon('arrow', 18)}${copy.back}</a>
+    <div class="is-detail-nav"><a class="sc-game-back" href="${back}">${icon('arrow', 18)}${copy.back}</a>${renderGameShare(model)}</div>
     ${hero}
+    ${dist.modernLayout ? `<nav class="is-tabs"><a href="#sc-game-features-title">${model.locale === 'en' ? 'Gameplay' : '遊戲玩法'}</a><a href="#sc-game-channels">${copy.platformsTitle}</a><a href="#sc-game-facts-title">${copy.factsTitle}</a></nav>` : ''}
     ${body}
   </section>`;
 }
@@ -337,6 +250,8 @@ export function renderGamePage(model) {
     const back = stationHref(model.locale, 'games');
     return `<section class="sc-game-page sc-container"><header class="sc-game-heading"><p class="sc-game-kicker">${copy.kicker}</p><h1 class="sc-heading">${e(model.game?.title || copy.title)}</h1><p>${e(model.game?.summary || copy.intro)}</p></header><div class="sc-game-empty"><h2>${copy.failed}</h2><a class="sc-button" href="${back}">${copy.retry}</a></div></section>`;
   }
-  if (model.mode === 'mac') return renderCatDiaryMac(model, pCopy.channels.catLifeMac.cta);
-  return model.mode === 'catalog' ? renderCatalog(model, copy, pCopy) : renderDetail(model, copy, pCopy);
+  if (model.mode === 'mac') return renderCatDiaryMac(model, pCopy.channels.catLifeMac.cta, renderGameShare(model));
+  if (model.mode === 'home') return renderMap(model);
+  if (model.mode === 'catalog') return renderLibrary(model);
+  return renderDetail(model, copy, pCopy);
 }

@@ -1,0 +1,26 @@
+---
+import { ChevronDown, UserRound } from '@lucide/astro';
+import { stationHref, stationLanguageHref, stationLanguageNames, stationLocales } from '../../redesign/routes.js';
+const { lang } = Astro.props;
+const en = lang === 'en';
+const games = stationHref(lang,'games');
+const path = Astro.url.pathname;
+---
+<header class="is-header" data-station-chrome>
+  <a class="is-wordmark" href={stationHref(lang, 'home')}>
+    <img src="/images/station-gentle/cat-mark.webp" width="55" height="55" alt="" />Station Cat
+  </a>
+  <nav aria-label={en ? 'Games' : '遊戲導覽'}>
+    <a href={stationHref(lang,'home')} data-section="home">{en ? 'Game map' : '遊戲地圖'}</a>
+    <a href={games + 'single-player/'} data-section="single-player">{en ? 'Single-player' : '單機遊戲'}</a>
+    <a href={games + 'online/'} data-section="online">{en ? 'Online games' : '網路遊戲'}</a>
+  </nav>
+  <div class="is-account">
+    <details class="is-languages">
+      <summary aria-label={en ? 'Language' : '語言'}>{stationLanguageNames[lang]}<ChevronDown size={18}/></summary>
+      <div>{stationLocales.map(locale => <a data-sc-language={locale} href={stationLanguageHref(locale, path)} lang={locale} aria-current={locale === lang ? 'true' : undefined}>{locale === 'en' ? 'English' : '繁體中文'}</a>)}</div>
+    </details>
+    <a data-astro-reload href={en ? '/en/points/' : '/zh-hant/points/'}>{en ? 'Points' : '積分'}</a>
+    <a class="is-member" data-astro-reload href={stationHref(lang,'member')}><UserRound aria-hidden="true" size={22} fill="currentColor"/>{en ? 'Member' : '會員中心'}</a>
+  </div>
+</header>
