@@ -228,17 +228,26 @@ function renderDetail(model, copy, pCopy) {
     <div class="sc-game-hero-art">${cover ? `<a href="${e(dist.keyArt?.url || cover.url)}" target="_blank" rel="noopener">${artImage(cover, meta.title + ' · ' + copy.artAlt, { eager: true })}</a>` : artImage(null)}</div>
   </header>`;
 
-  const body = dist.modernLayout
-    ? `${renderFeatures(dist.features, copy, meta, model.locale)}
-       ${dist.channels.length ? renderChannels(dist.channels, copy, pCopy, meta) : ''}
-       ${renderFacts(dist, copy, pCopy, meta, model.locale)}
-       ${renderClosing(dist, copy, pCopy, meta)}`
-    : `${dist.channels.length ? renderChannels(dist.channels, copy, pCopy, meta) : ''}${renderLegacyDetail(game, dist, copy, model.locale)}`;
+  const channels = dist.channels.length ? renderChannels(dist.channels, copy, pCopy, meta) : '';
+  let body;
+  if (dist.modernLayout) {
+    // A feature without localized copy is omitted by renderFeatures.
+    const sections = [
+      ['sc-game-features-title', copy.gameplay, renderFeatures(dist.features, copy, meta, model.locale)],
+      ['sc-game-channels', copy.platformsTitle, channels],
+      ['sc-game-facts-title', copy.factsTitle, renderFacts(dist, copy, pCopy, meta, model.locale)],
+    ].filter(([, , html]) => html);
+    const tabs = sections.map(([id, label]) => `<a href="#${id}">${e(label)}</a>`).join('');
+    body = `<nav class="is-tabs" aria-label="${e(copy.sections)}">${tabs}</nav>
+      ${sections.map(([, , html]) => html).join('')}
+      ${renderClosing(dist, copy, pCopy, meta)}`;
+  } else {
+    body = channels + renderLegacyDetail(game, dist, copy, model.locale);
+  }
 
   return `<section class="sc-game-page sc-game-detail-page sc-container">
     <div class="is-detail-nav"><a class="sc-game-back" href="${back}">${icon('arrow', 18)}${copy.back}</a>${renderGameShare(model)}</div>
     ${hero}
-    ${dist.modernLayout ? `<nav class="is-tabs"><a href="#sc-game-features-title">${model.locale === 'en' ? 'Gameplay' : '遊戲玩法'}</a><a href="#sc-game-channels">${copy.platformsTitle}</a><a href="#sc-game-facts-title">${copy.factsTitle}</a></nav>` : ''}
     ${body}
   </section>`;
 }

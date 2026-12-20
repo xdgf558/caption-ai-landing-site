@@ -33,7 +33,7 @@ async function template(request, env, model, status) {
   if (!asset || asset.status !== 200 || !asset.headers.get('content-type')?.includes('text/html')) { await asset?.body?.cancel(); throw new Error('MISSING_SHELL'); }
   const html = await readMusicResponse(asset, 128 * 1024);
   if (!html.includes('data-sc-game-page')) throw new Error('MISSING_SHELL');
-  const pageHeaders = model.category && !model.items.length ? { ...headers, 'X-Island-Empty': '1' } : headers;
+  const pageHeaders = model.emptyCategory ? { ...headers, 'X-Island-Empty': '1' } : headers;
   if (request.method === 'HEAD') return new Response(null, { status, headers: pageHeaders });
   const url = new URL(request.url), origin = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ? url.origin : 'https://wwwstationcat.org';
   const metadata = islandMetadata(model, origin);
@@ -51,6 +51,24 @@ async function template(request, env, model, status) {
     .on('body', { element(node) { node.append('<script id="sc-event-bootstrap" type="application/json">'+JSON.stringify(eventPageConfiguration(env))+'</script>',{html:true}); } })
     .transform(new Response(html, { status, headers: pageHeaders }));
 }
+// Category filtering happens after the content API has paginated the source.
+// Skip empty batches, but bound the number of reads under the request deadline.
+export async function readGameCatalog({ locale, category }, cursor, readPage) {
+  const maxBatches = 3;
+  let nextCursor = cursor, items;
+  for (let batch = 0; batch < maxBatches; batch++) {
+    const page = await readPage(nextCursor);
+    const games = page.items || [];
+    const slugs = new Set(games.map(game => game.slug));
+    const extras = nextCursor ? [] : staticCatalogItems(locale).filter(game => !slugs.has(game.slug));
+    items = islandItems([...games, ...extras], locale, category);
+    nextCursor = page.nextCursor;
+    if (!category || items.length || !nextCursor) break;
+  }
+  const emptyCategory = Boolean(category && !cursor && !items.length && !nextCursor);
+  return { items, nextCursor, emptyCategory };
+}
+
 export async function handleStationGamePage(request, env, { clock = Date.now, deadlineMs = 10000, homeLocale } = {}) {
   const url = new URL(request.url), route = homeLocale ? { kind: 'home', locale: homeLocale } : stationGameRoute(url.pathname);
   if (isStationGameTemplate(url.pathname)) return new Response(null, { status: 404, headers });
@@ -83,11 +101,9 @@ export async function handleStationGamePage(request, env, { clock = Date.now, de
           target = route.kind === 'mac' ? catDiaryMacHref(route.locale) : model.game.href;
         }
       } else {
-        const body = await run(() => get('/games?locale=' + route.locale + '&limit=20' + (cursor ? '&cursor=' + cursor : '')));
-        const existingSlugs = new Set((body.items || []).map(item => item.slug));
-        const extras = cursor ? [] : staticCatalogItems(route.locale).filter(item => !existingSlugs.has(item.slug));
-        model.items = islandItems([...(body.items || []), ...extras], route.locale, route.category);
-        model.nextCursor = body.nextCursor;
+        const catalog = await readGameCatalog(route, cursor, after =>
+          run(() => get('/games?locale=' + route.locale + '&limit=20' + (after ? '&cursor=' + encodeURIComponent(after) : ''))));
+        Object.assign(model, catalog);
         target = route.kind === 'home' ? stationHref(route.locale, 'home') : stationHref(route.locale, 'games') + (route.category ? route.category + '/' : '') + (cursor ? '?cursor=' + cursor : '');
       }
     } catch (error) { if (['mac','detail'].includes(route.kind) && error.status === 404) return null; model.error = { status: error.status || 503 }; status = model.error.status; }

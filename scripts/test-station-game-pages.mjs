@@ -1,9 +1,58 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { handleStationGamePage, stationGameRoute } from '../src/redesign/gamePages.js';
+import { handleStationGamePage, readGameCatalog, stationGameRoute } from '../src/redesign/gamePages.js';
+import { GAME_RELEASES } from '../src/redesign/gamePlatforms.js';
 import { renderGamePage } from '../src/redesign/gameRender.js';
 import { islandItems } from '../src/redesign/island.js';
 const locales = [['', 'zh-Hant'], ['/en', 'en']];
+test('category listing skips source batches with no matches and retains the next unscanned cursor', async () => {
+  const route = stationGameRoute('/en/games/online/');
+  const seen = [];
+  const catalog = await readGameCatalog(route, null, async cursor => {
+    seen.push(cursor);
+    if (!cursor) return { items: Array.from({ length: 20 }, (_, i) => ({ slug: 'solo-' + i, category: 'single-player' })), nextCursor: 'second' };
+    return { items: [{ slug: 'co-op', category: 'online', title: 'Co-op', href: '/en/games/co-op/' }], nextCursor: 'third' };
+  });
+  assert.deepEqual(seen, [null, 'second']);
+  assert.equal(catalog.emptyCategory, false);
+  assert.deepEqual(catalog.items.map(game => game.slug), ['co-op']);
+  const html = renderGamePage({ mode: 'catalog', ...route, ...catalog });
+  assert.match(html, /href="\/en\/games\/online\/\?cursor=third"/);
+  assert.doesNotMatch(html, /No games in this category/);
+});
+test('limited category scan distinguishes an unfinished page from a genuinely empty category', async () => {
+  const route = stationGameRoute('/games/online/');
+  let reads = 0;
+  const partial = await readGameCatalog(route, null, async () => ({ items: [], nextCursor: 'page' + ++reads }));
+  assert.equal(reads, 3);
+  assert.equal(partial.emptyCategory, false);
+  const html = renderGamePage({ mode: 'catalog', ...route, ...partial });
+  assert.doesNotMatch(html, /目前沒有上架的遊戲/);
+  assert.ok(html.includes('/games/online/?cursor=page3'));
+  const last = async () => ({ items: [], nextCursor: null });
+  assert.equal((await readGameCatalog(route, partial.nextCursor, last)).emptyCategory, false);
+  const empty = await readGameCatalog(route, null, last);
+  assert.equal(empty.emptyCategory, true);
+  assert.match(renderGamePage({ mode: 'catalog', ...route, ...empty }), /目前沒有上架的遊戲/);
+});
+for (const [prefix, locale] of locales) test(`${locale}: detail navigation links only to rendered, localized sections`, t => {
+  const game = { slug: 'test-sections', title: 'Test', href: prefix + '/games/test-sections/' };
+  t.after(() => { delete GAME_RELEASES[game.slug]; });
+  for (const features of [[], [{ key: 'unknown' }], GAME_RELEASES['starfall-miner'].features]) {
+    for (const channels of [[], GAME_RELEASES['starfall-miner'].channels]) {
+      GAME_RELEASES[game.slug] = { modernLayout: true, features, channels };
+      const html = renderGamePage({ mode: 'detail', game, locale });
+      const [, label, links] = html.match(/<nav class="is-tabs" aria-label="([^"]+)">([\s\S]*?)<\/nav>/);
+      assert.equal(label, locale === 'en' ? 'Page sections' : '頁面章節');
+      const targets = [...links.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(targets, [
+        ...(features === GAME_RELEASES['starfall-miner'].features ? ['sc-game-features-title'] : []),
+        ...(channels.length ? ['sc-game-channels'] : []), 'sc-game-facts-title',
+      ]);
+      for (const id of targets) assert.ok(html.includes(`id="${id}"`), id);
+    }
+  }
+});
 test('gameplay category is independent of the platform and distribution method', () => {
   const games = [{slug:'reed-hat-angler'}, {slug:'new-game', category:'online'}];
   for (const [category, expected] of [['online','new-game'], ['single-player','reed-hat-angler']]) {

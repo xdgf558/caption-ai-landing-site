@@ -194,3 +194,33 @@ test('island uses published games independently of music promotions and resource
   for(const path of ['/music/site-shell/brand-home/en/','/music/site-shell/brand-about/en/']) assert.equal((await get(path,{mode:'closed'})).status,404);
   const old=await get('/apps/',{mode:'closed'});assert.equal(old.status,301);assert.equal(new URL(old.headers.get('Location'),'http://127.0.0.1').pathname,'/en/apps/');
 });
+test('an unfinished category scan keeps the first URL indexable and the continuation usable', async () => {
+  const db = runtime.db, now = Date.now() - 1000;
+  // Sixty unclassified games plus the existing Cat Diary exceed the scan budget.
+  await db.batch(Array.from({length: 60}, (_, i) => {
+    const id = fixtureId(8000 + i);
+    return [
+      db.prepare('INSERT INTO station_games(id, slug, created_at, updated_at) VALUES (?, ?, ?, ?)').bind(id, 'catalog-fixture-' + i, now, now),
+      db.prepare("INSERT INTO station_game_revisions(id, revision, state, metadata_json, created_at) VALUES (?, 1, 'sealed', ?, ?)")
+        .bind(id, JSON.stringify({ originalLocale: 'en', title: { en: 'Fixture ' + i } }), now),
+      db.prepare("UPDATE station_games SET status='published', published_revision=1, published_at=? WHERE id=?").bind(now, id),
+    ];
+  }).flat());
+  const request = (path, method = 'GET') => runtime.mf.dispatchFetch('https://wwwstationcat.org' + path, {
+    method, redirect: 'manual', headers: { 'x-sc-fixture-mode': 'indexing', 'CF-Connecting-IP': '192.0.3.251' },
+  });
+  const path = '/en/games/online/';
+  for (const method of ['HEAD', 'GET']) {
+    const response = await request(path, method);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.has('X-Robots-Tag'), false);
+    if (method === 'HEAD') continue;
+    const html = await response.text();
+    assert.doesNotMatch(html, /No games in this category/);
+    const [, next] = html.match(/href="(\/en\/games\/online\/\?cursor=[\w-]+)"/);
+    const last = await request(next);
+    assert.equal(last.status, 200);
+    assert.equal(last.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.doesNotMatch(await last.text(), /See more games|No games in this category/);
+  }
+});

@@ -31,7 +31,8 @@ export function mountIsland(root) {
         try {
           const response = await fetch(card.src, { signal: controller.signal });
           if (response.ok && response.headers.get('content-type')?.startsWith('image/jpeg')) {
-            file = new File([await response.blob()], 'Station-Cat.jpg', { type: 'image/jpeg' });
+            const filename = new URL(card.src).pathname.split('/').pop();
+            file = new File([await response.blob()], filename, { type: 'image/jpeg' });
           }
         } catch { /* The link and downloadable card still work independently. */ }
       }
@@ -55,11 +56,25 @@ export function mountIsland(root) {
       }
     });
   }
-  const state = new URLSearchParams(location.hash.slice(1));
-  const remember = () => {
-    const hash = state.size ? '#' + state : '';
-    history.replaceState(history.state, '', location.pathname + location.search + hash);
-    for (const a of document.querySelectorAll('.is-languages a')) a.hash = hash;
+  const initial = new URLSearchParams(location.hash.slice(1));
+  const remember = values => {
+    // Serialize only the current view's fields. A normal anchor (e.g.
+    // #station-main) belongs to the page until the user selects a new state.
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(values)) if (value) params.set(key, value);
+    const hash = params.size ? '#' + params : '';
+    if (hash !== location.hash) {
+      const current = new URLSearchParams(location.hash.slice(1));
+      if (hash || Object.keys(values).some(key => current.has(key))) {
+        try {
+          history.replaceState(history.state, '', location.pathname + location.search + hash);
+        } catch (error) {
+          // WebKit may rate-limit even genuine edits. Keep the controls usable.
+          if (error.name !== 'SecurityError') throw error;
+        }
+      }
+    }
+    for (const a of document.querySelectorAll('.is-languages a')) if (a.hash !== hash) a.hash = hash;
   };
   const pins = [...root.querySelectorAll('[data-pin]')];
   if (pins.length) {
@@ -67,10 +82,9 @@ export function mountIsland(root) {
     const choose = slug => {
       pins.forEach(pin => pin.setAttribute('aria-current', String(pin.dataset.pin === slug)));
       panels.forEach(panel => { panel.hidden = panel.dataset.info !== slug; });
-      state.set('game', slug);
-      remember();
+      remember({ game: slug });
     };
-    if (pins.some(pin => pin.dataset.pin === state.get('game'))) choose(state.get('game'));
+    if (pins.some(pin => pin.dataset.pin === initial.get('game'))) choose(initial.get('game'));
     for (const pin of pins) {
       listen(pin, 'click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -91,12 +105,13 @@ export function mountIsland(root) {
     const pager = library.querySelector('.is-pager');
     const prev = pager.querySelector('[data-prev]'), next = pager.querySelector('[data-next]');
     const empty = library.querySelector('.is-empty');
-    input.value = (state.get('q') || '').slice(0, 80);
-    select.value = state.get('platform') || '';
+    input.value = (initial.get('q') || '').slice(0, 80);
+    select.value = initial.get('platform') || '';
     if (!select.value) select.value = '';
-    let page = Math.max(0, parseInt(state.get('page'), 10) - 1 || 0);
+    let page = Math.max(0, parseInt(initial.get('page'), 10) - 1 || 0);
+    const pageSize = () => Number(getComputedStyle(library).getPropertyValue('--page-size')) || 3;
+    let perPage = pageSize();
     const draw = () => {
-      const perPage = Number(getComputedStyle(library).getPropertyValue('--page-size')) || 3;
       const keywords = input.value.toLowerCase().trim().split(/\s+/);
       const matches = cards.filter(card =>
         (!select.value || card.dataset.platforms.split(' ').includes(select.value)) &&
@@ -113,11 +128,7 @@ export function mountIsland(root) {
       prev.disabled = page === 0;
       next.disabled = page + 1 >= total;
       pager.querySelector('output').textContent = (page + 1) + ' / ' + total;
-      for (const [key, value] of [['page', page ? page + 1 : ''], ['q', input.value], ['platform',select.value]]) {
-        if (value) state.set(key, value);
-        else state.delete(key);
-      }
-      remember();
+      remember({ page: page ? page + 1 : '', q: input.value, platform: select.value });
     };
     listen(input, 'input', () => { page = 0; draw(); });
     listen(select, 'change', () => { page = 0; draw(); });
@@ -129,7 +140,12 @@ export function mountIsland(root) {
       draw();
       input.focus();
     });
-    listen(window, 'resize', draw);
+    listen(window, 'resize', () => {
+      const size = pageSize();
+      if (size === perPage) return;
+      perPage = size;
+      draw();
+    });
     draw();
     library.classList.add('is-ready');
   }
