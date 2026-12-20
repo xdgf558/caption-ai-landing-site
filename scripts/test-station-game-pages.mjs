@@ -1,8 +1,65 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { handleStationGamePage, stationGameRoute } from '../src/redesign/gamePages.js';
+import { handleStationGamePage, readGameCatalog, stationGameRoute } from '../src/redesign/gamePages.js';
+import { GAME_RELEASES } from '../src/redesign/gamePlatforms.js';
 import { renderGamePage } from '../src/redesign/gameRender.js';
+import { islandItems } from '../src/redesign/island.js';
 const locales = [['', 'zh-Hant'], ['/en', 'en']];
+test('category listing skips source batches with no matches and retains the next unscanned cursor', async () => {
+  const route = stationGameRoute('/en/games/online/');
+  const seen = [];
+  const catalog = await readGameCatalog(route, null, async cursor => {
+    seen.push(cursor);
+    if (!cursor) return { items: Array.from({ length: 20 }, (_, i) => ({ slug: 'solo-' + i, category: 'single-player' })), nextCursor: 'second' };
+    return { items: [{ slug: 'co-op', category: 'online', title: 'Co-op', href: '/en/games/co-op/' }], nextCursor: 'third' };
+  });
+  assert.deepEqual(seen, [null, 'second']);
+  assert.equal(catalog.emptyCategory, false);
+  assert.deepEqual(catalog.items.map(game => game.slug), ['co-op']);
+  const html = renderGamePage({ mode: 'catalog', ...route, ...catalog });
+  assert.match(html, /href="\/en\/games\/online\/\?cursor=third"/);
+  assert.doesNotMatch(html, /No games in this category/);
+});
+test('limited category scan distinguishes an unfinished page from a genuinely empty category', async () => {
+  const route = stationGameRoute('/games/online/');
+  let reads = 0;
+  const partial = await readGameCatalog(route, null, async () => ({ items: [], nextCursor: 'page' + ++reads }));
+  assert.equal(reads, 3);
+  assert.equal(partial.emptyCategory, false);
+  const html = renderGamePage({ mode: 'catalog', ...route, ...partial });
+  assert.doesNotMatch(html, /目前沒有上架的遊戲/);
+  assert.ok(html.includes('/games/online/?cursor=page3'));
+  const last = async () => ({ items: [], nextCursor: null });
+  assert.equal((await readGameCatalog(route, partial.nextCursor, last)).emptyCategory, false);
+  const empty = await readGameCatalog(route, null, last);
+  assert.equal(empty.emptyCategory, true);
+  assert.match(renderGamePage({ mode: 'catalog', ...route, ...empty }), /目前沒有上架的遊戲/);
+});
+for (const [prefix, locale] of locales) test(`${locale}: detail navigation links only to rendered, localized sections`, t => {
+  const game = { slug: 'test-sections', title: 'Test', href: prefix + '/games/test-sections/' };
+  t.after(() => { delete GAME_RELEASES[game.slug]; });
+  for (const features of [[], [{ key: 'unknown' }], GAME_RELEASES['starfall-miner'].features]) {
+    for (const channels of [[], GAME_RELEASES['starfall-miner'].channels]) {
+      GAME_RELEASES[game.slug] = { modernLayout: true, features, channels };
+      const html = renderGamePage({ mode: 'detail', game, locale });
+      const [, label, links] = html.match(/<nav class="is-tabs" aria-label="([^"]+)">([\s\S]*?)<\/nav>/);
+      assert.equal(label, locale === 'en' ? 'Page sections' : '頁面章節');
+      const targets = [...links.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(targets, [
+        ...(features === GAME_RELEASES['starfall-miner'].features ? ['sc-game-features-title'] : []),
+        ...(channels.length ? ['sc-game-channels'] : []), 'sc-game-facts-title',
+      ]);
+      for (const id of targets) assert.ok(html.includes(`id="${id}"`), id);
+    }
+  }
+});
+test('gameplay category is independent of the platform and distribution method', () => {
+  const games = [{slug:'reed-hat-angler'}, {slug:'new-game', category:'online'}];
+  for (const [category, expected] of [['online','new-game'], ['single-player','reed-hat-angler']]) {
+    assert.equal(stationGameRoute('/games/' + category + '/').category, category);
+    assert.deepEqual(islandItems(games, 'en', category).map(g => g.slug), [expected]);
+  }
+});
 for (const [prefix, locale] of locales) test(`${locale}: canonical catalog, safe detail and reserved runtime`, async () => {
   assert.equal(stationGameRoute(prefix + '/games/').locale, locale);
   assert.equal(stationGameRoute(prefix + '/games/cat-life-game/').kind, 'detail');
@@ -39,14 +96,14 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
     assert.ok(!html.includes('https://testflight.apple.com/join/UV4nkZnA'));
     assert.ok(html.includes(macStore));
     assert.doesNotMatch(html, /TestFlight|Mac beta|Mac 測試|macos-testflight/i);
-    assert.ok(html.includes('href="' + (locale === 'en' ? '/en' : '') + '/games/cat-life-game/mac/"'));
     assert.ok(html.includes('data-platform="macos"'));
     assert.ok(html.includes('data-platform="wechat"'));
-    // CG key art replaces device screenshots; no capture paths remain.
-    assert.ok(html.includes('/images/games/cat-life-art/key-art.webp'));
+    assert.ok(html.includes('/images/games/island/cat.webp'));
     assert.ok(!html.includes('/images/games/cat-life-mac/'));
-    for (const feature of ['care', 'home', 'work', 'town']) assert.ok(html.includes(`/images/games/cat-life-art/feature-${feature}.webp`));
     if (mode === 'detail') {
+      assert.ok(html.includes('href="' + (locale === 'en' ? '/en' : '') + '/games/cat-life-game/mac/"'));
+      assert.ok(html.includes('/images/games/cat-life-art/key-art.webp'));
+      for (const feature of ['care', 'home', 'work', 'town']) assert.ok(html.includes(`/images/games/cat-life-art/feature-${feature}.webp`));
       assert.ok(html.includes('aria-labelledby="sc-game-features-title"'));
       assert.ok(html.includes('data-channel-id="ios-appstore"'));
       assert.ok(html.includes('data-channel-id="macos-appstore"'));
@@ -73,14 +130,14 @@ test('catalog scales to multiple cat games across WeChat Mini Game and Steam cha
     ],
   };
   const singleHtml = renderGamePage({ mode: 'catalog', locale: 'en', items: [catLife] });
-  assert.ok(singleHtml.includes('sc-game-spotlight'));
-  assert.ok(!singleHtml.includes('class="sc-game-grid"'));
+  assert.equal(singleHtml.match(/class="is-card"/g).length, 1);
+  assert.ok(singleHtml.includes('data-library'));
   const multiHtml = renderGamePage({ mode: 'catalog', locale: 'en', items: [catLife, futureGame] });
-  assert.equal(multiHtml.split('class="sc-game-spotlight"').length - 1, 1);
-  assert.ok(multiHtml.includes('class="sc-game-grid"'));
+  assert.equal(multiHtml.match(/class="is-card"/g).length, 2);
+  assert.ok(multiHtml.includes('data-next'));
   assert.ok(multiHtml.includes('data-game-slug="cat-cafe-puzzle"'));
   assert.ok(multiHtml.includes('data-platform="wechat"'));
-  assert.ok(multiHtml.includes('data-platform="steam"'));
+  assert.ok(!multiHtml.includes('value="steam"'), 'unreleased channels stay out of filters');
   const detailHtml = renderGamePage({ mode: 'detail', locale: 'en', game: futureGame });
   assert.ok(detailHtml.includes('href="https://example.com/wechat"'));
   assert.ok(detailHtml.includes('Coming soon'));

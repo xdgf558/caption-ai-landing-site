@@ -1,3 +1,37 @@
+# Station Cat 游戏岛验收
+
+本机预览使用 `brand-games` 的 Worker 和隔离数据。首页为 [游戏地图](http://127.0.0.1:4348/)，列表为 [游戏图鉴](http://127.0.0.1:4348/games/)。在构建副本中可用 `ISLAND_PORT=4348 npm run preview:games:island` 重新预览。下方保留上一版音乐页面的历史验收记录。
+
+## 选稿与实现
+
+下方两张对比图分别展示首页方案三与图鉴方案一，左侧为选稿，右侧为实测页面。每组均在同一浏览器中按 1487 × 1058 的相同尺寸排版，再等比缩小到 1280 像素宽。初始为繁中、访客、地图选中葦帽漁鋪、图鉴第一页且无筛选。
+
+![地图选稿与浏览器实测](docs/station-cat-redesign/island-evidence/island-map.jpg)
+
+![图鉴选稿与浏览器实测](docs/station-cat-redesign/island-evidence/island-list.jpg)
+
+两页保留深蓝粗体、奶油色导航、金黄主操作与像素插画。地图的五个地标、当前选中项与底部操作区对应选稿。图鉴第一行展示三张完整卡片，搜索和平台筛选在同一行，页码与翻页按钮居中。P3 差异包括重绘后的局部树木和屋顶、系统字体字宽与真实平台名。详情与分享没有单独选稿，采用同一套插画、描边、按钮和底色。
+
+## 修正与局部复查
+
+| 发现 | 修正与实测结果 |
+| --- | --- |
+| P2 详情封面在竖屏留白，在横屏压住文字 | 移除旧版强制比例与排序，竖屏封面铺满，横屏文字和封面分栏。[双语详情](docs/station-cat-redesign/island-evidence/island-mobileDetail.jpg) |
+| P2 英文筛选框截字，横屏猫咪被裁掉 | 缩短标签，给平台选择框留出文字宽度，调整插画焦点。首屏加载按页预留位置。[双语图鉴](docs/station-cat-redesign/island-evidence/island-mobileList.jpg) |
+| P2 较矮窗口的地标挡住副标题，横屏地图被压扁 | 在较矮竖屏收起副标题，短横屏将游戏信息放在地图右侧。五个地标与操作区都能看到。[双语地图](docs/station-cat-redesign/island-evidence/island-mobileMap.jpg) |
+| P2 英文宽屏标题和 Cat Diary 重叠 | 调整英文标题、地标字号和位置。1280 × 720 下逐项复核。[英文地图](docs/station-cat-redesign/island-evidence/island-englishMap.jpg) · [英文图鉴](docs/station-cat-redesign/island-evidence/island-englishList.jpg) |
+| P2 一张卡片在二次压缩后扫码不稳定 | 二维码单元增至 6 像素，保持四格以上留白。全部 12 张原图与 600 × 300、JPEG 质量 65 的重压缩图均解码至对应语言和游戏。[分享框](docs/station-cat-redesign/island-evidence/island-share.jpg) |
+
+移动对照图分别在 390 × 844 与 844 × 390 的浏览器视口中呈现繁中和英文。另检查了 467 × 643 的矮窗口和 1280 × 720 的[桌面详情](docs/station-cat-redesign/island-evidence/island-detail.jpg)。重点查看封面裁切、标题可读性、平台按钮、分享预览及翻页区域。地图和图鉴首屏可操作，完整详情正文可向下阅读。
+
+实测包括选择地标、列表切换、简体别名搜索、平台筛选、无结果后清除、翻页、返回后保留 TapTap 第 2 页、网络游戏空分类、打开和关闭中英文分享框。已核对 Mac 专页与游戏页各自的下载地址和 X 预填链接。未发帖，未调用实际支付，未验证微信客户端或线上 X 抓取效果。浏览器控制台未见错误或警告。
+
+游戏上线构建通过，旧版兼容构建在缺少小说源目录的隔离副本中使用 `ALLOW_EMPTY_SERIAL_CONTENT=1` 通过。游戏、会员、积分、支付、路由、分享及收录相关回归测试共 136 项通过。保留原有的正式域名与搜索开关限制，空分类不收录。
+
+final result: passed
+
+---
+
 # Station Cat Music iPhone 页面 — 第三方案 Design QA
 
 Date: 2026-10-16 (Asia/Singapore)

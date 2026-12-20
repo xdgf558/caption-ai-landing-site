@@ -42,12 +42,12 @@ export const macCopy = {
   },
 };
 
-export function renderCatDiaryMac({ locale, game }, cta) {
+export function renderCatDiaryMac({ locale, game }, cta, share = '') {
   const c = macCopy[locale];
   const store = `<a class="sc-button" href="${MAC_APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${e(cta)}<svg width="17" height="17" aria-hidden="true"><use href="#sc-game-external"></use></svg></a>`;
   const shot = (name, alt, loading) => `<a class="diary-screen" href="/images/games/cat-life-art/mac-${name}.jpg" target="_blank" rel="noopener"><img src="/images/games/cat-life-art/mac-${name}.jpg" width="1440" height="900" alt="${e(alt)}" loading="${loading}" decoding="async"></a>`;
   return `<article class="sc-game-page sc-container diary-mac">
-    <a class="sc-game-back" href="${e(game.href)}"><svg width="18" height="18" aria-hidden="true"><use href="#sc-game-arrow"></use></svg>${e(c.back)}</a>
+    <div class="is-detail-nav"><a class="sc-game-back" href="${e(game.href)}"><svg width="18" height="18" aria-hidden="true"><use href="#sc-game-arrow"></use></svg>${e(c.back)}</a>${share}</div>
     <header class="diary-hero">
       <div>
         <p class="sc-game-kicker">${e(c.availability)}</p>

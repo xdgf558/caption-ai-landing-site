@@ -13,9 +13,10 @@ export function applyMigrationMetadata(request, env, response) {
   if (!path || /^\/(?:api|admin|admin-v2|auth|downloads|music\/site-shell|games\/cat-life)(?:\/|$)/.test(path) ||
     !response.headers.get('content-type')?.includes('text/html') || response.status !== 200) return response;
   const route = publicSearchRoute(path), collection = url.searchParams.has('collection');
-  const indexable = route && !collection && !['q','sort','cursor'].some(key => url.searchParams.has(key)) && searchIndexing(url, env);
+  const indexable = route && !response.headers.has('X-Island-Empty') && !collection && !['q','sort','cursor'].some(key => url.searchParams.has(key)) && searchIndexing(url, env);
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', 'private, no-store'); headers.set('X-Content-Type-Options', 'nosniff');
+  headers.delete('X-Island-Empty');
   headers.delete('Content-Length'); headers.delete('ETag');
   if (indexable) headers.delete('X-Robots-Tag'); else headers.set('X-Robots-Tag', 'noindex, nofollow');
   if (request.method === 'HEAD') return new Response(null, { status: response.status, statusText: response.statusText, headers });

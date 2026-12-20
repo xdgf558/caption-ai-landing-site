@@ -58,6 +58,10 @@ export async function handleStationRouteMigration(request, env, { readerIdentity
     }
     if (brand) {
       if (url.pathname !== brand.href || url.search) return redirect(brand.href);
+      if (brand.section === 'home') {
+        const island = await run(() => handleStationGamePage(request, env, { clock, deadlineMs, homeLocale: brand.locale }));
+        if (island) return island;
+      }
       return await run(() => renderBrandPage(request, env, brand, { clock, deadlineMs }));
     }
     if (search) {

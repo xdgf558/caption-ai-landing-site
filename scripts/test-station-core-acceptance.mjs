@@ -16,9 +16,11 @@ test('T21 integrated native Assets/Worker/D1/R2 fixture and collection boundarie
     assert.deepEqual(observation.migrationLedger.map(name => name.slice(0, 4)), ['0012','0013','0014','0015','0016','0017','0018']);
     const config = await (await get('/api/station/events/config')).json(); assert.equal(config.available, true); assert.equal(config.runtimeGameId, preview.runtime.content.game.id);
   });
-  await t.test('A01 pending homepage stays silent while the unrelated synthetic catalog exists', async () => {
+  await t.test('A01 game island shows playable landmarks without featuring unrelated music', async () => {
     const response = await get('/'), html = await response.text(); assert.equal(response.status, 200);
-    assert.match(html, /主推作品確定後/); assert.doesNotMatch(html, /<(?:audio|video|iframe)\b/); assert.doesNotMatch(html, /晚一點告白/);
+    assert.match(html, /<section\b[^>]*\bdata-map\b/);
+    assert.match(html, /<a\b[^>]*\bdata-pin="reed-hat-angler"/);
+    assert.doesNotMatch(html, /<(?:audio|video|iframe)\b/); assert.doesNotMatch(html, /晚一點告白/);
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
   });
   await t.test('A02 public website offers preview only and preserves old private access enforcement', async () => {

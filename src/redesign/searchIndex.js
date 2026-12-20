@@ -6,6 +6,8 @@ import { searchOrigin, searchIndexing } from './searchMetadata.js';
 import { checkMusicRateLimit } from '../music/rateLimits.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 import { localizedPath, uuid } from './publicValidation.js';
+import { GAME_RELEASES, staticCatalogItems } from './gamePlatforms.js';
+import { categories } from './island.js';
 import { iphoneAppHref } from './iphoneApp.js';
 const pageSize = 10;
 const namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
@@ -29,7 +31,10 @@ export function stationRobotsResponse(request, env) {
     [true, 'true'].includes(env.STATION_CONTENT_PUBLIC_ENABLED);
   const sharePreview = prodPublic && env.STATION_MUSIC_SHARE_ENABLED === 'true';
   const appAds = prodPublic && env.STATION_GAME_PAGES_ENABLED === 'true';
-  const previewRules = sharePreview ? 'User-agent: Twitterbot\nAllow: /music/share/\nDisallow: /\n\n' : '';
+  const gameRules = appAds ? ['','/en'].flatMap(prefix => Object.keys(GAME_RELEASES)
+    .map(slug => 'Allow: ' + prefix + '/games/' + slug + '/')).join('\n') + '\nAllow: /images/games/island/share/\n' : '';
+  const previewRules = sharePreview || gameRules
+    ? 'User-agent: Twitterbot\n' + (sharePreview ? 'Allow: /music/share/\n' : '') + gameRules + 'Disallow: /\n\n' : '';
   const generalRules = indexing
     ? `User-agent: *\nDisallow: /api/\nDisallow: /admin/\nDisallow: /admin-v2/\nDisallow: /music/site-shell/\nSitemap: ${origin}/sitemap.xml\n`
     : (appAds ? 'User-agent: *\nAllow: /app-ads.txt\nDisallow: /\n' : 'User-agent: *\nDisallow: /\n');
@@ -68,6 +73,9 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
   if (shard[1] === 'base') return reply(request, urls([
     ...['home','music','games','about'].map(section => stationLocales.map(lang => [lang, brandHref(lang, section)])),
     stationLocales.map(lang => [lang, iphoneAppHref(lang)]),
+    ...categories.filter(category => Object.values(GAME_RELEASES).some(g => g.staticCatalog && g.category === category))
+      .map(category => stationLocales.map(lang => [lang, brandHref(lang, 'games') + category + '/'])),
+    ...staticCatalogItems('en').map(game => stationLocales.map(lang => [lang, brandHref(lang, 'games') + game.slug + '/'])),
   ], origin), 'application/xml', indexing);
   const [kind, page] = shard[1].split('-'), from = url.searchParams.get('from'), until = url.searchParams.get('until');
   if (Number(page) > 1000) return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
@@ -79,6 +87,7 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
   const options = { locale: 'zh-Hant', now, run, country: '' };
   for (const row of rows) {
     const value = await (kind === 'tracks' ? projectTrack(runtime, row, options) : projectGame(runtime, row, options));
+    if (kind === 'games' && GAME_RELEASES[value?.dto.slug]?.staticCatalog) continue;
     if (value) paths.push(stationLocales.map(lang => [lang, localizedPath(lang, kind === 'tracks' ? 'music/tracks' : 'games', value.dto.slug)]));
     if (kind === 'games' && value?.dto.slug === 'cat-life-game') paths.push(stationLocales.map(lang => [lang, catDiaryMacHref(lang)]));
   }

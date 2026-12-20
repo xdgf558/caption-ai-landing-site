@@ -64,6 +64,16 @@ test('closed general indexing permits only Twitterbot share pages and images whe
   }
   assert.equal(robotsAllowed(withAppAds,'Twitterbot/1.0','/music/share/tracks/a/'),true);
   assert.equal(robotsAllowed(withAppAds,'Twitterbot/1.0','/'),false);
+  const gamesOnly = await stationRobotsResponse(request('/robots.txt'), {
+    STATION_GAME_PAGES_ENABLED:'true', STATION_CONTENT_PUBLIC_ENABLED:'true'
+  }).text();
+  for (const path of ['/games/cat-life-game/mac/', '/en/games/starfall-trail/', '/images/games/island/share/en/starfall-trail.jpg']) {
+    assert.equal(robotsAllowed(gamesOnly,'Twitterbot/1.0',path),true,path);
+    assert.equal(robotsAllowed(gamesOnly,'Googlebot',path),false,path);
+  }
+  for (const path of ['/games/site-shell/en/', '/games/cat-life/', '/api/', '/music/share/tracks/a/']) {
+    assert.equal(robotsAllowed(gamesOnly,'Twitterbot/1.0',path),false,path);
+  }
 });
 
 test('enabled search indexing keeps its original complete wildcard policy', async () => {

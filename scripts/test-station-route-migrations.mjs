@@ -13,6 +13,13 @@ for (const flag of migrationFlags) test(`missing ${flag} preserves legacy dispat
   for (const path of ['/?token=private','/apps/','/music/unknown/child/','/games/','/novel/a/chapter/b/','/sitemap.xml']) {
     assert.equal(await handleStationRouteMigration(new Request('https://wwwstationcat.org' + path, { method: 'POST' }), env), null);
   }
+  for (const path of ['/', '/en/']) {
+    for (const method of ['GET', 'HEAD']) {
+      const request = new Request('https://wwwstationcat.org' + path, { method });
+      assert.equal(await handleStationRouteMigration(request, env), null);
+      assert.equal(await handleStationRouteMigration(request, { ...enabled, [flag]: 'false' }), null);
+    }
+  }
   const response = new Response('unchanged', { headers: { 'Content-Type': 'text/html' } });
   assert.equal(applyMigrationMetadata(new Request('https://wwwstationcat.org/'), env, response), response);
   assert.equal(reads, 0);

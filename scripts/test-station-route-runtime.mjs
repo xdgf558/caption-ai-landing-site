@@ -143,7 +143,12 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
   }
   assert.ok(urls.length>16+20*2);assert.equal(new Set(urls).size,urls.length);
   for(const path of urls) assert.ok(publicSearchRoute(path),path);
-  for (const prefix of ['', '/en']) assert.ok(urls.includes(prefix + '/games/cat-life-game/mac/'));
+  for (const prefix of ['', '/en']) {
+    for (const slug of ['single-player','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','reed-hat-angler']) {
+      assert.ok(urls.includes(prefix + '/games/' + slug + '/'), slug);
+    }
+    assert.ok(!urls.includes(prefix + '/games/online/'));
+  }
   for(const fragment of ['/apps/','/signal/','/novel/','/library/','/games/cat-life/','/site-shell/']) assert.ok(!urls.some(path=>path.includes(fragment)));
   const first=locs.find(loc=>loc.pathname==='/sitemaps/tracks-1.xml');
   const before=await get(first.pathname+first.search), oldXml=await before.text();
@@ -162,17 +167,60 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
 test('index activation requires the production host; production sitemap/robots do not hide retirees from crawlers', async () => {
   const local=await get('/en/about/',{mode:'indexing'});assert.match(await local.text(),/noindex,nofollow/);
   const request=path=>runtime.mf.dispatchFetch('https://wwwstationcat.org'+path,{redirect:'manual',headers:{'x-sc-fixture-mode':'indexing','CF-Connecting-IP':'192.0.3.250'}});
+  for (const path of ['/', '/en/games/', '/games/single-player/', '/en/games/online/', '/en/games/starfall-trail/']) {
+    const response = await request(path);
+    assert.equal(response.status, 200, path);
+    const page = await response.text(), empty = path.endsWith('/online/');
+    assert.equal(response.headers.has('X-Robots-Tag'), empty);
+    assert.ok(page.includes(empty ? 'content="noindex,nofollow"' : 'content="index,follow"'), path);
+    assert.equal((page.match(/rel="canonical"/g) || []).length, 1);
+    assert.ok(page.includes('rel="canonical" href="https://wwwstationcat.org' + path + '"'));
+    assert.equal((page.match(/rel="alternate" hreflang=/g) || []).length, 2);
+    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    assert.equal(data['@type'], path.includes('starfall-trail') ? 'VideoGame' : 'CollectionPage');
+    assert.equal(data.url, 'https://wwwstationcat.org' + path);
+  }
   const about=await request('/en/about/');assert.equal(about.status,200);const html=await about.text();assert.match(html,/content="index,follow"/);assert.match(html,/canonical" href="https:\/\/wwwstationcat.org\/en\/about\//);
   const robots=await request('/robots.txt'), text=await robots.text();assert.ok(!text.includes('Disallow: /signal/'));assert.ok(text.includes('Sitemap: https://wwwstationcat.org/sitemap.xml'));
 });
-test('unpublished home stays empty, synthetic configuration remains explicit and resource failure fails closed', async () => {
+test('island uses published games independently of music promotions and resource failure fails closed', async () => {
   const head=await runtime.db.prepare('SELECT status,published_revision FROM station_home_configs').first();
   await runtime.db.prepare("UPDATE station_home_configs SET status='draft'").run();
-  try {const response=await get('/');assert.equal(response.status,200);const html=await response.text();assert.match(html,/data-home-empty="music"/);assert.ok(!html.includes('data-home-track='));}
+  try {const response=await get('/');assert.equal(response.status,200);const html=await response.text();assert.match(html,/data-map/);assert.ok(!html.includes('data-home-track='));}
   finally {await runtime.db.prepare('UPDATE station_home_configs SET status=?,published_revision=?').bind(head.status,head.published_revision).run();}
   assert.equal((await get('/',{mode:'missing-music-db'})).status,503);
   assert.equal((await get('/',{mode:'missing-assets'})).status,503);
   for(const path of ['/','/sitemap.xml']) assert.equal((await get(path,{mode:'bad-rate-secret'})).status,503);
   for(const path of ['/music/site-shell/brand-home/en/','/music/site-shell/brand-about/en/']) assert.equal((await get(path,{mode:'closed'})).status,404);
   const old=await get('/apps/',{mode:'closed'});assert.equal(old.status,301);assert.equal(new URL(old.headers.get('Location'),'http://127.0.0.1').pathname,'/en/apps/');
+});
+test('an unfinished category scan keeps the first URL indexable and the continuation usable', async () => {
+  const db = runtime.db, now = Date.now() - 1000;
+  // Sixty unclassified games plus the existing Cat Diary exceed the scan budget.
+  await db.batch(Array.from({length: 60}, (_, i) => {
+    const id = fixtureId(8000 + i);
+    return [
+      db.prepare('INSERT INTO station_games(id, slug, created_at, updated_at) VALUES (?, ?, ?, ?)').bind(id, 'catalog-fixture-' + i, now, now),
+      db.prepare("INSERT INTO station_game_revisions(id, revision, state, metadata_json, created_at) VALUES (?, 1, 'sealed', ?, ?)")
+        .bind(id, JSON.stringify({ originalLocale: 'en', title: { en: 'Fixture ' + i } }), now),
+      db.prepare("UPDATE station_games SET status='published', published_revision=1, published_at=? WHERE id=?").bind(now, id),
+    ];
+  }).flat());
+  const request = (path, method = 'GET') => runtime.mf.dispatchFetch('https://wwwstationcat.org' + path, {
+    method, redirect: 'manual', headers: { 'x-sc-fixture-mode': 'indexing', 'CF-Connecting-IP': '192.0.3.251' },
+  });
+  const path = '/en/games/online/';
+  for (const method of ['HEAD', 'GET']) {
+    const response = await request(path, method);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.has('X-Robots-Tag'), false);
+    if (method === 'HEAD') continue;
+    const html = await response.text();
+    assert.doesNotMatch(html, /No games in this category/);
+    const [, next] = html.match(/href="(\/en\/games\/online\/\?cursor=[\w-]+)"/);
+    const last = await request(next);
+    assert.equal(last.status, 200);
+    assert.equal(last.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.doesNotMatch(await last.text(), /See more games|No games in this category/);
+  }
 });
