@@ -27,3 +27,9 @@ body.station-points-night{min-width:0}
 .station-points-night .points-redemption{margin-top:22px}
 .station-points-night .station-points-capability-list .points-vip-benefit{grid-template-columns:64px 1fr auto}
 .station-points-night .points-vip-benefit>.vip-mark{grid-column:1;grid-row:1/3}
+.station-points-night #station-points-packs .reader-status {
+  color:var(--ink);
+  background:#112630;
+  border:1px solid var(--line);
+  padding:14px 18px;
+}

@@ -32,7 +32,6 @@ async function mockMembership(page, options = {}) {
   return writes;
 }
 
-const musicEnabled = process.env.PUBLIC_MUSIC_ENTRY_ENABLED === 'true';
 // zh-hans and ja pages were retired on 2026-11-15.
 const locales = { 'zh-hant': 'zh-Hant', en: 'en' };
 async function expectVipBadge(root) {
@@ -60,13 +59,13 @@ for (const width of [390, 768, 1280]) for (const [path, locale] of Object.entrie
     const button = panel.locator('#reader-membership-redeem');
     const messages = getReaderLibraryMessages(locale);
     await expect(panel).toBeVisible();
-    await expect(panel.locator('#reader-vip-title')).toHaveText(getVipMembershipCopy(locale, musicEnabled).name);
+    await expect(panel.locator('#reader-vip-title')).toHaveText(getVipMembershipCopy(locale).name);
     await expect(panel.locator('#reader-membership-summary-title')).toHaveText(messages.membershipInactive);
     await expect(button).toContainText('VIP');
     await expect(button).toBeEnabled();
     await expect(panel.locator('button')).toHaveCount(1);
-    await expect(panel.locator('[data-vip-planned]')).toHaveCount(2);
-    await expect(panel.locator('[data-vip-planned]').first()).toContainText(getVipMembershipCopy(locale, musicEnabled).musicDescription);
+    await expect(panel.locator('[data-vip-planned]')).toHaveCount(1);
+    await expect(panel.locator('[data-vip-planned]').first()).toContainText(getVipMembershipCopy(locale).softwareDescription);
     await expect(panel.locator('[data-vip-planned] button, [data-vip-planned] a')).toHaveCount(0);
     await expectVipBadge(panel);
     expect(writes).toEqual([]);
@@ -91,10 +90,11 @@ for (const width of [390, 768, 1280]) for (const [path, locale] of Object.entrie
     }
     expect(errors).toEqual([]);
     await page.goto(`/${path}/points/`);
-    const vip = getVipMembershipCopy(locale, musicEnabled);
+    const vip = getVipMembershipCopy(locale);
     const capabilities = page.locator('.station-points-capabilities');
     await expectVipBadge(capabilities);
     await expect(capabilities).toContainText(vip.name);
+    await expect(page.locator('body')).not.toContainText(/音樂|音乐|音楽|楽曲|\bmusic\b/i);
     await expect(capabilities.locator('.station-points-capabilities__heading > p').last()).toHaveText(vip.useIntro);
     await expect(capabilities.locator('.station-points-capability-group').first().locator('article').first().locator('p')).toHaveText(vip.readingDescription);
     await expect(capabilities.locator('.station-points-redemption-note > p')).toHaveText(vip.redemptionBody);

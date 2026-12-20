@@ -49,13 +49,24 @@ export function applyMigrationMetadata(request, env, response) {
       if (parts.segments.length === 1 && parts.segments[0] === 'about') node.setAttribute('href', brandHref(locale, 'about'));
       const family = legacyFamily(targetPath);
       if (legacyContentClosed(env) && (chapterRoute(targetPath) || closedLegacyExtraPage(targetPath))) {
-        node.removeAndKeepContent(); return;
+        // A retired directory entry has no surrounding sentence to preserve.
+        if (node.getAttribute('data-sc-policy-link') !== null) node.remove();
+        else node.removeAndKeepContent();
+        return;
       }
       if (family && !migrationServicePath(targetPath) && !chapterRoute(targetPath)) {
         if (family.game) node.setAttribute('href', brandHref(family.explicit ? family.locale : 'en', 'games') + 'cat-life-game/');
         else node.removeAndKeepContent();
       }
     } });
+  if (legacyContentClosed(env)) {
+    // Chapter checkout has gone away. Keep the account and VIP flows intact.
+    rewrite.on('[data-sc-legacy-offer]', { element(node) { node.remove(); } })
+      .on('[data-sc-vip-summary]', { element(node) {
+        node.setInnerContent(node.getAttribute('data-sc-vip-summary'));
+        node.removeAttribute('data-sc-vip-summary');
+      } });
+  }
   if (retired) {
     // Remove the entry itself, including the search result row and local-only
     // playlists, without deleting saved tracks or changing account access.

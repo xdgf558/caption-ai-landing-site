@@ -1,0 +1,36 @@
+---
+import Glyph from './Glyph.astro';
+import { stationCopy, stationSections, stationHref, stationPolicyHref } from '../../redesign/routes.js';
+import { siteConfig } from '../../data/site';
+interface Props { lang: 'zh-Hant' | 'en'; island?: boolean }
+const { lang, island = false } = Astro.props;
+const copy = stationCopy[lang];
+const sections = stationSections.filter(section => !island || section !== 'music');
+const pending = { 'zh-Hant': '平台連結待更新', en: 'Platform link coming soon' }[lang];
+---
+<footer class="sc-footer sc-container" data-station-chrome>
+  <a class="sc-brand sc-footer-brand" href={stationHref(lang, 'home')}>
+    <img src="/images/station-gentle/cat-mark.webp" width="30" height="30" alt="" />
+    <span><strong>Station Cat</strong>{!island && <small>Independent games by Station Cat.</small>}</span>
+  </a>
+  <nav class="sc-footer-links" aria-label={copy.navigation}>
+    {sections.map(section => (
+      <a href={stationHref(lang, section, '', { brandRoutes: island })} data-astro-reload={section === 'member' ? true : undefined}>{copy[section]}</a>
+    ))}
+  </nav>
+  <div class="sc-footer-end">
+    <div class="sc-social">
+      {!island && <>
+        <button type="button" disabled title={pending} aria-label={'Spotify · ' + pending}><Glyph name="spotify" size={17} /></button>
+        <button type="button" disabled title={pending} aria-label={'YouTube · ' + pending}><Glyph name="youtube" size={17} /></button>
+        <button type="button" disabled title={pending} aria-label={'Instagram · ' + pending}><Glyph name="instagram" size={17} /></button>
+      </>}
+      <a href={siteConfig.xUrl} aria-label="Station Cat on X" target="_blank" rel="noopener noreferrer"><Glyph name="x" size={17} /></a>
+    </div>
+    <nav class="sc-footer-policies" aria-label={copy.privacy + ' · ' + copy.terms}>
+      <a href={stationPolicyHref(lang, 'privacy')}>{copy.privacy}</a><a href={stationPolicyHref(lang, 'terms')}>{copy.terms}</a>
+    </nav>
+    <span>© {new Date().getUTCFullYear()} Station Cat · <a href={'mailto:' + siteConfig.supportEmail}>{copy.support}</a></span>
+  </div>
+  <slot />
+</footer>

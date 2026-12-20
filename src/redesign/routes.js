@@ -64,7 +64,7 @@ export function stationLanguageHref(locale, pathname, search = '', context = {})
   }
   if (/^\/(?:library|account)\/?$/.test(path)) return stationHref(locale, 'member');
   if (/^\/about\/?$/.test(path)) return stationHref(locale, 'about', '', context);
-  if (/^\/(?:privacy|terms)\/?$/.test(path)) return `${explicitPrefixes[locale]}${path.replace(/\/?$/, '/')}`;
+  if (/^\/(?:privacy|terms|points)\/?$/.test(path)) return `${explicitPrefixes[locale]}${path.replace(/\/?$/, '/')}`;
   return stationHref(locale, 'home');
 }
 

@@ -1,0 +1,20 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import IslandNavigation from '../components/redesign/IslandNavigation.astro';
+import StationFooter from '../components/redesign/StationFooter.astro';
+import '../redesign/gentle.css';
+import '../redesign/island.css';
+type Props = ComponentProps<typeof BaseLayout> & { activeSection?: 'points' };
+const { activeSection, ...props } = Astro.props;
+const lang = props.lang === 'en' ? 'en' : 'zh-Hant';
+---
+<BaseLayout {...props}>
+  <div slot="header" class="station-gentle station-island is-service-bar">
+    <IslandNavigation lang={lang} activeSection={activeSection} />
+  </div>
+  <slot />
+  <div slot="footer" class="station-gentle station-island is-service-bar">
+    <StationFooter lang={lang} island />
+  </div>
+</BaseLayout>

@@ -1,10 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import IslandServiceLayout from '../layouts/IslandServiceLayout.astro';
 import CreemTrustBadge from './CreemTrustBadge.astro';
 import VipMark from './VipMark.astro';
 import '../styles/home-night.css';
 import '../styles/points-night.css';
-import { musicEntryEnabled } from '../data/music-entry.js';
 import { getVipMembershipCopy } from '../data/vip-membership.js';
 import { stationPointsProduct } from '../data/products/station-points';
 
@@ -13,7 +12,7 @@ interface Props {
 }
 
 const { lang = 'zh-Hant' } = Astro.props;
-const vip = getVipMembershipCopy(lang, musicEntryEnabled);
+const vip = getVipMembershipCopy(lang);
 const localeKey = lang === 'zh-Hant' ? 'zhHant' : lang === 'zh-Hans' ? 'zhHans' : lang;
 const copy = {
   'zh-Hant': {
@@ -21,23 +20,21 @@ const copy = {
     description: 'Station Cat 全站通用積分的公開價格、目前用途、未來規劃、退款與帳戶規則。公開價格與實際結帳設定保持一致。',
     kicker: 'STATION POINTS',
     heading: '一份餘額，通用於整個 Station Cat。',
-    intro: musicEntryEnabled ? 'Station 積分是 Station Cat 的全站通用數位權益單位，可兌換 VIP 會員及已開放的內容。VIP 服務涵蓋指定小說章節與 VIP 音樂完整收聽；指定軟體下載仍在規劃中。' : 'Station 積分是 Station Cat 的全站通用數位權益單位，可兌換 VIP 會員及已開放的內容。音樂與指定軟體下載規劃作為 VIP 服務提供，目前尚未開放。',
+    intro: '用同一個 Station Cat 帳號購買和使用積分。每次兌換前，都能先確認所需點數和有效期限。',
     billing: '一次性購買 · 無自動續費',
     cta: '登入會員中心購買',
     support: '付款或積分協助',
-    useHeading: '一套積分，連接內容與工具',
+    useHeading: '積分可以換什麼？',
     useIntro: vip.useIntro,
     availableHeading: '目前已開放',
     availableStatus: '可使用',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: '付費小說章節', body: '兌換指定章節的閱讀權限。' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: '付費小說章節', body: '兌換指定章節的閱讀權限。', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: '規劃中',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: '每次兌換都由你確認',
@@ -53,7 +50,7 @@ const copy = {
     loading: '正在讀取目前可購買的積分包...',
     unavailable: '積分結帳目前暫停，恢復後會在這裡顯示可購買的積分包。',
     loadFailed: '暫時無法確認積分價格，請稍後重試或聯絡支援。',
-    availabilityBody: '下列價格直接來自目前的結帳設定。購買後會加入同一份全站積分餘額，不會綁定某一本小說或某一款軟體。',
+    availabilityBody: '價格依結帳設定顯示。完成一次性付款後，積分會存入你登入的會員帳戶。',
     legal: '購買或使用 Station 積分，即表示你同意本頁規則與 Station Cat 的一般服務條款。',
     terms: '一般服務條款',
     privacy: '隱私政策'
@@ -63,23 +60,21 @@ const copy = {
     description: 'Station Cat 全站通用积分的公开价格、目前用途、未来规划、退款与账户规则。公开价格与实际结账设置保持一致。',
     kicker: 'STATION POINTS',
     heading: '一份余额，通用于整个 Station Cat。',
-    intro: musicEntryEnabled ? 'Station 积分是 Station Cat 的全站通用数字权益单位，可兑换 VIP 会员及已开放的内容。VIP 服务涵盖指定小说章节与 VIP 音乐完整收听；指定软件下载仍在规划中。' : 'Station 积分是 Station Cat 的全站通用数字权益单位，可兑换 VIP 会员及已开放的内容。音乐与指定软件下载规划作为 VIP 服务提供，目前尚未开放。',
+    intro: '用同一个 Station Cat 账号购买和使用积分。每次兑换前，都能先确认所需点数和有效期限。',
     billing: '一次性购买 · 无自动续费',
     cta: '登录会员中心购买',
     support: '付款或积分协助',
-    useHeading: '一套积分，连接内容与工具',
+    useHeading: '积分可以换什么？',
     useIntro: vip.useIntro,
     availableHeading: '目前已开放',
     availableStatus: '可使用',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: '付费小说章节', body: '兑换指定章节的阅读权限。' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: '付费小说章节', body: '兑换指定章节的阅读权限。', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: '规划中',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: '每次兑换都由你确认',
@@ -95,7 +90,7 @@ const copy = {
     loading: '正在读取目前可购买的积分包...',
     unavailable: '积分结账目前暂停，恢复后会在这里显示可购买的积分包。',
     loadFailed: '暂时无法确认积分价格，请稍后重试或联系支持。',
-    availabilityBody: '下列价格直接来自目前的结账设置。购买后会加入同一份全站积分余额，不会绑定某一本小说或某一款软件。',
+    availabilityBody: '价格按结账设置显示。完成一次性付款后，积分会存入你登录的会员账户。',
     legal: '购买或使用 Station 积分，即表示你同意本页规则与 Station Cat 的一般服务条款。',
     terms: '一般服务条款',
     privacy: '隐私政策'
@@ -105,23 +100,21 @@ const copy = {
     description: 'Public pricing, current uses, planned capabilities, refunds, and account rules for the site-wide Station Points balance.',
     kicker: 'STATION POINTS',
     heading: 'One balance across Station Cat.',
-    intro: musicEntryEnabled ? 'Station Points are Station Cat’s site-wide digital access units for VIP membership and available content. VIP services cover eligible fiction chapters and full playback of VIP music. Selected software downloads are still planned.' : 'Station Points are Station Cat’s site-wide digital access units for VIP membership and available content. Music and selected software downloads are planned as VIP services and are not available yet.',
+    intro: 'Buy and redeem points with your Station Cat account. Review the cost and duration of each benefit before you confirm.',
     billing: 'One-time purchase · No automatic renewal',
     cta: 'Sign in to purchase',
     support: 'Payment or points support',
-    useHeading: 'One points system for content and tools',
+    useHeading: 'What can I redeem?',
     useIntro: vip.useIntro,
     availableHeading: 'Available now',
     availableStatus: 'LIVE',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: 'Paid fiction chapters', body: 'Redeem access to a specific chapter.' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: 'Paid fiction chapters', body: 'Redeem access to a specific chapter.', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: 'PLANNED',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: 'You confirm every redemption',
@@ -137,7 +130,7 @@ const copy = {
     loading: 'Loading the Station Points packs currently available for purchase...',
     unavailable: 'Station Points checkout is temporarily unavailable. Available packs will appear here when checkout resumes.',
     loadFailed: 'We could not verify the current points price. Please try again later or contact support.',
-    availabilityBody: 'The prices below come directly from the active checkout configuration. A purchase adds to one site-wide balance rather than being tied to a specific novel or app.',
+    availabilityBody: 'These are the current checkout prices. Your one-time purchase adds points to the account you’re signed in to.',
     legal: 'By purchasing or using Station Points, you agree to these rules and Station Cat’s general terms.',
     terms: 'General terms',
     privacy: 'Privacy policy'
@@ -147,7 +140,7 @@ const copy = {
     description: 'Station Cat 共通の Station Points に関する公開価格、現在の用途、今後の予定、返金、アカウント規則。',
     kicker: 'STATION POINTS',
     heading: 'Station Cat 全体で使う、ひとつの残高。',
-    intro: musicEntryEnabled ? 'Station Points は Station Cat 共通のデジタル利用単位で、VIP 会員権や公開済みのコンテンツと交換できます。VIP サービスには対象の小説の章と VIP 楽曲のフル再生が含まれます。対象ソフトウェアのダウンロードは引き続き予定段階です。' : 'Station Points は Station Cat 共通のデジタル利用単位で、VIP 会員権や公開済みのコンテンツと交換できます。音楽と対象ソフトウェアのダウンロードは VIP サービスとして予定しており、現在は未公開です。',
+    intro: 'Station Cat アカウントでポイントを購入して使えます。交換前に必要ポイントと有効期間を確認できます。',
     billing: '一回払い · 自動更新なし',
     cta: 'ログインして購入',
     support: '支払い・ポイントのサポート',
@@ -156,14 +149,12 @@ const copy = {
     availableHeading: '現在利用可能',
     availableStatus: '利用可能',
     availableUses: [
-      { title: vip.name, body: vip.readingDescription },
-      ...(musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
-      { title: '有料小説の章', body: '指定した章の閲覧権と交換できます。' }
+      { title: vip.name, body: vip.readingDescription, chapter: false },
+      { title: '有料小説の章', body: '指定した章の閲覧権と交換できます。', chapter: true }
     ],
     plannedHeading: vip.plannedHeading,
     plannedStatus: '予定',
     plannedUses: [
-      ...(!musicEntryEnabled ? [{ title: vip.music, body: vip.musicDescription }] : []),
       { title: vip.software, body: vip.softwareDescription }
     ],
     redemptionHeading: '交換内容は毎回確認できます',
@@ -179,7 +170,7 @@ const copy = {
     loading: '現在購入できる Station Points パックを読み込んでいます...',
     unavailable: 'Station Points の決済は一時停止中です。再開後、購入可能なパックがここに表示されます。',
     loadFailed: '現在の価格を確認できませんでした。後でもう一度お試しいただくか、サポートへご連絡ください。',
-    availabilityBody: '以下の価格は現在の決済設定から直接取得しています。購入分は特定の小説やアプリに固定されず、共通のポイント残高に追加されます。',
+    availabilityBody: '現在の購入価格です。1 回のお支払いで、ログイン中のアカウントにポイントが追加されます。',
     legal: 'Station Points の購入または利用により、本ページの規則と Station Cat の一般利用規約に同意したものとみなされます。',
     terms: '一般利用規約',
     privacy: 'プライバシーポリシー'
@@ -188,9 +179,9 @@ const copy = {
 
 
 const design = {
-  'zh-Hant': { guide:'查看使用說明', buy:'前往購買', steps:'兌換很簡單', stepTitles:['購買積分','確認兌換內容','權益立即生效'], stepBodies:['登入會員中心，選擇方案並完成付款。','查看所需積分與權益，再確認兌換。','兌換完成後，即可使用指定內容。'], ruleTitles:['數位權益性質','一般不會過期','關於退款','稅費與帳戶'], ctaTitle:'把喜歡的內容慢慢帶回家。', ctaBody:'一份積分，讓喜歡的故事與創作陪伴日常。', member:'前往會員中心' },
+  'zh-Hant': { guide:'查看使用說明', buy:'前往購買', steps:'兌換很簡單', stepTitles:['購買積分','確認兌換內容','權益立即生效'], stepBodies:['登入會員中心，選擇方案並完成付款。','查看所需積分與權益，再確認兌換。','兌換完成後，即可使用指定內容。'], ruleTitles:['數位權益性質','一般不會過期','關於退款','稅費與帳戶'], ctaTitle:'已經有積分了嗎？', ctaBody:'到會員中心查看餘額和兌換紀錄。', member:'前往會員中心' },
   'zh-Hans': { guide:'查看使用说明', buy:'前往购买', steps:'兑换很简单', stepTitles:['购买积分','确认兑换内容','权益立即生效'], stepBodies:['登录会员中心，选择方案并完成付款。','查看所需积分与权益，再确认兑换。','兑换完成后，即可使用指定内容。'], ruleTitles:['数字权益性质','一般不会过期','关于退款','税费与账户'], ctaTitle:'把喜欢的内容慢慢带回家。', ctaBody:'一份积分，让喜欢的故事与创作陪伴日常。', member:'前往会员中心' },
-  en: { guide:'How points work', buy:'View purchase options', steps:'A simple way to redeem', stepTitles:['Buy points','Confirm your choice','Enjoy your content'], stepBodies:['Sign in, choose a pack and complete payment.','Check the points required and the access included.','Your access starts once redemption is complete.'], ruleTitles:['Digital access units','Generally no expiry','Refunds','Taxes and your account'], ctaTitle:'Bring your favourite stories home.', ctaBody:'One balance connects you with more independent creations.', member:'Open member centre' },
+  en: { guide:'How points work', buy:'View purchase options', steps:'A simple way to redeem', stepTitles:['Buy points','Confirm your choice','Enjoy your content'], stepBodies:['Sign in, choose a pack and complete payment.','Check the points required and the access included.','Your access starts once redemption is complete.'], ruleTitles:['Digital access units','Generally no expiry','Refunds','Taxes and your account'], ctaTitle:'Already have points?', ctaBody:'Go to your account to check your balance and redemption history.', member:'Open member centre' },
   ja: { guide:'使い方を見る', buy:'購入へ進む', steps:'交換はシンプルに', stepTitles:['ポイントを購入','交換内容を確認','コンテンツを楽しむ'], stepBodies:['ログインしてプランを選び、お支払い。','必要なポイントと利用できる内容を確認。','交換完了後、対象コンテンツを利用できます。'], ruleTitles:['デジタル利用権','原則有効期限なし','返金について','税金とアカウント'], ctaTitle:'好きな作品を、あなたの日常に。', ctaBody:'ひとつの残高で、もっと多くの創作とつながる。', member:'会員センターへ' }
 }[lang];
 const icon = (name: string) => `/images/points-night/icons/${name}.svg`;
@@ -217,7 +208,8 @@ const clientConfig = {
 };
 ---
 
-<BaseLayout
+<IslandServiceLayout
+  activeSection="points"
   homeChrome={true}
   bodyClass="station-points-night"
   title={copy.title}
@@ -254,19 +246,19 @@ const clientConfig = {
       <div id="station-points-packs" class="station-points-pack-list" aria-live="polite"><p class="points-loading">{copy.loading}</p></div>
     </section>
     <section id="points-usage" class="station-points-capabilities" aria-labelledby="station-points-capabilities-title">
-      <div class="station-points-capabilities__heading points-section-heading"><h2 id="station-points-capabilities-title">{copy.useHeading}</h2><p>{copy.useIntro}</p></div>
+      <div class="station-points-capabilities__heading points-section-heading"><h2 id="station-points-capabilities-title">{copy.useHeading}</h2><p data-sc-legacy-offer>{copy.useIntro}</p></div>
       <div class="station-points-capability-columns">
         <section class="station-points-capability-group" aria-labelledby="station-points-available-title">
           <div class="station-points-capability-heading"><img src={icon('book-open')} alt="" width="28" height="28"/><h3 id="station-points-available-title">{copy.availableHeading}</h3></div>
-          <div class="station-points-capability-list">{copy.availableUses.map(item => <article class:list={{'points-vip-benefit': item.title === vip.name}}>
-            {item.title === vip.name ? <VipMark /> : <img src={icon(item.title === vip.music ? 'music-notes' : 'file-text')} alt="" width="30" height="30"/>}
-            <strong>{item.title}</strong><p>{item.body}</p><span class="points-state" data-state="active">{copy.availableStatus}</span>
+          <div class="station-points-capability-list">{copy.availableUses.map(item => <article data-sc-legacy-offer={item.chapter || undefined} class:list={{'points-vip-benefit': item.title === vip.name}}>
+            {item.title === vip.name ? <VipMark /> : <img src={icon('file-text')} alt="" width="30" height="30"/>}
+            <strong>{item.title}</strong><p data-sc-vip-summary={item.chapter ? undefined : vip.priceFallback}>{item.body}</p><span class="points-state" data-state="active">{copy.availableStatus}</span>
           </article>)}</div>
         </section>
         <section class="station-points-capability-group" aria-labelledby="station-points-planned-title">
           <div class="station-points-capability-heading"><img src={icon('cube')} alt="" width="28" height="28"/><h3 id="station-points-planned-title">{copy.plannedHeading}</h3></div>
           <div class="station-points-capability-list">{copy.plannedUses.map(item => <article>
-            <img src={icon(item.title === vip.music ? 'music-notes' : 'download-simple')} alt="" width="30" height="30"/>
+            <img src={icon('download-simple')} alt="" width="30" height="30"/>
             <strong>{item.title}</strong><p>{item.body}</p><span class="points-state" data-state="planned">{copy.plannedStatus}</span>
           </article>)}</div>
           <p class="points-planned-note">{vip.notice}</p>
@@ -275,7 +267,7 @@ const clientConfig = {
     <section class="points-redemption" aria-labelledby="points-steps-title">
       <div class="points-section-heading"><h2 id="points-steps-title">{design.steps}</h2></div>
       <ol class="points-steps">{design.stepTitles.map((title,i) => <li><span class="points-step-number">{i+1}</span><img src={icon(['shopping-cart','file-text','check-circle'][i])} alt="" width="30" height="30"/><div><h3>{title}</h3><p>{design.stepBodies[i]}</p></div></li>)}</ol>
-      <div class="station-points-redemption-note"><strong>{copy.redemptionHeading}</strong><p>{copy.redemptionBody}</p></div>
+      <div class="station-points-redemption-note" data-sc-legacy-offer><strong>{copy.redemptionHeading}</strong><p>{copy.redemptionBody}</p></div>
     </section>
     </section>
     <section class="points-rules" aria-labelledby="station-points-rules-title">
@@ -388,4 +380,4 @@ const clientConfig = {
         setPurchaseAvailability(false);
       });
   </script>
-</BaseLayout>
+</IslandServiceLayout>

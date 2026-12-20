@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import IslandServiceLayout from '../layouts/IslandServiceLayout.astro';
 import MusicPrivacyNotice from './MusicPrivacyNotice.astro';
 import MusicListeningNotice from './MusicListeningNotice.astro';
 import StationCatMusicPrivacy from './StationCatMusicPrivacy.astro';
@@ -91,7 +91,7 @@ const copy = {
 }[lang];
 ---
 
-<BaseLayout
+<IslandServiceLayout
   title={copy.title}
   description={copy.intro}
   lang={lang}
@@ -110,10 +110,13 @@ const copy = {
     <p>{copy.intro}</p>
     <div class="link-panel">
       {kind === 'privacy' && <a href="#station-cat-music-privacy">{appPrivacyPolicy.localizations[lang].title}</a>}
-      {copy.links.map(([label, href]) => <a href={href}>{label}</a>)}
+      {kind === 'terms' && <a data-sc-policy-link href={`/${lang.toLowerCase()}/apps/caption-ai/privacy/`}>
+        { { 'zh-Hant': 'SnapCopy 隱私政策', en: 'SnapCopy Privacy Policy', 'zh-Hans': 'SnapCopy 隐私政策', ja: 'SnapCopy プライバシーポリシー' }[lang] }
+      </a>}
+      {copy.links.map(([label, href]) => <a data-sc-policy-link href={href}>{label}</a>)}
     </div>
     {kind === 'privacy' && <StationCatMusicPrivacy lang={lang} />}
     {kind === 'privacy' && <MusicPrivacyNotice lang={lang} />}
     {kind === 'terms' && <MusicListeningNotice lang={lang} />}
   </section>
-</BaseLayout>
+</IslandServiceLayout>

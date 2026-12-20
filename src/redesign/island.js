@@ -10,6 +10,7 @@ export const islandCopy = {
     catalog: '遊戲圖鑑', 'single-player': '單機遊戲', online: '網路遊戲',
     search: '搜尋遊戲', platforms: '所有平台', play: '立即遊玩', try: '立即試玩', store: '前往 TapTap', select: '選擇平台',
     prev: '上一頁', next: '下一頁', reset: '清除篩選', empty: '找不到符合條件的遊戲', more: '查看更多遊戲',
+    onlineTitle: '島上的網路遊戲還沒開張。', onlineNote: '先去湖邊釣魚，或到山崖開間奶茶店吧。', browseSolo: '看看單機遊戲',
     noGames: '目前沒有上架的遊戲', noPageMatches: '這一頁沒有符合條件的遊戲', all: '全部遊戲', web: '網頁', wechat: '微信',
     summary: '探索 Station Cat 自製的獨立遊戲，查看玩法、支援平台與官方遊玩入口。'
   },
@@ -18,6 +19,7 @@ export const islandCopy = {
     catalog: 'Game Library', 'single-player': 'Single-player', online: 'Online games',
     search: 'Search games', platforms: 'Platforms', play: 'Play now', try: 'Try now', store: 'View on TapTap', select: 'Choose platform',
     prev: 'Previous page', next: 'Next page', reset: 'Clear filters', empty: 'No matching games', more: 'See more games',
+    onlineTitle: 'No online games on the island yet.', onlineNote: 'Try fishing at the lake or running the tea shop on the cliff.', browseSolo: 'See single-player games',
     noGames: 'No games in this category yet', noPageMatches: 'No matching games on this page', all: 'All games', web: 'Web', wechat: 'WeChat',
     summary: 'Discover independent games by Station Cat. Explore gameplay, supported platforms and official links to play.'
   },
@@ -114,6 +116,7 @@ export function renderLibrary(model) {
   const games = model.items.map(g => g.platforms ? g : islandGame(g, model.locale));
   const platforms = [...new Set(games.flatMap(g => g.platforms))];
   const heading = c[model.category || 'catalog'];
+  const emptyOnline = model.category === 'online' && model.emptyCategory && !games.length && !model.nextCursor;
   const emptyLabel = model.nextCursor || (model.category && model.emptyCategory === false) ? c.noPageMatches : c.noGames;
   const more = model.nextCursor ? `<a class="is-btn" href="${list}${model.category ? model.category + '/' : ''}?cursor=${encodeURIComponent(model.nextCursor)}">${c.more}</a>` : '';
   return `<section class="is-library" data-library>
@@ -138,9 +141,10 @@ export function renderLibrary(model) {
       }).join('')}
     </div>
     <div class="is-empty" ${games.length ? 'hidden' : ''} role="status">
-      <h2>${games.length ? c.empty : emptyLabel}</h2>
+      <h2>${emptyOnline ? c.onlineTitle : games.length ? c.empty : emptyLabel}</h2>
+      ${emptyOnline ? `<p>${c.onlineNote}</p>` : ''}
       ${games.length ? `<button class="is-btn" data-clear>${c.reset}</button>` : ''}
-      <a class="is-btn is-gold" href="${list}">${c.all}${icon('arrow')}</a>
+      <a class="is-btn is-gold" href="${emptyOnline ? list + 'single-player/' : list}">${emptyOnline ? c.browseSolo : c.all}${icon('arrow')}</a>
     </div>
     <div class="is-bottom">
       ${model.category && games.length ? `<a class="is-all" href="${list}">${c.all}</a>` : ''}

@@ -3,16 +3,6 @@
 export function mountIsland(root) {
   const controller = new AbortController();
   const listen = (target, type, fn) => target?.addEventListener(type, fn, { signal: controller.signal });
-  const languages = document.querySelector('.is-languages');
-  listen(document, 'click', event => {
-    if (languages?.open && !languages.contains(event.target)) languages.open = false;
-  });
-  listen(document, 'keydown', event => {
-    if (event.key === 'Escape' && languages?.open) {
-      languages.open = false;
-      languages.querySelector('summary').focus();
-    }
-  });
   const box = root.querySelector('[data-share-box]');
   if (box) {
     const { url, title } = box.dataset;
@@ -121,7 +111,6 @@ export function mountIsland(root) {
       const visible = matches.slice(page * perPage, (page + 1) * perPage);
       cards.forEach(card => {
         card.hidden = !visible.includes(card);
-        card.classList.toggle('is-first', card === visible[0]);
       });
       pager.hidden = total === 0;
       empty.hidden = total > 0;

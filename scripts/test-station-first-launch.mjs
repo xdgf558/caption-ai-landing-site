@@ -256,19 +256,50 @@ test('retired music pages leave games, members and search online without music d
   assert.doesNotMatch(base, /\/music\//);
   for (const prefix of ['', '/en']) {
     assert.ok(base.includes(prefix + '/games/boba-tycoon/'));
+    for (const name of ['privacy', 'terms']) {
+      const res = await request((prefix || '/zh-hant') + '/' + name + '/');
+      const page = await res.text();
+      assert.equal(res.status, 200);
+      assert.match(page, /class="is-header"/);
+      assert.ok(page.includes('href="' + (prefix ? '/zh-hant/' : '/en/') + name + '/"'));
+      const panel = page.match(/<div class="link-panel">([\s\S]*?)<\/div>/)?.[1];
+      assert.ok(panel?.includes(name === 'terms' ? '/points/' : '#station-cat-music-privacy'));
+      assert.doesNotMatch(panel, /SnapCopy|MindBudget|花有數|猫栈拼音/);
+    }
     for (const path of [prefix + '/', prefix + '/about/', prefix + '/games/single-player/', prefix + '/games/boba-tycoon/',
-      (prefix || '/zh-hant') + '/library/']) {
+      (prefix || '/zh-hant') + '/library/', (prefix || '/zh-hant') + '/points/']) {
       const res = await request(path);
       assert.equal(res.status, 200, path);
       const html = await res.text();
       assert.doesNotMatch(html, /href="\/(?:en\/|zh-hant\/)?music\/|data-sc-music-audio|class="sc-member-card sc-member-music"/);
-      if (path.endsWith('/library/')) {
+      assert.match(html, /class="is-header"/, path);
+      assert.ok(html.includes('href="' + prefix + '/games/single-player/"'), path);
+      if (path.endsWith('/about/')) {
+        assert.match(html, /"@type":"AboutPage"/);
+        assert.match(html, /property="og:image"/);
+        assert.match(html, /name="twitter:card"/);
+        assert.ok(html.includes('property="og:url" content="https://wwwstationcat.org' + path + '"'));
+      }
+      if (path.endsWith('/points/')) {
+        assert.doesNotMatch(html, /音樂|音乐|音楽|\bmusic\b/i);
+        assert.doesNotMatch(html, /付費小說章節|單獨解鎖|小說閱讀|fiction chapters|fiction reading|data-sc-legacy-offer/i);
+        assert.ok(html.includes(prefix ? 'Sign in to see the VIP points cost' : '登入後顯示 VIP 所需積分'));
+        assert.match(html, /id="station-points-purchase"/);
+        assert.ok(html.includes('href="' + (prefix ? '/zh-hant/' : '/en/') + 'points/"'));
+        assert.match(res.headers.get('x-robots-tag'), /noindex/);
+      } else if (path.endsWith('/library/')) {
+        assert.doesNotMatch(html, /音樂欣賞|Music listening|Music and software/i);
+        assert.doesNotMatch(html, /class="reader-vip-existing"/);
         assert.match(html, /data-sc-member-order-form/);
         assert.match(html, /data-sc-member-cloud/);
         assert.match(res.headers.get('x-robots-tag'), /noindex/);
       } else assert.match(html, /content="index,follow"/);
       if (path.endsWith('/boba-tycoon/')) {
-        assert.ok(html.includes('https://www.taptap.cn/app/1146741'));
+        const url = 'https://www.taptap.cn/app/1146741';
+        assert.equal(html.split('class="sc-button" href="' + url + '"').length - 1, 1);
+        assert.ok(html.includes('<h3><a href="' + url + '"'));
+        assert.ok(html.includes('/images/games/boba-tycoon/tower.webp'));
+        assert.doesNotMatch(html, /sc-game-feature-icon-well|class="sc-game-closing/);
         assert.ok(html.includes('/images/games/boba-tycoon/taptap-qr.svg'));
         assert.ok(html.includes(prefix ? 'Boba Tycoon' : '打工首富記'));
       }

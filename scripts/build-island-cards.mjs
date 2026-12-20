@@ -40,7 +40,7 @@ for (const locale of stationLocales) {
           await textLayer(title,638,145, en ? 49 : 72,510),
           await textLayer(mode === 'mac' ? 'Mac App Store' : entry.line,640,249,29,505,'#146782'),
           {input,left:614,top:298},
-          await textLayer(en ? 'Scan to explore' : '掃碼查看遊戲',892,390,32,265),
+          await textLayer(en ? 'Scan for details' : '掃碼看遊戲介紹',892,390,32,265),
           await textLayer('wwwstationcat.org',892,447,24,268,'#344564')
         ]).jpeg({quality:93,chromaSubsampling:'4:4:4'}).toBuffer();
       const compressed = await sharp(image).resize(600).jpeg({ quality:65 }).toBuffer();

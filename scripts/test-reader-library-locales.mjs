@@ -38,14 +38,16 @@ for (const locale of locales) {
 }
 
 assert.equal(getReaderLibraryMessages('en').membershipActive, 'VIP membership active');
-for (const [locale, reading, noSeparatePricing] of [
-  ['zh-Hant', /目前提供小說閱讀/, /不另設積分價格或兌換入口/],
-  ['zh-Hans', /目前提供小说阅读/, /不另设积分价格或兑换入口/],
-  ['en', /Currently includes fiction reading/, /without separate points prices or redemption buttons/],
-  ['ja', /現在は小説の閲覧に対応/, /個別のポイント価格や交換ボタンは設けません/]
+for (const [locale, reading, unlock] of [
+  ['zh-Hant', /目前提供小說閱讀/, /單獨解鎖指定小說章節/],
+  ['zh-Hans', /目前提供小说阅读/, /单独解锁指定小说章节/],
+  ['en', /Currently includes fiction reading/, /unlock individual fiction chapters/],
+  ['ja', /現在は小説の閲覧に対応/, /小説を章ごと/]
 ]) {
-  assert.match(vipMembershipCopy[locale].readingDescription, reading);
-  assert.match(vipMembershipCopy[locale].useIntro, noSeparatePricing);
+  const copy = vipMembershipCopy[locale];
+  assert.match(copy.readingDescription, reading);
+  assert.match(copy.useIntro, unlock);
+  assert.doesNotMatch(JSON.stringify(copy), /music|音樂|音乐|音楽|楽曲/i);
 }
 for (const message of Object.values(getReaderLibraryMessages('ja'))) {
   assert.doesNotMatch(message, /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]VIP/u);

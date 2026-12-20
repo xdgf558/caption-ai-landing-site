@@ -19,13 +19,12 @@ export async function checkMusicEntryAssets(root, enabled = false) {
       ['library', await readFile(path.join(root, prefix, 'library/index.html'), 'utf8')],
       ['points', await readFile(path.join(root, prefix, 'points/index.html'), 'utf8')]
     ]) {
-      assert.equal(/<a\b[^>]*href="\/(?:en\/|ja\/|zh-hans\/)?music\/?(?:[?#][^"]*)?"/.test(html), enabled,
+      assert.equal(/<a\b[^>]*href="\/(?:en\/|ja\/|zh-hans\/)?music\/?(?:[?#][^"]*)?"/.test(html), enabled && kind !== 'points',
         `${locale}/${kind}: music navigation must match activation`);
       if (kind !== 'home') {
-        const copy = getVipMembershipCopy(locale, enabled);
-        const opposite = getVipMembershipCopy(locale, !enabled);
-        assert.ok(html.includes(copy.musicDescription), `${locale}/${kind}: current music description`);
-        assert.ok(!html.includes(opposite.musicDescription), `${locale}/${kind}: incorrect music availability`);
+        const copy = getVipMembershipCopy(locale);
+        assert.doesNotMatch(html, /音樂欣賞|音乐欣赏|Music listening|音楽鑑賞/i, locale + '/' + kind);
+        assert.ok(html.includes(copy.softwareDescription), locale + ': software availability');
         if (kind === 'library') assert.ok(html.includes(copy.notice), `${locale}: membership notice`);
         else assert.ok(html.includes(copy.useIntro), `${locale}: points usage`);
       }
