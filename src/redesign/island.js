@@ -72,10 +72,15 @@ export function renderMap(model) {
   const games = model.items.filter(g => g.place);
   return `<section class="is-map" data-map>
     <div class="is-scene">
-      <picture><source media="(max-aspect-ratio: 1/1)" srcset="${artRoot}map-mobile.webp"><img src="${artRoot}map.webp" fetchpriority="high" alt=""></picture>
       <div class="is-title"><h1>${c.home}</h1><p>${c.choose}</p></div>
       <a class="is-btn is-list" href="${list}">${icon('list')}${c.list}</a>
-      ${games.map((game,i) => `<a class="is-pin pin-${game.place.art}" href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}"><span>${e(game.name)}</span></a>`).join('')}
+      <div class="is-terrain">
+        <picture>
+          <source media="(max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20)" width="900" height="1020" srcset="${artRoot}map-mobile.webp">
+          <img width="1800" height="954" src="${artRoot}map.webp" fetchpriority="high" alt="">
+        </picture>
+        ${games.map((game,i) => `<a class="is-pin pin-${game.place.art}" href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}"><span>${e(game.name)}</span></a>`).join('')}
+      </div>
     </div>
     <div class="is-selection" aria-live="polite">
       ${games.map((game, i) => {
