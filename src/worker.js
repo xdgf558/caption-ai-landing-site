@@ -69,7 +69,7 @@ import { isStationMusicSharePath, handleStationMusicShare } from './redesign/mus
 import { isStationMusicShareAssetPath } from './redesign/musicShareAssets.js';
 import { handleStationRouteMigration } from './redesign/routeMigrations.js';
 import { musicWebRetired } from './redesign/routeMigrationPaths.js';
-import { legacyContentClosed, closedLegacyCheckout, legacyContentGone } from './redesign/legacyClosure.js';
+import { legacyContentClosed, closedLegacyCheckout, legacyContentGone, webVipRedemptionPaused } from './redesign/legacyClosure.js';
 import { applyMigrationMetadata } from './redesign/searchMetadata.js';
 import { handleStationGamePage } from './redesign/gamePages.js';
 import { handleCatDiaryVisit } from './redesign/catDiaryVisit.js';
@@ -1557,10 +1557,10 @@ const getReaderMembershipSettings = async (db, env) => {
   }
 
   return {
-    enabled: pricing.subscriptionEnabled !== false,
+    enabled: pricing.subscriptionEnabled !== false && !webVipRedemptionPaused(env),
     membershipCreditCost: Math.max(1, normalizePositiveInteger(pricing.membershipCreditCost, defaultMembershipCreditCost)),
     membershipDurationMonths: Math.max(1, normalizePositiveInteger(pricing.membershipDurationMonths, defaultMembershipMonths)),
-    membershipCoversPaidContent: pricing.membershipCoversPaidContent !== false,
+    membershipCoversPaidContent: pricing.membershipCoversPaidContent !== false && !legacyContentClosed(env),
     unitLabel: config.unitLabel
   };
 };
@@ -9153,13 +9153,7 @@ const handleNovelPaymentsStatus = async (request, env) => {
     isCreemCheckoutConfigured(creemConfig) &&
     creditPacks.some((pack) => isCreemPackMatch(creemConfig, pack));
   const checkoutEnabled = creemEnabled;
-  const membershipSettings = db ? await getReaderMembershipSettings(db, env) : {
-    enabled: true,
-    membershipCreditCost: defaultMembershipCreditCost,
-    membershipDurationMonths: defaultMembershipMonths,
-    membershipCoversPaidContent: true,
-    unitLabel: getReaderCreditConfig(env).unitLabel
-  };
+  const membershipSettings = await getReaderMembershipSettings(db, env);
   return json({
     ok: true,
     provider: creemProvider,

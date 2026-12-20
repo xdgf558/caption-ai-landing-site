@@ -28,9 +28,9 @@ const copy = stationCopy[lang];
   <body class:list={["station-gentle", island ? "station-island" : "station-paper"]} data-station-shell data-game-runtime={String(gameRuntime)} transition:animate={persistentPlayer ? 'none' : undefined}>
     <a class="sc-skip" href="#station-main">{copy.skip}</a>
     <div class="sc-site-width">
-      {island ? <IslandNavigation lang={lang} activeSection={activeSection} /> : <BrandNavigation lang={lang} activeSection={activeSection} />}
+      {island ? <IslandNavigation service={activeSection === 'member'} lang={lang} activeSection={activeSection} /> : <BrandNavigation lang={lang} activeSection={activeSection} />}
       <main id="station-main" tabindex="-1"><slot /></main>
-      <StationFooter lang={lang} island={island}><slot name="analytics-controls" /></StationFooter>
+      <StationFooter lang={lang} island={island} service={island && activeSection === 'member'}><slot name="analytics-controls" /></StationFooter>
     </div>
     <div class="sc-player-dock" data-sc-player-dock data-station-chrome transition:persist={persistentPlayer ? 'station-music-player' : undefined} transition:animate="none" hidden={!playerSelected || !Astro.slots.has('player')}><slot name="player" /></div>
     <slot name="fixture-controls" />

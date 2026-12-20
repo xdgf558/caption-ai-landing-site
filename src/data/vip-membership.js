@@ -11,6 +11,7 @@ export const vipMembershipCopy = {
     planned: '規劃中', plannedHeading: 'VIP 後續服務',
     notice: '指定軟體下載仍在規劃中，目前的 VIP 權益不含此項服務。',
     existing: '既有單章解鎖', existingDescription: '也可沿用原有的單章積分解鎖方式。',
+    paused: '目前暫停 VIP 兌換與續期。原有會員期限和積分餘額不變。',
     priceFallback: '登入後顯示 VIP 所需積分與有效期。'
   },
   'zh-Hans': {
@@ -24,6 +25,7 @@ export const vipMembershipCopy = {
     planned: '规划中', plannedHeading: 'VIP 后续服务',
     notice: '指定软件下载仍在规划中，目前的 VIP 权益不含此项服务。',
     existing: '既有单章解锁', existingDescription: '也可沿用原有的单章积分解锁方式。',
+    paused: '目前暂停 VIP 兑换与续期。原有会员期限和积分余额不变。',
     priceFallback: '登录后显示 VIP 所需积分与有效期。'
   },
   en: {
@@ -37,6 +39,7 @@ export const vipMembershipCopy = {
     planned: 'Planned', plannedHeading: 'Future VIP services',
     notice: 'Software downloads are planned and are not included in current VIP benefits.',
     existing: 'Existing chapter unlocks', existingDescription: 'Individual chapter unlocks with points remain available.',
+    paused: 'VIP redemptions and renewals are paused. Your current expiry date and points balance stay the same.',
     priceFallback: 'Sign in to see the VIP points cost and duration.'
   },
   ja: {
@@ -50,6 +53,7 @@ export const vipMembershipCopy = {
     planned: '予定', plannedHeading: '今後の VIP サービス',
     notice: '対象ソフトウェアのダウンロードは予定段階で、現在の VIP 特典には含まれません。',
     existing: '既存の章ごとの解放', existingDescription: '従来のポイントによる章ごとの解放も引き続き利用できます。',
+    paused: 'VIP の交換と更新は休止中です。既存の有効期限とポイント残高は変わりません。',
     priceFallback: 'ログイン後に VIP の必要ポイントと有効期間を表示します。'
   }
 };

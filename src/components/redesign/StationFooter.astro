@@ -2,10 +2,10 @@
 import Glyph from './Glyph.astro';
 import { stationCopy, stationSections, stationHref, stationPolicyHref } from '../../redesign/routes.js';
 import { siteConfig } from '../../data/site';
-interface Props { lang: 'zh-Hant' | 'en'; island?: boolean }
-const { lang, island = false } = Astro.props;
+interface Props { lang: 'zh-Hant' | 'en'; island?: boolean; service?: boolean }
+const { lang, island = false, service = false } = Astro.props;
 const copy = stationCopy[lang];
-const sections = stationSections.filter(section => !island || section !== 'music');
+const sections = stationSections.filter(section => (!island || section !== 'music') && (!service || section !== 'games'));
 const pending = { 'zh-Hant': '平台連結待更新', en: 'Platform link coming soon' }[lang];
 ---
 <footer class="sc-footer sc-container" data-station-chrome>
@@ -15,7 +15,9 @@ const pending = { 'zh-Hant': '平台連結待更新', en: 'Platform link coming 
   </a>
   <nav class="sc-footer-links" aria-label={copy.navigation}>
     {sections.map(section => (
-      <a href={stationHref(lang, section, '', { brandRoutes: island })} data-astro-reload={section === 'member' ? true : undefined}>{copy[section]}</a>
+      <a href={stationHref(lang, section, '', { brandRoutes: island && !service })}
+        data-sc-service-home={service && section === 'home' ? true : undefined}
+        data-astro-reload={section === 'member' ? true : undefined}>{copy[section]}</a>
     ))}
   </nav>
   <div class="sc-footer-end">

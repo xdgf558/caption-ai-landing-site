@@ -423,7 +423,7 @@ const clientConfig = {
               <p class="reader-v2-kicker">Station Cat VIP</p>
               <h2 id="reader-points-uses-heading">{vip.heading}</h2>
             </div>
-            <p>{vip.intro}</p>
+            <p data-sc-vip-offer>{vip.intro}</p>
           </div>
 
           <section class="reader-vip" id="reader-membership-panel" aria-labelledby="reader-vip-title" hidden>
@@ -438,16 +438,16 @@ const clientConfig = {
                 <span id="reader-membership-summary-detail">{copy.loadingMembership}</span>
               </div>
               <div class="reader-vip-redemption">
-                <p id="reader-membership-rule">{vip.priceFallback}</p>
+                <p id="reader-membership-rule" data-sc-vip-paused={vip.paused}>{vip.priceFallback}</p>
                 <span id="reader-membership-overview-credits">{copy.balance}</span>
-                <button class="reader-v2-button reader-v2-button--primary" id="reader-membership-redeem" type="button">{copy.redeemMembership}</button>
+                <button class="reader-v2-button reader-v2-button--primary" id="reader-membership-redeem" type="button" hidden disabled>{copy.redeemMembership}</button>
                 <div class="reader-status" id="reader-membership-status" role="status" aria-live="polite"></div>
               </div>
             </div>
             <div class="reader-vip-services">
               <h3>{vip.benefits}</h3>
               <ul>
-                <li>
+                <li data-sc-legacy-offer>
                   <BookOpen size={22} aria-hidden="true" />
                   <div><h4>{vip.reading}</h4><p id="reader-vip-reading-coverage">{vip.priceFallback}</p></div>
                 </li>
@@ -775,6 +775,8 @@ const clientConfig = {
     const creditPacks = document.getElementById('reader-credit-packs');
     const creditStatus = document.getElementById('reader-credit-status');
     const membershipPanel = document.getElementById('reader-membership-panel');
+    const redemptionPaused = membershipPanel.hasAttribute('data-redemption-paused');
+    const readingCoverage = document.getElementById('reader-vip-reading-coverage');
     const membershipRule = document.getElementById('reader-membership-rule');
     const membershipRedeem = document.getElementById('reader-membership-redeem');
     const membershipStatus = document.getElementById('reader-membership-status');
@@ -1409,23 +1411,20 @@ const clientConfig = {
       const months = settings?.membershipDurationMonths || 1;
       const unitLabel = settings?.unitLabel || creditAccount?.unitLabel || 'Station Points';
       const balanceCredits = creditAccount?.balanceCredits || 0;
-      const coversPaid = settings?.membershipCoversPaidContent !== false;
-      const coverageKey = settings?.enabled === false || !coversPaid ? 'membershipNoPaidCoverage' : 'membershipCoversPaid';
-      document.getElementById('reader-vip-reading-coverage').textContent = formatReaderMessage(
-        coverageKey
-      );
+      const coverage = readingCoverage ? formatReaderMessage(
+        settings?.enabled === false || settings?.membershipCoversPaidContent === false ? 'membershipNoPaidCoverage' : 'membershipCoversPaid'
+      ) : '';
+      if (readingCoverage) readingCoverage.textContent = coverage;
       membershipOverviewCredits.textContent = formatReaderMessage('availableBalance', { balance: balanceCredits, unit: unitLabel });
-      membershipRule.textContent = formatReaderMessage('membershipRule', {
-        cost,
-        months,
-        coverage: formatReaderMessage(coverageKey)
-      });
+      if (!redemptionPaused) membershipRule.textContent = formatReaderMessage('membershipRule', { cost, months, coverage }).trim();
+      // A previous request may have succeeded before the service was paused.
+      const disabled = redemptionPaused || settings?.enabled === false;
       const pending = hasPendingMembership();
       membershipRedeem.textContent = pending ? formatReaderMessage('membershipCheckRequest') : membership?.active
         ? formatReaderMessage('renewMembership')
         : formatReaderMessage('redeemMembership', { cost, months });
-      membershipRedeem.hidden = settings?.enabled === false && !pending;
-      membershipUnavailable = !pending && (settings?.enabled === false || balanceCredits < cost);
+      membershipRedeem.hidden = disabled && !pending;
+      membershipUnavailable = !pending && (disabled || balanceCredits < cost);
       membershipRedeem.disabled = membershipBusy || membershipUnavailable;
       if (membership?.active) {
         const expiresAt = formatLocalDate(membership.expiresAt);
@@ -1441,7 +1440,9 @@ const clientConfig = {
           'inactive'
         );
       }
-      if (settings?.enabled === false) {
+      if (redemptionPaused) {
+        setMembershipStatus('');
+      } else if (settings?.enabled === false) {
         setMembershipSummary(
           formatReaderMessage('membershipDisabled'),
           formatReaderMessage('membershipDisabledDetail'),
@@ -1955,7 +1956,7 @@ const clientConfig = {
     });
 
     membershipRedeem.addEventListener('click', async () => {
-      if (membershipBusy || !membershipAccountId) return;
+      if (membershipBusy || membershipUnavailable || !membershipAccountId) return;
       const accountId = membershipAccountId;
       const version = readerEpoch.capture();
       membershipBusy = true;

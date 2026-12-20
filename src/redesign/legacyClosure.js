@@ -1,9 +1,14 @@
-import { flagOn, routeMigrationEnabled, routeParts } from './routeMigrationPaths.js';
+import { flagOn, musicWebRetired, routeMigrationEnabled, routeParts } from './routeMigrationPaths.js';
 
 // The first public launch closes the old website content. Existing account,
 // payment settlement, mobile clients and game save handlers remain separate.
 // This extra switch alone must never retire a page before its replacements.
 export const legacyContentClosed = env => routeMigrationEnabled(env) && flagOn(env.STATION_LEGACY_CONTENT_CLOSED);
+
+// Only pause new web redemptions when neither reading nor VIP playback
+// is offered. Existing membership records and native entitlements stay intact.
+export const webVipRedemptionPaused = env => legacyContentClosed(env) &&
+  (musicWebRetired(env) || !flagOn(env.MUSIC_PUBLIC_ENABLED) || !flagOn(env.MUSIC_VIP_DELIVERY_ENABLED));
 
 const closedApis = new Set([
   '/api/content/entries', '/api/content/body', '/api/content/media',

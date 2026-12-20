@@ -227,6 +227,7 @@ body.station-island, .station-island.is-service-bar {
 .station-island .is-story-text .sc-game-feature {
   position:relative; counter-increment:step; padding:14px 0 14px 42px; border-top:1px solid var(--sc-line);
 }
+.station-island .is-story-text .sc-game-feature:hover { transform:none }
 .is-story-text .sc-game-feature::before {
   content:counter(step, decimal-leading-zero); position:absolute; left:0; top:16px;
   color:var(--sea); font-variant-numeric:tabular-nums; font-size:15px; font-weight:750;

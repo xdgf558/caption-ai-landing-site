@@ -229,6 +229,56 @@ test('both languages serve downloadable QR cards and X intents pointing at each 
   }
 });
 
+test('retiring reading only keeps other live VIP services available without advertising chapters', async () => {
+  const html = await (await get('/en/library/')).text();
+  assert.doesNotMatch(html, /id="reader-vip-reading-coverage"|data-redemption-paused|<h4>Fiction reading/);
+  const data = await (await get('/api/readers/credits', { headers: { Cookie: routeFixtureCookie(1) } })).json();
+  assert.equal(data.membershipSettings.membershipCoversPaidContent, false);
+  assert.equal(data.membershipSettings.enabled, true);
+  assert.equal(data.membership.active, true);
+});
+
+test('without web VIP benefits, only a prior receipt can replay and no further points are spent', async t => {
+  const instance = await createStationRouteRuntime({
+    bindings: { ...enabled, STATION_MUSIC_PAGES_ENABLED: 'retired' }, assetsDirectory: firstLaunchAssets,
+  });
+  t.after(() => instance.close());
+  await instance.reader.prepare(`INSERT INTO reader_credit_accounts (account_id, balance_credits, currency_label)
+    VALUES (1, 1000, 'Station Points')`).run();
+  const origin = 'http://127.0.0.1';
+  const headers = { Cookie: routeFixtureCookie(1), 'CF-Connecting-IP': '192.0.2.8' };
+  const credits = async () => (await instance.mf.dispatchFetch(origin + '/api/readers/credits', { headers })).json();
+  const redeem = (key, extra = {}) => instance.mf.dispatchFetch(origin + '/api/readers/membership/redeem', {
+    method: 'POST', headers: { ...headers, Origin: origin, 'X-Reader-Account': '1', 'Idempotency-Key': key, ...extra },
+  });
+  const key = 'local-pre-closure-receipt';
+  const prior = await redeem(key, { 'x-sc-fixture-mode': 'closed' });
+  assert.equal(prior.status, 200);
+  const receipt = (await prior.json()).redemption;
+  const before = await credits();
+  assert.equal(before.membership.active, true);
+  assert.equal(before.membershipSettings.enabled, false);
+  assert.equal(before.membershipSettings.membershipCoversPaidContent, false);
+  const blocked = await redeem('local-post-closure-request');
+  assert.equal(blocked.status, 503);
+  assert.equal((await blocked.json()).code, 'MEMBERSHIP_DISABLED');
+  const replay = await redeem(key);
+  assert.equal(replay.status, 200);
+  assert.deepEqual((await replay.json()).redemption, receipt);
+  const after = await credits();
+  assert.equal(after.account.balanceCredits, before.account.balanceCredits);
+  assert.equal(after.membership.expiresAt, before.membership.expiresAt);
+  assert.deepEqual(after.ledger, before.ledger);
+});
+
+function checkServiceNavigation(html, prefix) {
+  const header = html.match(/<header class="is-header"[\s\S]*?<\/header>/)?.[0];
+  const footer = html.match(/<footer class="sc-footer [\s\S]*?<\/footer>/)?.[0];
+  for (const category of ['single-player', 'online']) assert.ok(header?.includes(`href="${prefix}/games/${category}/"`));
+  assert.ok(footer?.includes(`href="${prefix}/games/"`));
+  assert.ok(footer?.includes(`href="${prefix}/about/"`));
+}
+
 test('retired music pages leave games, members and search online without music destinations', async t => {
   const instance = await createStationRouteRuntime({
     bindings: { ...enabled, STATION_MUSIC_PAGES_ENABLED: 'retired', STATION_SEARCH_INDEXING_ENABLED: 'true',
@@ -260,7 +310,7 @@ test('retired music pages leave games, members and search online without music d
       const res = await request((prefix || '/zh-hant') + '/' + name + '/');
       const page = await res.text();
       assert.equal(res.status, 200);
-      assert.match(page, /class="is-header"/);
+      checkServiceNavigation(page, prefix);
       assert.ok(page.includes('href="' + (prefix ? '/zh-hant/' : '/en/') + name + '/"'));
       const panel = page.match(/<div class="link-panel">([\s\S]*?)<\/div>/)?.[1];
       assert.ok(panel?.includes(name === 'terms' ? '/points/' : '#station-cat-music-privacy'));
@@ -280,10 +330,14 @@ test('retired music pages leave games, members and search online without music d
         assert.match(html, /name="twitter:card"/);
         assert.ok(html.includes('property="og:url" content="https://wwwstationcat.org' + path + '"'));
       }
+      if (path.endsWith('/points/') || path.endsWith('/library/')) {
+        checkServiceNavigation(html, prefix);
+        assert.ok(html.includes(prefix ? 'VIP redemptions and renewals are paused' : '目前暫停 VIP 兌換與續期'));
+      }
       if (path.endsWith('/points/')) {
         assert.doesNotMatch(html, /音樂|音乐|音楽|\bmusic\b/i);
         assert.doesNotMatch(html, /付費小說章節|單獨解鎖|小說閱讀|fiction chapters|fiction reading|data-sc-legacy-offer/i);
-        assert.ok(html.includes(prefix ? 'Sign in to see the VIP points cost' : '登入後顯示 VIP 所需積分'));
+        assert.doesNotMatch(html, /Redeem points for VIP|積分可以兌換 VIP|data-state="active"|Sign in to see the VIP points cost/);
         assert.match(html, /id="station-points-purchase"/);
         assert.ok(html.includes(prefix ? 'Island Shop' : '島上商店'));
         assert.ok(html.includes('/images/games/island/shop-1440.webp'));
@@ -293,7 +347,9 @@ test('retired music pages leave games, members and search online without music d
         assert.match(res.headers.get('x-robots-tag'), /noindex/);
       } else if (path.endsWith('/library/')) {
         assert.doesNotMatch(html, /音樂欣賞|Music listening|Music and software/i);
-        assert.doesNotMatch(html, /class="reader-vip-existing"/);
+        assert.doesNotMatch(html, /class="reader-vip-existing"|id="reader-vip-reading-coverage"|<h4>(小說閱讀|Fiction reading)/);
+        assert.match(html, /id="reader-membership-panel"[^>]+data-redemption-paused/);
+        assert.match(html, /id="reader-membership-redeem"[^>]+hidden[^>]+disabled/);
         assert.ok(html.includes(prefix ? 'Cat Cottage' : '貓咪小屋'));
         assert.ok(html.includes('/images/games/island/cottage-1440.webp'));
         assert.match(html, /aria-controls="cottage-orders"/);

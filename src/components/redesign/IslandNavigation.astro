@@ -1,9 +1,15 @@
 ---
 import { ChevronDown, UserRound } from '@lucide/astro';
-import { stationHref, stationLanguageHref, stationLanguageNames, stationLocales } from '../../redesign/routes.js';
-const { lang, activeSection } = Astro.props;
+import { islandGameLinks, stationCopy, stationPolicyHref, stationHref, stationLanguageHref, stationLanguageNames, stationLocales } from '../../redesign/routes.js';
+const { lang, activeSection, service = false } = Astro.props;
 const en = lang === 'en';
-const games = stationHref(lang,'games');
+// Service pages can be served before the Worker enables game routes.
+const copy = stationCopy[lang];
+const links = service ? [
+  { section: 'home', href: stationHref(lang, 'home'), label: copy.home },
+  { section: 'privacy', href: stationPolicyHref(lang, 'privacy'), label: copy.privacy },
+  { section: 'terms', href: stationPolicyHref(lang, 'terms'), label: copy.terms },
+] : islandGameLinks(lang);
 const path = activeSection === 'member' || activeSection === 'about'
   ? stationHref(lang, activeSection, '', { brandRoutes: true })
   : Astro.url.pathname;
@@ -12,10 +18,8 @@ const path = activeSection === 'member' || activeSection === 'about'
   <a class="is-wordmark" href={stationHref(lang, 'home')}>
     <img src="/images/station-gentle/cat-mark.webp" width="55" height="55" alt="" />Station Cat
   </a>
-  <nav aria-label={en ? 'Games' : '遊戲導覽'}>
-    <a href={stationHref(lang,'home')} data-section="home">{en ? 'Game map' : '遊戲地圖'}</a>
-    <a href={games + 'single-player/'} data-section="single-player">{en ? 'Single-player' : '單機遊戲'}</a>
-    <a href={games + 'online/'} data-section="online">{en ? 'Online games' : '網路遊戲'}</a>
+  <nav aria-label={copy.navigation} data-sc-service-nav={service || undefined}>
+    {links.map(({ section, href, label }) => <a href={href} data-section={section}>{label}</a>)}
   </nav>
   <div class="is-account">
     <details class="is-languages">

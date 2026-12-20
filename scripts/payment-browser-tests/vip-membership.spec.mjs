@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createStationRouteRuntime } from '../helpers/station-route-runtime.mjs';
 import { getVipMembershipCopy } from '../../src/data/vip-membership.js';
 import { getReaderLibraryMessages } from '../../src/data/reader-library-client.js';
 
@@ -107,6 +108,37 @@ for (const width of [390, 768, 1280]) for (const [path, locale] of Object.entrie
     await expect(capabilities).toHaveCount(0);
   });
 }
+
+test('retired web benefits stay closed after sign-in even with stale VIP pricing', async ({ page, baseURL }) => {
+  const runtime = await createStationRouteRuntime({
+    bindings: { STATION_LEGACY_CONTENT_CLOSED: 'true', STATION_MUSIC_PAGES_ENABLED: 'retired' },
+  });
+  try {
+    const writes = await mockMembership(page, { active: true, enabled: true, coversPaid: true });
+    for (const [path, locale] of Object.entries(locales)) {
+      const url = `${baseURL}/${path}/library/`;
+      const response = await runtime.mf.dispatchFetch(url);
+      expect(response.status).toBe(200);
+      const body = await response.text();
+      await page.route(url, route => route.fulfill({ contentType: 'text/html', body }), { times: 1 });
+      await page.setViewportSize(locale === 'en' ? { width: 844, height: 390 } : { width: 390, height: 844 });
+      await page.goto(url);
+      await page.locator('[data-reader-view="vip"]:visible').click();
+      const panel = page.locator('#reader-membership-panel');
+      const vip = getVipMembershipCopy(locale);
+      await expect(panel.locator('#reader-membership-summary-title')).toHaveText(getReaderLibraryMessages(locale).membershipActive);
+      await expect(panel.locator('#reader-membership-summary-detail')).toContainText('2027');
+      await expect(panel.locator('#reader-membership-overview-credits')).toContainText('100');
+      await expect(panel.locator('#reader-membership-rule')).toHaveText(vip.paused);
+      await expect(panel).not.toContainText(vip.reading);
+      await expect(panel.locator('#reader-membership-redeem')).toBeHidden();
+      await expect(panel.locator('#reader-membership-redeem')).toBeDisabled();
+    }
+    expect(writes).toEqual([]);
+  } finally {
+    await runtime.close();
+  }
+});
 
 test('VIP states follow server settings, balance, coverage and session', async ({ page }) => {
   const messages = getReaderLibraryMessages('en');

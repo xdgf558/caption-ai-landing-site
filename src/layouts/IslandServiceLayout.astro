@@ -11,10 +11,10 @@ const lang = props.lang === 'en' ? 'en' : 'zh-Hant';
 ---
 <BaseLayout {...props}>
   <div slot="header" class="station-gentle station-island is-service-bar">
-    <IslandNavigation lang={lang} activeSection={activeSection} />
+    <IslandNavigation service lang={lang} activeSection={activeSection} />
   </div>
   <slot />
   <div slot="footer" class="station-gentle station-island is-service-bar">
-    <StationFooter lang={lang} island />
+    <StationFooter lang={lang} island service />
   </div>
 </BaseLayout>

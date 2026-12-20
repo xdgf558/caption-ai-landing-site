@@ -230,7 +230,7 @@ const clientConfig = {
       </div>
       <div class="shop-sales">
         <h1 id="points-title"><IslandToken kind="coin" />{copy.heading}</h1>
-        <p>{copy.intro}</p>
+        <p data-sc-vip-paused={vip.paused}>{copy.intro}</p>
         <div class="shop-ticket">
           <div class="shop-ticket-top">
             <h2>{labels[5]}</h2>
@@ -253,11 +253,12 @@ const clientConfig = {
       <IslandDrawer id="points-usage" icon="guide" label={labels[0]} title={copy.useHeading} lang={lang}>
         <p data-sc-legacy-offer>{copy.useIntro}</p>
         <section class="shop-benefits">
-          <h3>{copy.availableHeading}</h3>
+          <h3 data-sc-vip-offer>{copy.availableHeading}</h3>
           {copy.availableUses.map(item => (
             <article data-sc-legacy-offer={item.chapter || undefined}>
-              <h4>{!item.chapter && <VipMark />}{item.title}<small data-state="active">{copy.availableStatus}</small></h4>
-              <p data-sc-vip-summary={item.chapter ? undefined : vip.priceFallback}>{item.body}</p>
+              <h4>{!item.chapter && <VipMark />}{item.title}<small data-state="active" data-sc-vip-offer>{copy.availableStatus}</small></h4>
+              <p data-sc-vip-summary={item.chapter ? undefined : vip.priceFallback}
+                data-sc-vip-paused={item.chapter ? undefined : vip.paused}>{item.body}</p>
             </article>
           ))}
           <h3>{copy.plannedHeading}</h3>
@@ -267,8 +268,8 @@ const clientConfig = {
           </article>)}
           <p>{vip.notice}</p>
         </section>
-        <h3>{design.steps}</h3>
-        <ol class="shop-steps">{design.stepTitles.map((title,i) => <li><strong>{title}</strong><p>{design.stepBodies[i]}</p></li>)}</ol>
+        <h3 data-sc-vip-offer>{design.steps}</h3>
+        <ol class="shop-steps" data-sc-vip-offer>{design.stepTitles.map((title,i) => <li><strong>{title}</strong><p>{design.stepBodies[i]}</p></li>)}</ol>
         <div data-sc-legacy-offer><strong>{copy.redemptionHeading}</strong><p>{copy.redemptionBody}</p></div>
       </IslandDrawer>
       <IslandDrawer id="points-rules" icon="rules" label={labels[1]} title={copy.rulesHeading} lang={lang}>

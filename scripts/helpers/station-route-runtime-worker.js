@@ -4,7 +4,10 @@ import { migrationFlags } from '../../src/redesign/routeMigrationPaths.js';
 export default {
   async fetch(request, env, ctx) {
     const local = { ...env }, mode = request.headers.get('x-sc-fixture-mode');
-    if (mode === 'closed') for (const key of migrationFlags) local[key] = 'false';
+    if (mode === 'closed' || mode === 'member-only') {
+      for (const key of migrationFlags) local[key] = 'false';
+      if (mode === 'member-only') local.STATION_MEMBER_PAGES_ENABLED = 'true';
+    }
     if (migrationFlags.includes(mode)) local[mode] = 'false';
     if (mode === 'missing-music-db') local.MUSIC_DB = env.EMPTY_DB;
     if (mode === 'missing-reader-db') local.WAITLIST_DB = env.EMPTY_DB;
