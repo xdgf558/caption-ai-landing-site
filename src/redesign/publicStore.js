@@ -195,8 +195,8 @@ export async function contentGame(session, now, { id, slug } = {}) {
 }
 // Separate bounded sitemap reads. Public page/catalog cursor contracts stay
 // unchanged. Every candidate is projected through live resource/rights checks.
-export async function sitemapBoundaries(session, at) {
-  const output = await session.batch([
+export async function sitemapBoundaries(session, at, { includeTracks = true } = {}) {
+  const queries = [
     session.prepare(`SELECT p.track_id AS id FROM station_track_publications p
       JOIN station_track_revisions r ON r.track_id=p.track_id AND r.revision=p.published_revision AND r.state='sealed'
       JOIN station_track_routes c ON c.track_id=p.track_id AND c.role='canonical'
@@ -204,13 +204,15 @@ export async function sitemapBoundaries(session, at) {
     session.prepare(`SELECT g.id FROM station_games g
       JOIN station_game_revisions r ON r.id=g.id AND r.revision=g.published_revision AND r.state='sealed'
       WHERE g.status='published' AND g.published_at<=? AND g.slug<>'cat-life' ORDER BY g.id LIMIT 10001`).bind(at)
-  ]);
-  if (!Array.isArray(output) || output.length !== 2) throw contentFailure();
-  return output.map(result => {
+  ];
+  const output = await session.batch(includeTracks ? queries : queries.slice(1));
+  if (!Array.isArray(output) || output.length !== (includeTracks ? 2 : 1)) throw contentFailure();
+  const boundaries = output.map(result => {
     const rows = resultRows(result, 10001);
     if (rows.length > 10000) throw contentFailure('SITEMAP_CAPACITY_EXCEEDED');
     return rows;
   });
+  return includeTracks ? boundaries : [[], boundaries[0]];
 }
 export async function sitemapRecords(session, { kind, now, at, from, until, limit }) {
   if (kind === 'tracks') return resultRows(await session.prepare(trackSelect +

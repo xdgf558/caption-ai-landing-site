@@ -3,7 +3,7 @@ import { musicText } from './musicMessages.js';
 
 export function mountMusicMemberReturn(root, { locale, search = globalThis.location.search } = {}) {
   const t = musicText(locale), returnPath = readMusicMembershipEntry(search);
-  if (!returnPath) return null;
+  if (!root || !returnPath) return null;
   root.hidden = false;
   root.querySelector('a').href = returnPath + MUSIC_RETURN_HASH;
   root.querySelector('a').textContent = t('返回音乐');

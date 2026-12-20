@@ -66,7 +66,7 @@ export function mountMemberServices({ root = document.querySelector('[data-sc-me
       state.cloud.status === 'saved' ? { revision: state.cloud.revision, date: localDate(state.cloud.updatedAt) } : {});
     $('[data-sc-member-items]').textContent = t(({ checking: 'checking', guest: 'costumesGuest', error: 'costumesError', known: 'costumes' })[state.items.status] || 'costumesError', { count: state.items.count });
     const music = JSON.stringify(state.music);
-    if (music !== lastMusic) {
+    if (music !== lastMusic && $('[data-sc-member-music-status]')) {
       lastMusic = music; ++musicGeneration; titleCache.clear(); for (const request of titleRequests) request.abort();
       for (const kind of ['favorites', 'recent']) { renderList(kind, state.music); if ($('[data-sc-member-list="' + kind + '"]').open) void loadTitles(kind); }
       $('[data-sc-member-music-status]').textContent = t(({ legacy: 'musicLegacy', corrupt: 'musicCorrupt', storage: 'musicStorage' })[state.music.warning]);
@@ -79,6 +79,7 @@ export function mountMemberServices({ root = document.querySelector('[data-sc-me
   });
   for (const kind of ['favorites', 'recent']) {
     const details = $('[data-sc-member-list="' + kind + '"]');
+    if (!details) continue;
     listen(details, 'toggle', () => { if (details.open) void loadTitles(kind); });
     listen($('[data-sc-member-more="' + kind + '"]'), 'click', () => { limits[kind] += 20; renderList(kind, session.snapshot().music); void loadTitles(kind); });
   }

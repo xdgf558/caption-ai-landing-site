@@ -1,5 +1,5 @@
 import { routeMigrationEnabled, migrationPath, routeParts, migrationServicePath, chapterRoute, legacyFamily,
-  brandRoute, brandHref, cleanMigrationQuery } from './routeMigrationPaths.js';
+  brandRoute, brandHref, cleanMigrationQuery, musicWebRetired } from './routeMigrationPaths.js';
 import { legacyContentExists, legacyChapterExists, legacyTrackExists } from './legacyRouteStore.js';
 import { handleStationMusicPage, stationMusicRoute, isStationMusicTemplate } from './musicPages.js';
 import { handleStationGamePage, isStationGameTemplate } from './gamePages.js';
@@ -18,7 +18,7 @@ const messages = {
   400: ['地址參數不正確', '請從小站的作品目錄重新開啟。'],
   404: ['沒有找到這個頁面', '這個地址沒有對應的公開內容。'],
   405: ['此頁面不接受這個請求', '請使用頁面連結開啟。'],
-  410: ['這個舊頁面已經告一段落', '你可以繼續探索小站的音樂與遊戲。'],
+  410: ['這個舊頁面已經告一段落', '你可以回到遊戲島，探索其他作品。'],
   503: ['小站正在準備這個入口', '內容或服務暫時無法確認，請稍後再試。'],
 };
 export function migrationFailure(request, status = 503) {
@@ -87,6 +87,7 @@ export async function handleStationRouteMigration(request, env, { readerIdentity
     // Normalize encoded/index aliases before invoking the existing new pages.
     const canonicalRequest = path === url.pathname ? request : new Request(new URL(path + url.search, url.origin), request);
     if (music) {
+      if (musicWebRetired(env)) return migrationFailure(request, 410);
       const route = stationMusicRoute(path), selection = musicSelection(url.search);
       if (route?.kind === 'catalog' && url.searchParams.has('collection')) {
         if (!selection.has('collection') || url.searchParams.has('track')) return migrationFailure(request, 400);

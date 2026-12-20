@@ -16,6 +16,7 @@ export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
+export const BOBA_TYCOON_TAPTAP_URL = 'https://www.taptap.cn/app/1146741';
 export const ANTIQUE_COIN_MATCH_TAPTAP_URL = 'https://www.taptap.cn/app/1138130';
 
 const iosChannel = {
@@ -43,6 +44,7 @@ const macChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 const ANGLER_ART = '/images/games/reed-hat-angler/';
+const BOBA_ART = '/images/games/boba-tycoon/';
 const COIN_ART = '/images/games/antique-coin-match/';
 const MINER_ART = '/images/games/starfall-miner/';
 const TRAIL_ART = '/images/games/starfall-trail/';
@@ -214,6 +216,49 @@ export const GAME_RELEASES = {
       { key: 'anglerBook', icon: 'book', tone: 'sage' },
     ],
     channels: [reedHatAnglerTapTapPlayChannel],
+  },
+  'boba-tycoon': {
+    category: 'single-player',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '打工首富記',
+        summary: '實習時被主管搶走提案，還丟了工作。從一間奶茶店重新出發，招募夥伴、升級店面，把生意一路做到商業航太。',
+        featuresKicker: 'IDLE TYCOON',
+        featuresTitle: '從一杯奶茶到一座商業大樓',
+        platformsIntro: '《打工首富記》目前在 TapTap 提供試玩版。',
+        languages: '遊戲介面為簡體中文，採用直向螢幕。',
+        notesLabel: '試玩說明',
+        notesText: '離線期間仍有收益。想領取額外的廣告獎勵，需完整看完影片。',
+        closingTitle: '今天要開哪一層？',
+        closingText: '到 TapTap 試玩《打工首富記》，從第一杯奶茶開始。',
+      },
+      en: {
+        title: 'Boba Tycoon',
+        summary: 'Your boss takes credit for your pitch and fires you. Start over at a bubble tea counter, hire a team and grow your business floor by floor, all the way to spaceflight.',
+        featuresKicker: 'IDLE TYCOON',
+        featuresTitle: 'From a tea counter to an office tower',
+        platformsIntro: 'The Boba Tycoon demo is available on TapTap under the name 打工首富记.',
+        languages: 'The game uses Simplified Chinese and a portrait layout.',
+        notesLabel: 'About the demo',
+        notesText: 'Earn income while away. Bonus ad rewards require watching the full video.',
+        closingTitle: 'What will you open upstairs?',
+        closingText: 'Try the TapTap demo and serve your first cup of bubble tea.',
+      },
+    },
+    art: { key: { url: BOBA_ART + 'milktea.jpg', width: 940, height: 529 } },
+    features: [
+      { key: 'bobaStore', icon: 'store', tone: 'warm' },
+      { key: 'bobaFloors', icon: 'layers', tone: 'amber' },
+      { key: 'bobaTeam', icon: 'trophy', tone: 'sage' },
+      { key: 'bobaIdle', icon: 'sparkles', tone: 'slate' },
+    ],
+    channels: [{
+      id: 'taptap-store', platform: 'taptap', status: 'live', primary: true,
+      href: BOBA_TYCOON_TAPTAP_URL, copyKey: 'bobaTycoonTapTap',
+      qr: { url: BOBA_ART + 'taptap-qr.svg', width: 240, height: 240, captionKey: 'taptapQrHint', altKey: 'taptapQrAlt' },
+    }],
   },
   'antique-coin-match': {
     category: 'single-player',

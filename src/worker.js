@@ -68,6 +68,7 @@ import { handleStationMusicPage } from './redesign/musicPages.js';
 import { isStationMusicSharePath, handleStationMusicShare } from './redesign/musicSharePage.js';
 import { isStationMusicShareAssetPath } from './redesign/musicShareAssets.js';
 import { handleStationRouteMigration } from './redesign/routeMigrations.js';
+import { musicWebRetired } from './redesign/routeMigrationPaths.js';
 import { legacyContentClosed, closedLegacyCheckout, legacyContentGone } from './redesign/legacyClosure.js';
 import { applyMigrationMetadata } from './redesign/searchMetadata.js';
 import { handleStationGamePage } from './redesign/gamePages.js';
@@ -22930,7 +22931,7 @@ export default {
     }
 
     if (isMusicAdminPath(url.pathname)) return handleMusicAdmin(request, env, musicAdminActor);
-    if (isStationMusicSharePath(url.pathname)) return handleStationMusicShare(request, env);
+    if (!musicWebRetired(env) && isStationMusicSharePath(url.pathname)) return handleStationMusicShare(request, env);
     const migratedPage = await handleStationRouteMigration(request, env, {
       readerIdentity: (incoming, runtime) => getReaderFromSession(incoming, runtime, { touch: false })
     });

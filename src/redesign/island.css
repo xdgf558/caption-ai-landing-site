@@ -90,7 +90,12 @@ body.station-island {
 }
 .is-pin:hover span,.is-pin:focus-visible span { transform:translateY(-4px) }
 .is-pin::after { content:""; position:absolute; top:100%; left:0; width:100%; height:12dvh }
-.pin-angler { --x:18%; --y:60% }
+.pin-boba { --x:17%; --y:30% }
+.is-terrain .is-kiosk {
+  position:absolute; top:calc(100% + .25em); left:50%; transform:translateX(-50%);
+  width:10.2cqw; max-width:none; filter:drop-shadow(0 .18em .08em #3d251a55);
+}
+.pin-angler { --x:18%; --y:62% }
 .pin-miner { --x:78%; --y:22% }
 .pin-cat { --x:38%; --y:19% }
 .pin-coin { --x:51%; --y:44% }
@@ -225,6 +230,11 @@ body.station-island {
   .pin-tank { --y:59% }
   .pin-angler { --y:63% }
 }
+@media (min-aspect-ratio:8/5) and (max-aspect-ratio:17/10) {
+  .is-title h1 { font-size:4.1cqw }
+  .is-title p { font-size:1.6cqw }
+  .pin-boba { --y:35% }
+}
 /* Match the portrait artwork selected by renderMap's picture source. */
 @media (max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20) {
   .is-terrain {
@@ -241,8 +251,10 @@ body.station-island {
   .pin-cat { --x:27%; --y:20% }
   .pin-miner { --x:76%; --y:20% }
   .pin-coin { --x:50%; --y:40% }
+  .pin-boba { --x:81%; --y:40.5% }
+  .is-terrain .is-kiosk { width:15cqw }
   .pin-angler { --x:21%; --y:62% }
-  .pin-tank { --x:78%; --y:60% }
+  .pin-tank { --x:78%; --y:62% }
 }
 @media (max-aspect-ratio:1/1) {
   .is-library { --page-size:2; justify-content:center }
@@ -311,6 +323,10 @@ body.station-island {
 }
 @media (max-width:370px) and (orientation:portrait) {
   :lang(en) .is-header nav { font-size:3.95vw }
+}
+@media (max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20) {
+  :lang(en) .pin-coin { --x:47% }
+  :lang(en) .is-pin { font-size:min(3.05cqw,2.5dvh) }
 }
 @media (max-width:640px) and (orientation:portrait) {
   .is-library { --page-size:1; padding:0 5%; justify-content:space-evenly }

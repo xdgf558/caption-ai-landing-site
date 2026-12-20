@@ -147,12 +147,12 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('game island replaces home promotions with five published game destinations in both locales', async () => {
+test('game island replaces home promotions with six published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /data-map/);
-    assert.equal((html.match(/data-pin=/g) || []).length, 5);
+    assert.equal((html.match(/data-pin=/g) || []).length, 6);
     assert.match(html, /map\.webp" fetchpriority="high"/);
     assert.ok(html.includes('href="' + prefix + '/games/"'));
     assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
@@ -208,7 +208,7 @@ test('actual pruned Assets and game-only local publications produce both languag
 
 test('both languages serve downloadable QR cards and X intents pointing at each canonical game', async () => {
   for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) {
-    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match']) {
+    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon']) {
       const path = prefix + '/games/' + slug + '/';
       const card = '/images/games/island/share/' + locale + '/' + slug.replace('/', '-') + '.jpg';
       const detail = await get(path);
@@ -225,6 +225,53 @@ test('both languages serve downloadable QR cards and X intents pointing at each 
       assert.equal(image.status, 200, card);
       assert.match(image.headers.get('content-type'), /image\/jpeg/);
       await image.body.cancel();
+    }
+  }
+});
+
+test('retired music pages leave games, members and search online without music destinations', async t => {
+  const instance = await createStationRouteRuntime({
+    bindings: { ...enabled, STATION_MUSIC_PAGES_ENABLED: 'retired', STATION_SEARCH_INDEXING_ENABLED: 'true',
+      STATION_MUSIC_SHARE_ENABLED: 'true' },
+    assetsDirectory: firstLaunchAssets,
+  });
+  t.after(() => instance.close());
+  const request = (path, method = 'GET') => instance.mf.dispatchFetch('https://wwwstationcat.org' + path, {
+    method, redirect: 'manual', headers: { 'CF-Connecting-IP': '192.0.2.9' },
+  });
+  for (const path of ['/music/', '/music?track=old', '/en/music/iphone/', '/zh-hant/music/tracks/song/',
+    '/%6dusic/tracks/song/', '/music/share/track/song/', '/music/share/track/song/card.png', '/sitemaps/tracks-1.xml?at=1']) {
+    for (const method of ['GET','HEAD']) {
+      const res = await request(path, method);
+      assert.equal(res.status, 410, path);
+      assert.match(res.headers.get('x-robots-tag'), /noindex/);
+      if (method === 'HEAD') assert.equal(await res.text(), '');
+      else await res.body?.cancel();
+    }
+  }
+  const index = await (await request('/sitemap.xml')).text();
+  assert.doesNotMatch(index, /tracks-/);
+  assert.match(index, /games-1/);
+  const base = await (await request('/sitemaps/base.xml')).text();
+  assert.doesNotMatch(base, /\/music\//);
+  for (const prefix of ['', '/en']) {
+    assert.ok(base.includes(prefix + '/games/boba-tycoon/'));
+    for (const path of [prefix + '/', prefix + '/about/', prefix + '/games/single-player/', prefix + '/games/boba-tycoon/',
+      (prefix || '/zh-hant') + '/library/']) {
+      const res = await request(path);
+      assert.equal(res.status, 200, path);
+      const html = await res.text();
+      assert.doesNotMatch(html, /href="\/(?:en\/|zh-hant\/)?music\/|data-sc-music-audio|class="sc-member-card sc-member-music"/);
+      if (path.endsWith('/library/')) {
+        assert.match(html, /data-sc-member-order-form/);
+        assert.match(html, /data-sc-member-cloud/);
+        assert.match(res.headers.get('x-robots-tag'), /noindex/);
+      } else assert.match(html, /content="index,follow"/);
+      if (path.endsWith('/boba-tycoon/')) {
+        assert.ok(html.includes('https://www.taptap.cn/app/1146741'));
+        assert.ok(html.includes('/images/games/boba-tycoon/taptap-qr.svg'));
+        assert.ok(html.includes(prefix ? 'Boba Tycoon' : '打工首富記'));
+      }
     }
   }
 });

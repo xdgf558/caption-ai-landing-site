@@ -1,8 +1,8 @@
 export const memberCopy = Object.freeze({
   'zh-Hant': {
-    title: '會員小站', intro: '收藏喜歡的音樂，照顧每一段遊戲進度。',
+    title: '會員小站', intro: '管理帳號、積分與遊戲進度。',
     authHeading: '歡迎回到你的小站。', authDesc: '沿用你的 Station Cat 帳號，查看會員、積分與已購權益。',
-    services: '我的收藏與服務', servicesIntro: '音樂在這台裝置，帳號權益與雲端進度各有歸屬。',
+    services: '我的帳號與服務', servicesIntro: '查看遊戲存檔、訂單與帳號支援。',
     music: '本機音樂收藏', musicIntro: '保存在此裝置與瀏覽器，登入不會自動上傳。',
     favorites: '收藏', recent: '最近播放', count: '{count} 首', emptyMusic: '還沒有本機收藏。到音樂小站找到喜歡的作品吧。',
     emptyRecent: '這台裝置還沒有最近播放紀錄。', openMusic: '前往音樂小站', more: '顯示更多',
@@ -26,9 +26,9 @@ export const memberCopy = Object.freeze({
     refreshSession: '帳號已變更，請重新核對。',
   },
   en: {
-    title: 'Your member station', intro: 'Keep your favourite music and every little game memory close.',
+    title: 'Your member station', intro: 'Manage your account, points and game progress.',
     authHeading: 'Welcome back to your station.', authDesc: 'Use your existing Station Cat account for membership, points and purchased access.',
-    services: 'Your collections and services', servicesIntro: 'Music stays on this device. Account access and cloud saves belong to your account.',
+    services: 'Your account and services', servicesIntro: 'Check your game saves, look up an order or get help with your account.',
     music: 'Music on this device', musicIntro: 'Saved in this browser on this device. Signing in does not upload it.',
     favorites: 'Favourites', recent: 'Recently played', count: '{count} tracks', emptyMusic: 'No favourites on this device yet. Find something you love at the music station.',
     emptyRecent: 'No recently played tracks on this device yet.', openMusic: 'Visit the music station', more: 'Show more',

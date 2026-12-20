@@ -1,4 +1,4 @@
-import { routeMigrationEnabled, migrationPath, migrationServicePath, publicSearchRoute, brandHref, routeParts, flagOn, legacyFamily, chapterRoute } from './routeMigrationPaths.js';
+import { musicWebRetired, routeMigrationEnabled, migrationPath, migrationServicePath, publicSearchRoute, brandHref, routeParts, flagOn, legacyFamily, chapterRoute } from './routeMigrationPaths.js';
 import { stationCopy, stationSections, stationLanguageHref, stationHref } from './routes.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 import { legacyContentClosed, closedLegacyExtraPage } from './legacyClosure.js';
@@ -21,7 +21,8 @@ export function applyMigrationMetadata(request, env, response) {
   if (indexable) headers.delete('X-Robots-Tag'); else headers.set('X-Robots-Tag', 'noindex, nofollow');
   if (request.method === 'HEAD') return new Response(null, { status: response.status, statusText: response.statusText, headers });
   const locale = route?.locale || routeParts(path).locale, copy = stationCopy[locale], origin = searchOrigin(url);
-  const links = stationSections.map(section => `<a href="${brandHref(locale, section)}">${e(copy[section])}</a>`).join('');
+  const retired = musicWebRetired(env);
+  const links = stationSections.filter(key => !retired || key !== 'music').map(section => `<a href="${brandHref(locale, section)}">${e(copy[section])}</a>`).join('');
   const metadata = `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,nofollow'}">` +
     (route && !collection ? `<link rel="canonical" href="${e(origin + route.href)}">` + route.alternates.map(([lang, href]) =>
       `<link rel="alternate" hreflang="${lang}" href="${e(origin + href)}">`).join('') : '');
@@ -44,6 +45,7 @@ export function applyMigrationMetadata(request, env, response) {
       const targetPath = migrationPath(target.pathname);
       if (!targetPath) return;
       const parts = routeParts(targetPath);
+      if (retired && parts.segments[0] === 'music') { node.remove(); return; }
       if (parts.segments.length === 1 && parts.segments[0] === 'about') node.setAttribute('href', brandHref(locale, 'about'));
       const family = legacyFamily(targetPath);
       if (legacyContentClosed(env) && (chapterRoute(targetPath) || closedLegacyExtraPage(targetPath))) {
@@ -54,5 +56,12 @@ export function applyMigrationMetadata(request, env, response) {
         else node.removeAndKeepContent();
       }
     } });
+  if (retired) {
+    // Remove the entry itself, including the search result row and local-only
+    // playlists, without deleting saved tracks or changing account access.
+    rewrite.on('[data-sc-music-entry], .sc-member-music, [data-music-member-return], [data-sc-player-dock], .sc-social button[disabled]', {
+      element(node) { node.remove(); }
+    });
+  }
   return rewrite.transform(new Response(response.body, { status: response.status, statusText: response.statusText, headers }));
 }
