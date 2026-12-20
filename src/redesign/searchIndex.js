@@ -1,7 +1,7 @@
 import { checkedContentRuntime, sitemapBoundaries, sitemapRecords, requestDeadline } from './publicStore.js';
 import { projectTrack, projectGame } from './publicContent.js';
 import { stationLocales, catDiaryMacHref } from './routes.js';
-import { brandHref } from './routeMigrationPaths.js';
+import { brandHref, musicWebRetired } from './routeMigrationPaths.js';
 import { searchOrigin, searchIndexing } from './searchMetadata.js';
 import { checkMusicRateLimit } from '../music/rateLimits.js';
 import { escapeMusicHtml as e } from './musicRender.js';
@@ -29,7 +29,7 @@ export function stationRobotsResponse(request, env) {
   // A specific agent group does not inherit the wildcard group's disallow.
   const prodPublic = !indexing && url.origin === 'https://wwwstationcat.org' &&
     [true, 'true'].includes(env.STATION_CONTENT_PUBLIC_ENABLED);
-  const sharePreview = prodPublic && env.STATION_MUSIC_SHARE_ENABLED === 'true';
+  const sharePreview = prodPublic && !musicWebRetired(env) && env.STATION_MUSIC_SHARE_ENABLED === 'true';
   const appAds = prodPublic && env.STATION_GAME_PAGES_ENABLED === 'true';
   const gameRules = appAds ? ['','/en'].flatMap(prefix => Object.keys(GAME_RELEASES)
     .map(slug => 'Allow: ' + prefix + '/games/' + slug + '/')).join('\n') + '\nAllow: /images/games/island/share/\n' : '';
@@ -47,6 +47,10 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
     return stationRobotsResponse(request, env);
   }
   const shard = /^\/sitemaps\/(base|tracks-[1-9]\d{0,3}|games-[1-9]\d{0,3})\.xml$/.exec(url.pathname);
+  const includeTracks = !musicWebRetired(env);
+  if (!includeTracks && shard?.[1].startsWith('tracks-')) {
+    return new Response(null, { status: 410, headers: { 'X-Robots-Tag':'noindex', 'Cache-Control':'no-store' } });
+  }
   if (url.pathname !== '/sitemap.xml' && !shard) return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   if ([...url.searchParams.keys()].some(key => !['at','from','until'].includes(key)) || ['at','from','until'].some(key => url.searchParams.getAll(key).length > 1)) throw Object.assign(new Error(), { status: 400 });
   const now = clock(), raw = url.searchParams.get('at'), at = raw === null ? now : Number(raw);
@@ -57,7 +61,7 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
   if (url.pathname === '/sitemap.xml') {
     const shards = ['/sitemaps/base.xml?at=' + at];
     if (url.searchParams.has('from') || url.searchParams.has('until')) throw Object.assign(new Error(), { status: 400 });
-    const boundaries = await run(() => sitemapBoundaries(runtime.session, at));
+    const boundaries = await run(() => sitemapBoundaries(runtime.session, at, { includeTracks }));
     for (const [index, kind] of ['tracks','games'].entries()) {
       const rows = boundaries[index];
       if (rows.some(row => !uuid(row.id))) throw new Error('INVALID_SITEMAP_BOUNDARY');
@@ -71,8 +75,9 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
   }
   if (shard[1] === 'base' && (url.searchParams.has('from') || url.searchParams.has('until'))) throw Object.assign(new Error(), { status: 400 });
   if (shard[1] === 'base') return reply(request, urls([
-    ...['home','music','games','about'].map(section => stationLocales.map(lang => [lang, brandHref(lang, section)])),
-    stationLocales.map(lang => [lang, iphoneAppHref(lang)]),
+    ...['home','games','about'].map(section => stationLocales.map(lang => [lang, brandHref(lang, section)])),
+    ...(includeTracks ? [stationLocales.map(lang => [lang, brandHref(lang, 'music')]),
+      stationLocales.map(lang => [lang, iphoneAppHref(lang)])] : []),
     ...categories.filter(category => Object.values(GAME_RELEASES).some(g => g.staticCatalog && g.category === category))
       .map(category => stationLocales.map(lang => [lang, brandHref(lang, 'games') + category + '/'])),
     ...staticCatalogItems('en').map(game => stationLocales.map(lang => [lang, brandHref(lang, 'games') + game.slug + '/'])),

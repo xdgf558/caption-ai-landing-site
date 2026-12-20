@@ -215,6 +215,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
+      bobaTycoonTapTap: {
+        title: 'TapTap 試玩版', intro: '在 TapTap 找到《打工首富記》，開張第一間奶茶店。',
+        cta: '前往 TapTap 試玩', shortCta: '試玩版', steps: '開啟官方頁面或掃描二維碼，選擇試玩 DEMO。',
+      },
       antiqueCoinMatchTapTap: {
         title: 'TapTap 官方主頁',
         intro: '免費暢玩《古泉翻翻樂》完整 36 關（零內購、無強制廣告），體驗翻攤三消、識破假幣與書房鑑藏。',
@@ -293,6 +297,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
+      bobaTycoonTapTap: {
+        title: 'TapTap demo', intro: 'Find 打工首富记 on TapTap and open your first tea shop.',
+        cta: 'Try the TapTap demo', shortCta: 'Try demo', steps: 'Open the listing or scan the QR code, then choose the demo.',
+      },
       antiqueCoinMatchTapTap: {
         title: 'Official TapTap Page',
         intro: 'Play all 36 stages of Antique Coin Match free on TapTap with zero ads or IAP — sort coins, spot fakes, and grade patina.',
@@ -322,6 +330,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: '控線手感', title: '提竿收線與猛衝博弈', text: '浮漂下沉時按住收線，在大魚猛衝、拉力將進紅區前果斷鬆手，享受張弛有度的垂釣節奏。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
     anglerBook: { chip: '十二魚鑑', title: '十二種魚圖鑑與裝扮', text: '集齊銀鱗鯽、日冠錦鯉、赤霞龍魚到極光鱘等 12 種珍魚，刷新重量紀錄並收集多款小貓穿戴。' },
+    bobaStore: { chip: '奶茶店', title: '搖出第一桶金', text: '升級搖杯設備，趕在下一波客人到來前多做幾杯。' },
+    bobaFloors: { chip: '樓層擴張', title: '把生意往樓上搬', text: '從直播帶貨、科創工坊一路拓展到商業航太。' },
+    bobaTeam: { chip: '人才招募', title: '找夥伴打商戰', text: '招募秘書和商業人才，和曾經的對手較量。' },
+    bobaIdle: { chip: '離線收益', title: '下班後也有進帳', text: '回來收取離線收益，繼續擴張或收藏豪車與豪宅。' },
     coinMatch: { chip: '翻攤三消', title: '層疊翻攤與古都鬼市', text: '涵蓋老城古玩街與燭光暗攤「古都鬼市」共 36 關，收齊三枚相同古錢進黃銅托盤即可連消續時。' },
     coinLoupe: { chip: '放大鏡鑑偽', title: '免費放大鏡識破假幣', text: '攤面暗藏鐵芯鍍銅假幣，隨時點開放大鏡停表比對紋理與鏽跡，蓋下「存疑章」即可識破領賞。' },
     coinBrush: { chip: '書房鑑藏', title: '書房輕刷除土評級', text: '通關帶回的古錢放上書房案頭，手指輕刷除去附土、護住熟坑包漿，免費即時評級並裝幀入冊。' },
@@ -344,6 +356,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: 'Tension reel', title: 'Tactile tension & rushes', text: 'Hold to hook when the float dips, ease off before line tension enters red, and outplay sudden fish rushes.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
     anglerBook: { chip: '12 species', title: '12-species journal & styles', text: 'Land every species from Silver Bream and Sun Crown to Aurora King, beat weight records, and unlock cat outfits.' },
+    bobaStore: { chip: 'Tea shop', title: 'Start with a shaker', text: 'Upgrade the counter to make more drinks for the next wave of customers.' },
+    bobaFloors: { chip: 'Expansion', title: 'Build upward', text: 'Add livestream sales, a tech workshop and a commercial space program.' },
+    bobaTeam: { chip: 'Recruiting', title: 'Find your team', text: 'Hire assistants and business specialists to take on your rivals.' },
+    bobaIdle: { chip: 'Idle income', title: 'Earn while away', text: 'Return to collect your profits, expand the tower or collect luxury cars and homes.' },
     coinMatch: { chip: '36 stalls', title: 'Layered matching & Ghost Market', text: 'Clear 36 stages across the lantern-lit Antique Street and candlelight Ghost Market by matching triples into your brass tray.' },
     coinLoupe: { chip: 'Loupe check', title: 'Spot iron-core counterfeits', text: 'Pause the timer with a free magnifying loupe to inspect patina and rim wear, then stamp fakes for bonus coins.' },
     coinBrush: { chip: 'Study desk', title: 'Brush patina & grade finds', text: 'Bring cleared coins back to your study desk, gently brush away soil without harming patina, and mount graded pieces.' },

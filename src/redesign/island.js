@@ -28,6 +28,9 @@ const places = {
   'reed-hat-angler': { art: 'angler', action: 'play', alias: '苇帽渔铺',
     zh: ['葦帽漁鋪', '休閒釣魚', '陪小橘走遍三座湖，釣齊十二種珍魚。', 'TapTap Play · 瀏覽器即玩'],
     en: ['Reed Hat Angler', 'Fishing', 'Reel in twelve rare fish across three lakes.', 'TapTap Play · Browser'] },
+  'boba-tycoon': { art: 'boba', action: 'try', alias: '打工首富记 奶茶店',
+    zh: ['打工首富記', '放置經營', '從奶茶店起家，蓋出你的商業大樓。', 'TapTap · 試玩版'],
+    en: ['Boba Tycoon', 'Idle tycoon', 'Grow a tea shop into a business empire.', 'TapTap · Demo'] },
   'starfall-miner': { art: 'miner', action: 'try', alias: '星陨矿主',
     zh: ['星隕礦主', '採礦冒險', '五分鐘下礦，帶著稀有礦石安全撤離。', 'CrazyGames · 微信小遊戲'],
     en: ['Starfall Miner', 'Mining', 'Mine rare crystals and escape in five minutes.', 'CrazyGames · WeChat'] },
@@ -79,7 +82,7 @@ export function renderMap(model) {
           <source media="(max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20)" width="900" height="1020" srcset="${artRoot}map-mobile.webp">
           <img width="1800" height="954" src="${artRoot}map.webp" fetchpriority="high" alt="">
         </picture>
-        ${games.map((game,i) => `<a class="is-pin pin-${game.place.art}" href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}"><span>${e(game.name)}</span></a>`).join('')}
+        ${games.map((game,i) => `<a class="is-pin pin-${game.place.art}" href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}"><span>${e(game.name)}</span>${game.place.art === 'boba' ? `<img class="is-kiosk" width="480" height="400" src="${artRoot}kiosk.webp" alt="">` : ''}</a>`).join('')}
       </div>
     </div>
     <div class="is-selection" aria-live="polite">

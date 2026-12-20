@@ -6,7 +6,10 @@ export const migrationFlags = Object.freeze(['STATION_ROUTE_MIGRATIONS_ENABLED',
   'STATION_GAME_PAGES_ENABLED', 'STATION_MEMBER_PAGES_ENABLED']);
 export const flagOn = value => value === true || value === 'true';
 // A partial activation never retires an entry before its replacement pages exist.
-export const routeMigrationEnabled = env => migrationFlags.every(key => flagOn(env[key]));
+// Retirement is explicit. A missing/false music flag still means an incomplete rollout.
+export const musicWebRetired = env => env.STATION_MUSIC_PAGES_ENABLED === 'retired';
+export const routeMigrationEnabled = env => migrationFlags.every(key =>
+  flagOn(env[key]) || (key === 'STATION_MUSIC_PAGES_ENABLED' && musicWebRetired(env)));
 export const localeSegments = Object.freeze({ en: 'en', 'zh-hant': 'zh-Hant' });
 const retired = new Set(stationLegacyInventory.retiredStaticPaths);
 export function migrationPath(value) {

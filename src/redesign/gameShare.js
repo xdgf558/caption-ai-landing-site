@@ -41,7 +41,7 @@ export function islandMetadata(model, origin) {
   const entry = game && islandGame(game, locale);
   const mac = mode === 'mac';
   const title = mac ? macCopy[locale].title : entry?.title || c[category || mode] || c.catalog;
-  const description = mac ? macCopy[locale].summary : entry?.summary || [title, c.summary, ...items.slice(0,5).map(g => g.name)].join(' · ');
+  const description = mac ? macCopy[locale].summary : entry?.summary || [title, c.summary, ...items.slice(0,6).map(g => g.name)].join(' · ');
   const path = mac ? catDiaryMacHref(locale) : game?.href || (mode === 'home' ? stationHref(locale, 'home') :
     stationHref(locale, 'games') + (category ? category + '/' : ''));
   const url = origin + path;
