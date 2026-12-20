@@ -1,0 +1,40 @@
+---
+import { ChevronRight, X } from '@lucide/astro';
+import type { ComponentProps } from 'astro/types';
+import IslandToken from './IslandToken.astro';
+import '../../redesign/islandServices.css';
+interface Props {
+  id: string;
+  icon: ComponentProps<typeof IslandToken>['kind'];
+  label: string;
+  title?: string;
+  lang: string;
+}
+const { id, icon, label, title = label, lang } = Astro.props;
+---
+<a href={'#' + id} class="is-latch" data-island-drawer aria-haspopup="dialog" aria-controls={id}>
+  <IslandToken kind={icon} /><span>{label}</span><ChevronRight size={19} aria-hidden="true" />
+</a>
+<dialog id={id} class="is-drawer" aria-labelledby={id + '-heading'}>
+  <header>
+    <IslandToken kind={icon} /><h2 id={id + '-heading'}>{title}</h2>
+    <form method="dialog"><button aria-label={lang === 'en' ? 'Close' : lang === 'ja' ? '閉じる' : lang === 'zh-Hans' ? '关闭' : '關閉'}><X aria-hidden="true" /></button></form>
+  </header>
+  <div class="is-drawer-content"><slot /></div>
+</dialog>
+<script>
+  function showDrawer(id: string) {
+    const drawer = document.getElementById(id);
+    if (!(drawer instanceof HTMLDialogElement) || !drawer.classList.contains('is-drawer')) return false;
+    if (!drawer.open) drawer.showModal();
+    return true;
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('[data-island-drawer]');
+    if (link && showDrawer(link.hash.slice(1))) event.preventDefault();
+  });
+  const followHash = () => showDrawer(location.hash.slice(1));
+  followHash();
+  window.addEventListener('hashchange', followHash);
+</script>

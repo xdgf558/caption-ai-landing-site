@@ -24,6 +24,7 @@ export async function stationMemberAssets(request, root = dist) {
   const path = new URL(request.url).pathname;
   if (!(/^\/(?:member|music|games)\/site-shell\/(?:zh-Hant|zh-Hans|en|ja)\/$/.test(path) ||
     /^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css|webp)$/.test(path) ||
+    /^\/images\/games\/island\/(?:(?:cottage|shop)-(?:720|1440)|sky)\.webp$/.test(path) ||
     /^\/images\/(?:station-gentle|points-night)\/[A-Za-z0-9_.-]+\.(?:webp|png)$/.test(path) ||
     /^\/(?:en\/|ja\/|zh-hans\/|zh-hant\/)?(?:library|points|privacy|terms)\/$/.test(path) ||
     path.startsWith('/games/cat-life/'))) return new Response(null, { status: 404 });

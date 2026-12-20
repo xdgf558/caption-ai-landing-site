@@ -1,7 +1,10 @@
 export const memberCopy = Object.freeze({
   'zh-Hant': {
-    title: '會員小站', intro: '管理帳號、積分與遊戲進度。',
-    authHeading: '歡迎回到你的小站。', authDesc: '沿用你的 Station Cat 帳號，查看會員、積分與已購權益。',
+    title: '貓咪小屋', intro: '管理 Station Cat 帳號、積分與遊戲存檔。',
+    authDesc: '登入後，就能查看積分、遊戲存檔和已購物品。',
+    homeHeading: '歡迎回到小屋', homeNote: '查看餘額，或打開書櫃找回上次讀到的地方。',
+    previous: '上一頁', next: '下一頁',
+    shop: '島上商店', saves: '遊戲存檔', receipts: '查詢訂單', help: '需要幫忙？',
     services: '我的帳號與服務', servicesIntro: '查看遊戲存檔、訂單與帳號支援。',
     music: '本機音樂收藏', musicIntro: '保存在此裝置與瀏覽器，登入不會自動上傳。',
     favorites: '收藏', recent: '最近播放', count: '{count} 首', emptyMusic: '還沒有本機收藏。到音樂小站找到喜歡的作品吧。',
@@ -26,8 +29,11 @@ export const memberCopy = Object.freeze({
     refreshSession: '帳號已變更，請重新核對。',
   },
   en: {
-    title: 'Your member station', intro: 'Manage your account, points and game progress.',
-    authHeading: 'Welcome back to your station.', authDesc: 'Use your existing Station Cat account for membership, points and purchased access.',
+    title: 'Cat Cottage', intro: 'Manage your Station Cat account, points and game saves.',
+    authDesc: 'Sign in to check your points, game saves and purchases.',
+    homeHeading: 'Welcome back', homeNote: 'Check your points or pick up where you left off on your shelf.',
+    previous: 'Previous page', next: 'Next page',
+    shop: 'Island Shop', saves: 'Game saves', receipts: 'Orders', help: 'Get help',
     services: 'Your account and services', servicesIntro: 'Check your game saves, look up an order or get help with your account.',
     music: 'Music on this device', musicIntro: 'Saved in this browser on this device. Signing in does not upload it.',
     favorites: 'Favourites', recent: 'Recently played', count: '{count} tracks', emptyMusic: 'No favourites on this device yet. Find something you love at the music station.',

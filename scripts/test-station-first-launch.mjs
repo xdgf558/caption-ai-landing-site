@@ -285,11 +285,18 @@ test('retired music pages leave games, members and search online without music d
         assert.doesNotMatch(html, /付費小說章節|單獨解鎖|小說閱讀|fiction chapters|fiction reading|data-sc-legacy-offer/i);
         assert.ok(html.includes(prefix ? 'Sign in to see the VIP points cost' : '登入後顯示 VIP 所需積分'));
         assert.match(html, /id="station-points-purchase"/);
+        assert.ok(html.includes(prefix ? 'Island Shop' : '島上商店'));
+        assert.ok(html.includes('/images/games/island/shop-1440.webp'));
+        assert.match(html, /library\/#points/);
+        assert.match(html, /aria-controls="points-rules"/);
         assert.ok(html.includes('href="' + (prefix ? '/zh-hant/' : '/en/') + 'points/"'));
         assert.match(res.headers.get('x-robots-tag'), /noindex/);
       } else if (path.endsWith('/library/')) {
         assert.doesNotMatch(html, /音樂欣賞|Music listening|Music and software/i);
         assert.doesNotMatch(html, /class="reader-vip-existing"/);
+        assert.ok(html.includes(prefix ? 'Cat Cottage' : '貓咪小屋'));
+        assert.ok(html.includes('/images/games/island/cottage-1440.webp'));
+        assert.match(html, /aria-controls="cottage-orders"/);
         assert.match(html, /data-sc-member-order-form/);
         assert.match(html, /data-sc-member-cloud/);
         assert.match(res.headers.get('x-robots-tag'), /noindex/);

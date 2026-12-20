@@ -91,16 +91,20 @@ for (const width of [390, 768, 1280]) for (const [path, locale] of Object.entrie
     expect(errors).toEqual([]);
     await page.goto(`/${path}/points/`);
     const vip = getVipMembershipCopy(locale);
-    const capabilities = page.locator('.station-points-capabilities');
+    await page.locator('[aria-controls="points-usage"]').click();
+    const capabilities = page.locator('#points-usage[open]');
     await expectVipBadge(capabilities);
     await expect(capabilities).toContainText(vip.name);
     await expect(page.locator('body')).not.toContainText(/音樂|音乐|音楽|楽曲|\bmusic\b/i);
-    await expect(capabilities.locator('.station-points-capabilities__heading > p').last()).toHaveText(vip.useIntro);
-    await expect(capabilities.locator('.station-points-capability-group').first().locator('article').first().locator('p')).toHaveText(vip.readingDescription);
-    await expect(capabilities.locator('.station-points-redemption-note > p')).toHaveText(vip.redemptionBody);
-    await expect(capabilities.locator('.station-points-capability-group').last()).toContainText(vip.notice);
-    await expect(capabilities.locator('.station-points-capability-group').last().locator('a, button')).toHaveCount(0);
-    await expect(page.locator('#station-points-planned-title')).toHaveText(vip.plannedHeading);
+    await expect(capabilities.locator('p[data-sc-legacy-offer]')).toHaveText(vip.useIntro);
+    await expect(capabilities.locator('[data-sc-vip-summary]')).toHaveText(vip.readingDescription);
+    await expect(capabilities.locator('div[data-sc-legacy-offer] > p')).toHaveText(vip.redemptionBody);
+    const benefits = capabilities.locator('.shop-benefits');
+    await expect(benefits).toContainText(vip.notice);
+    await expect(benefits.locator('a, button')).toHaveCount(0);
+    await expect(benefits.locator('h3').last()).toHaveText(vip.plannedHeading);
+    await page.keyboard.press('Escape');
+    await expect(capabilities).toHaveCount(0);
   });
 }
 

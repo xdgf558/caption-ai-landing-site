@@ -3,13 +3,14 @@ import '../styles/home-night.css';
 import '../styles/reader-center-night.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StationBrandLayout from '../layouts/StationBrandLayout.astro';
+import IslandToken from './redesign/IslandToken.astro';
 import MemberServices from './redesign/MemberServices.astro';
 import AnalyticsConsent from './redesign/AnalyticsConsent.astro';
 import { memberCopy } from '../redesign/memberCopy.js';
 import '../redesign/member.css';
 import CreemTrustBadge from './CreemTrustBadge.astro';
 import VipMark from './VipMark.astro';
-import { BookOpen, Download, Home, Coins, ShieldCheck, LogOut, ArrowRight, Plus } from '@lucide/astro';
+import { BookOpen, Crown, Download, Home, Coins, ShieldCheck, LogOut, ArrowRight, Plus } from '@lucide/astro';
 import { getVipMembershipCopy } from '../data/vip-membership.js';
 import {
   getReaderLibraryMessages,
@@ -225,59 +226,76 @@ const clientConfig = {
   <script id="reader-client-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
   {redesign && <AnalyticsConsent slot="analytics-controls" lang={lang} />}
   <div class="reader-center-v2" data-sc-member={redesign ? true : undefined}>
-    {redesign && <header class="sc-member-heading"><h1>{member.title}</h1><p>{member.intro}</p></header>}
     {redesign && <div class="sc-member-account-status" role="status" aria-live="polite" hidden><p id="sc-member-account-message"></p><button type="button" id="sc-member-account-refresh">{member.retry}</button></div>}
     <section class="reader-panel music-member-return" data-music-member-return hidden>
       <a class="reader-v2-button reader-v2-button--secondary"></a><p></p>
     </section>
     <section class="reader-auth-shell" id="reader-auth-shell" aria-labelledby="reader-auth-heading">
-      <div class="reader-auth-intro">
-        <img class="reader-night-art" src={redesign ? '/images/station-gentle/member-hero.webp' : '/images/points-night/hero-960.webp'} alt="" width={redesign ? '2172' : '960'} height={redesign ? '724' : '384'} fetchpriority="high" />
-        <p class="reader-v2-kicker">Member Center</p>
-        <PageHeading id="reader-auth-heading">{redesign ? member.authHeading : ui.authHeading}</PageHeading>
-        <p class="reader-auth-intro__lead">{redesign ? member.authDesc : ui.authDesc}</p>
-        <div class="reader-auth-benefits">
-          <article>
-            <span aria-hidden="true">◇</span>
-            <div>
-              <h2>{ui.authFeatureBalance}</h2>
-              <p>{ui.authFeatureBalanceDesc}</p>
-            </div>
-          </article>
-          <article>
-            <span aria-hidden="true">▤</span>
-            <div>
-              <h2>{ui.authFeatureShelf}</h2>
-              <p>{ui.authFeatureShelfDesc}</p>
-            </div>
-          </article>
-          <article>
-            <span aria-hidden="true">◈</span>
-            <div>
-              <h2>{ui.authFeatureSecurity}</h2>
-              <p>{ui.authFeatureSecurityDesc}</p>
-            </div>
-          </article>
+      {redesign ? (
+        <div class="cottage-picture">
+          <img class="is-scene-art" src="/images/games/island/cottage-1440.webp"
+            srcset="/images/games/island/cottage-720.webp 720w, /images/games/island/cottage-1440.webp 1440w"
+            sizes="(max-width:720px) 100vw, (max-width:1240px) 53vw, 620px"
+            width="1440" height="960" alt="" fetchpriority="high" />
+          <a class="cottage-shop" href={pointsPaths[localeKey]} data-astro-reload>
+            <IslandToken kind="coin" />
+            <span>{member.shop}<strong id="reader-public-points-title">{copy.publicTitle}</strong></span>
+            <ArrowRight size={22} aria-hidden="true"/>
+          </a>
         </div>
-        <a class="reader-auth-price-link" href={pointsPaths[localeKey]}>
-          <span>{copy.publicLink}</span>
-          <strong id="reader-public-points-title">{copy.publicTitle}</strong>
-        </a>
-      </div>
+      ) : (
+        <div class="reader-auth-intro">
+          <img class="reader-night-art" src="/images/points-night/hero-960.webp" alt="" width="960" height="560" />
+          <p class="reader-v2-kicker">Member Center</p>
+          <PageHeading id="reader-auth-heading">{ui.authHeading}</PageHeading>
+          <p class="reader-auth-intro__lead">{ui.authDesc}</p>
+          <div class="reader-auth-benefits">
+            <article>
+              <span aria-hidden="true">◇</span>
+              <div>
+                <h2>{ui.authFeatureBalance}</h2>
+                <p>{ui.authFeatureBalanceDesc}</p>
+              </div>
+            </article>
+            <article>
+              <span aria-hidden="true">▤</span>
+              <div>
+                <h2>{ui.authFeatureShelf}</h2>
+                <p>{ui.authFeatureShelfDesc}</p>
+              </div>
+            </article>
+            <article>
+              <span aria-hidden="true">◈</span>
+              <div>
+                <h2>{ui.authFeatureSecurity}</h2>
+                <p>{ui.authFeatureSecurityDesc}</p>
+              </div>
+            </article>
+          </div>
+          <a class="reader-auth-price-link" href={pointsPaths[localeKey]}>
+            <span>{copy.publicLink}</span>
+            <strong id="reader-public-points-title">{copy.publicTitle}</strong>
+          </a>
+        </div>
+      )}
 
       <div class="reader-auth-card-wrap">
         <span class="reader-offset-layer" aria-hidden="true"></span>
         <form class="reader-auth-card reader-panel" id="reader-login-form">
+          {redesign && <header class="cottage-welcome">
+            <h1 id="reader-auth-heading"><IslandToken kind="key" />{member.title}</h1>
+            <p>{member.authDesc}</p>
+          </header>}
           <div class="reader-auth-switch" role="tablist" aria-label={copy.authLabel}>
-            <button class="reader-auth-switch__button is-active" type="button" data-auth-mode="login" aria-selected="true">{copy.login}</button>
-            <button class="reader-auth-switch__button" type="button" data-auth-mode="register" aria-selected="false">{copy.register}</button>
-            <button class="reader-auth-switch__button" type="button" data-auth-mode="reset" aria-selected="false">{copy.reset}</button>
+            <button class="reader-auth-switch__button is-active" type="button" role="tab" id="reader-login-tab" aria-controls="reader-login-fields" data-auth-mode="login" aria-selected="true">{copy.login}</button>
+            <button class="reader-auth-switch__button" type="button" role="tab" id="reader-register-tab" aria-controls="reader-register-fields" data-auth-mode="register" aria-selected="false">{copy.register}</button>
+            <button class="reader-auth-switch__button" type="button" role="tab" id="reader-reset-tab" aria-controls="reader-reset-fields" data-auth-mode="reset" aria-selected="false">{copy.reset}</button>
           </div>
-          <div>
+          <div class:list={{ 'cottage-form-title': redesign }}>
             <p class="reader-v2-kicker">Station Cat</p>
             <h2 id="reader-auth-title">{copy.authTitle}</h2>
           </div>
-          <div class="reader-auth-fields" id="reader-login-fields">
+          <div class="reader-auth-fields" id="reader-login-fields" role="tabpanel" aria-labelledby="reader-login-tab">
             <label>
               {copy.identifier}
               <input id="reader-identifier" name="identifier" type="text" autocomplete="username" placeholder="you@example.com" />
@@ -295,7 +313,7 @@ const clientConfig = {
             </div>
             <p class="reader-form-note">{ui.loginNote}</p>
           </div>
-          <div class="reader-auth-fields" id="reader-register-fields" hidden>
+          <div class="reader-auth-fields" id="reader-register-fields" role="tabpanel" aria-labelledby="reader-register-tab" hidden>
             <label>
               {copy.username}
               <input id="reader-username" name="username" type="text" autocomplete="username" placeholder="stationcat" />
@@ -318,7 +336,7 @@ const clientConfig = {
               <a href={privacyPaths[localeKey]}>{lang === 'ja' ? 'プライバシー' : lang === 'en' ? 'Privacy' : lang === 'zh-Hans' ? '隐私政策' : '隱私政策'}</a>
             </p>
           </div>
-          <div class="reader-auth-fields" id="reader-reset-fields" hidden>
+          <div class="reader-auth-fields" id="reader-reset-fields" role="tabpanel" aria-labelledby="reader-reset-tab" hidden>
             <label id="reader-reset-identifier-field">
               {copy.identifier}
               <input id="reader-reset-identifier" name="reset-identifier" type="text" autocomplete="username" placeholder="you@example.com" />
@@ -345,10 +363,14 @@ const clientConfig = {
 
     <section class="reader-dashboard-shell" id="reader-credits-panel" hidden>
       <aside class="reader-dashboard-sidebar" aria-label={ui.memberCenter}>
-        <p class="reader-v2-kicker">Member Center</p>
+        {redesign ? <header class="cottage-account">
+          <img src="/images/games/island/cottage-720.webp" alt="" width="720" height="480" loading="lazy" />
+          <h1>{member.title}</h1>
+        </header> : <p class="reader-v2-kicker">Member Center</p>}
         <nav class="reader-dashboard-nav">
           <button class="is-active" type="button" data-reader-view="overview" aria-current="true"><span aria-hidden="true">{redesign ? <Home size={20} /> : '⌂'}</span>{ui.overview}</button>
           <button type="button" data-reader-view="points"><span aria-hidden="true">{redesign ? <Coins size={20} /> : '◇'}</span>{ui.pointsPack}</button>
+          {redesign && <button type="button" data-reader-view="vip"><span aria-hidden="true"><Crown size={20} /></span>VIP</button>}
           <button type="button" data-reader-view="shelf"><span aria-hidden="true">{redesign ? <BookOpen size={20} /> : '▤'}</span>{ui.shelf}</button>
           <button type="button" data-reader-view="security"><span aria-hidden="true">{redesign ? <ShieldCheck size={20} /> : '◈'}</span>{ui.security}</button>
         </nav>
@@ -370,8 +392,8 @@ const clientConfig = {
           <div class="reader-overview-hero">
             <div class="reader-overview-copy">
               <p class="reader-v2-kicker">{ui.overviewKicker}</p>
-              <PageHeading>{ui.overviewHeading}</PageHeading>
-              <p>{ui.overviewDesc}</p>
+              <PageHeading>{redesign ? member.homeHeading : ui.overviewHeading}</PageHeading>
+              <p>{redesign ? member.homeNote : ui.overviewDesc}</p>
               <div class="reader-overview-actions">
                 <button class="reader-v2-button reader-v2-button--primary" type="button" data-reader-view-target="points"><span aria-hidden="true">{redesign ? <Plus size={18} /> : '◇'}</span>{ui.buyPack}</button>
                 <button class="reader-v2-button reader-v2-button--outline" type="button" data-reader-view-target="shelf">{ui.openShelf}<span aria-hidden="true">{redesign ? <ArrowRight size={18} /> : '→'}</span></button>
@@ -384,7 +406,7 @@ const clientConfig = {
                 <strong id="reader-credit-balance">0</strong>
                 <small>Station Points</small>
                 <div></div>
-                <footer><span>Station Cat</span><span>SC · 2026</span></footer>
+                <footer><span>Station Cat</span>{redesign ? <IslandToken kind="coin"/> : <span>SC · 2026</span>}</footer>
               </article>
               <div class="reader-overview-security">
                 <button id="reader-overview-totp-badge" type="button" data-reader-view-target="security">2FA · {copy.reading}</button>
@@ -392,78 +414,80 @@ const clientConfig = {
               </div>
             </div>
           </div>
+        </section>
 
-          <section class="reader-overview-section" aria-labelledby="reader-points-uses-heading">
-            <div class="reader-section-heading reader-vip-heading">
-              <div>
-                <p class="reader-v2-kicker">Station Cat VIP</p>
-                <h2 id="reader-points-uses-heading">{vip.heading}</h2>
-              </div>
-              <p>{vip.intro}</p>
+        <section class="reader-overview-section" aria-labelledby="reader-points-uses-heading"
+          data-reader-view-panel={redesign ? 'vip' : 'overview'} hidden={redesign}>
+          <div class="reader-section-heading reader-vip-heading">
+            <div>
+              <p class="reader-v2-kicker">Station Cat VIP</p>
+              <h2 id="reader-points-uses-heading">{vip.heading}</h2>
             </div>
+            <p>{vip.intro}</p>
+          </div>
 
-            <section class="reader-vip" id="reader-membership-panel" aria-labelledby="reader-vip-title" hidden>
-              <div class="reader-vip-account">
-                <div class="reader-vip-brand">
-                  <VipMark />
-                  <div><p class="reader-v2-kicker">Station Cat</p><h3 id="reader-vip-title">{vip.name}</h3></div>
-                </div>
-                <div class="reader-vip-status" id="reader-membership-summary" data-state="neutral" aria-live="polite">
-                  <p>{vip.status}</p>
-                  <strong id="reader-membership-summary-title">{copy.loading}</strong>
-                  <span id="reader-membership-summary-detail">{copy.loadingMembership}</span>
-                </div>
-                <div class="reader-vip-redemption">
-                  <p id="reader-membership-rule">{vip.priceFallback}</p>
-                  <span id="reader-membership-overview-credits">{copy.balance}</span>
-                  <button class="reader-v2-button reader-v2-button--primary" id="reader-membership-redeem" type="button">{copy.redeemMembership}</button>
-                  <div class="reader-status" id="reader-membership-status" role="status" aria-live="polite"></div>
-                </div>
+          <section class="reader-vip" id="reader-membership-panel" aria-labelledby="reader-vip-title" hidden>
+            <div class="reader-vip-account">
+              <div class="reader-vip-brand">
+                <VipMark />
+                <div><p class="reader-v2-kicker">Station Cat</p><h3 id="reader-vip-title">{vip.name}</h3></div>
               </div>
-              <div class="reader-vip-services">
-                <h3>{vip.benefits}</h3>
-                <ul>
-                  <li>
-                    <BookOpen size={22} aria-hidden="true" />
-                    <div><h4>{vip.reading}</h4><p id="reader-vip-reading-coverage">{vip.priceFallback}</p></div>
-                  </li>
-                  <li data-vip-planned>
-                    <Download size={22} aria-hidden="true" />
-                    <div><h4>{vip.software} <small>{vip.planned}</small></h4><p>{vip.softwareDescription}</p></div>
-                  </li>
-                </ul>
-                <p class="reader-vip-notice">{vip.notice}</p>
+              <div class="reader-vip-status" id="reader-membership-summary" data-state="neutral" aria-live="polite">
+                <p>{vip.status}</p>
+                <strong id="reader-membership-summary-title">{copy.loading}</strong>
+                <span id="reader-membership-summary-detail">{copy.loadingMembership}</span>
               </div>
-            </section>
-            <div class="reader-vip-existing" data-sc-legacy-offer>
-              <div>
-                <h3>{vip.existing}</h3>
-                <p>{vip.existingDescription}</p>
-                <p class="reader-capability-price" id="reader-credit-cost">{copy.chapterCostFallback}</p>
+              <div class="reader-vip-redemption">
+                <p id="reader-membership-rule">{vip.priceFallback}</p>
+                <span id="reader-membership-overview-credits">{copy.balance}</span>
+                <button class="reader-v2-button reader-v2-button--primary" id="reader-membership-redeem" type="button">{copy.redeemMembership}</button>
+                <div class="reader-status" id="reader-membership-status" role="status" aria-live="polite"></div>
               </div>
-              <a class="reader-v2-button reader-v2-button--outline" href="/novel/">{ui.readLatest}<span aria-hidden="true">→</span></a>
+            </div>
+            <div class="reader-vip-services">
+              <h3>{vip.benefits}</h3>
+              <ul>
+                <li>
+                  <BookOpen size={22} aria-hidden="true" />
+                  <div><h4>{vip.reading}</h4><p id="reader-vip-reading-coverage">{vip.priceFallback}</p></div>
+                </li>
+                <li data-vip-planned>
+                  <Download size={22} aria-hidden="true" />
+                  <div><h4>{vip.software} <small>{vip.planned}</small></h4><p>{vip.softwareDescription}</p></div>
+                </li>
+              </ul>
+              <p class="reader-vip-notice">{vip.notice}</p>
             </div>
           </section>
+          <div class="reader-vip-existing" data-sc-legacy-offer>
+            <div>
+              <h3>{vip.existing}</h3>
+              <p>{vip.existingDescription}</p>
+              <p class="reader-capability-price" id="reader-credit-cost">{copy.chapterCostFallback}</p>
+            </div>
+            <a class="reader-v2-button reader-v2-button--outline" href="/novel/">{ui.readLatest}<span aria-hidden="true">→</span></a>
+          </div>
+        </section>
 
-          <section class="reader-overview-section" aria-labelledby="reader-recent-heading">
-            <div class="reader-section-heading reader-section-heading--row">
-              <div>
-                <p class="reader-v2-kicker">Activity</p>
-                <h2 id="reader-recent-heading">{ui.recentActivity}</h2>
-              </div>
-              <button type="button" data-reader-view-target="shelf" data-reader-shelf-target="history">{ui.allHistory} →</button>
+        <section class="reader-overview-section" aria-labelledby="reader-recent-heading" data-reader-view-panel="overview">
+          <div class="reader-section-heading reader-section-heading--row">
+            <div>
+              <p class="reader-v2-kicker">Activity</p>
+              <h2 id="reader-recent-heading">{ui.recentActivity}</h2>
             </div>
-            <div class="reader-activity-list" id="reader-recent-activity">
-              <p class="reader-empty-line">{ui.noActivity}</p>
-            </div>
-          </section>
+            <button type="button" data-reader-view-target="shelf" data-reader-shelf-target="history">{ui.allHistory} →</button>
+          </div>
+          <div class="reader-activity-list" id="reader-recent-activity">
+            <p class="reader-empty-line">{ui.noActivity}</p>
+          </div>
         </section>
 
         <section class="reader-dashboard-view" data-reader-view-panel="points" hidden>
           <header class="reader-page-heading">
+            {redesign && <img class="cottage-counter" src="/images/games/island/shop-720.webp" width="720" height="480" loading="lazy" alt="" />}
             <p class="reader-v2-kicker">{ui.pointsKicker}</p>
-            <PageHeading>{ui.pointsHeading}</PageHeading>
-            <p>{ui.pointsDesc}</p>
+            <PageHeading>{redesign ? member.shop : ui.pointsHeading}</PageHeading>
+            <p>{redesign ? ui.oneTime : ui.pointsDesc}</p>
           </header>
 
           <div id="reader-credit-purchase-controls" hidden>
@@ -628,10 +652,11 @@ const clientConfig = {
       </div>
 
       <nav class="reader-mobile-nav" aria-label={ui.memberCenter}>
-        <button class="is-active" type="button" data-reader-view="overview"><span aria-hidden="true">{redesign ? <Home size={20} /> : '⌂'}</span>{ui.overview}</button>
-        <button type="button" data-reader-view="points"><span aria-hidden="true">{redesign ? <Coins size={20} /> : '◇'}</span>{ui.pointsPack}</button>
-        <button type="button" data-reader-view="shelf"><span aria-hidden="true">{redesign ? <BookOpen size={20} /> : '▤'}</span>{ui.shelf}</button>
-        <button type="button" data-reader-view="security"><span aria-hidden="true">{redesign ? <ShieldCheck size={20} /> : '◈'}</span>{ui.security}</button>
+        <button class="is-active" type="button" data-reader-view="overview"><span aria-hidden="true">{redesign ? <Home size={20} /> : '⌂'}</span>{redesign && lang === 'en' ? 'Home' : ui.overview}</button>
+        <button type="button" data-reader-view="points"><span aria-hidden="true">{redesign ? <Coins size={20} /> : '◇'}</span>{redesign && lang === 'en' ? 'Points' : ui.pointsPack}</button>
+        {redesign && <button type="button" data-reader-view="vip"><span aria-hidden="true"><Crown size={20} /></span>VIP</button>}
+        <button type="button" data-reader-view="shelf"><span aria-hidden="true">{redesign ? <BookOpen size={20} /> : '▤'}</span>{redesign && lang === 'en' ? 'Shelf' : ui.shelf}</button>
+        <button type="button" data-reader-view="security"><span aria-hidden="true">{redesign ? <ShieldCheck size={20} /> : '◈'}</span>{redesign && lang === 'en' ? 'Security' : ui.security}</button>
       </nav>
     </section>
 
@@ -771,8 +796,11 @@ const clientConfig = {
     const checkoutTotal = document.getElementById('reader-checkout-total');
     const checkoutConfirm = document.getElementById('reader-checkout-confirm');
     let authMode = 'login';
-    let activeReaderView = readerClientConfig.redesign && ['points', 'shelf', 'security'].includes(window.location.hash.slice(1))
-      ? window.location.hash.slice(1) : 'overview';
+    const availableViews = readerClientConfig.redesign ? ['points', 'vip', 'shelf', 'security'] : ['points', 'shelf', 'security'];
+    const [initialView, packQuery] = window.location.hash.slice(1).split('?');
+    let activeReaderView = readerClientConfig.redesign && availableViews.includes(initialView)
+      ? initialView : 'overview';
+    const preferredCredits = initialView === 'points' ? new URLSearchParams(packQuery).get('credits') : null;
     let activeShelfTab = 'unlocked';
     let pendingCreditPack = null;
     let currentReaderEmail = '';
@@ -843,7 +871,7 @@ const clientConfig = {
     };
 
     const setReaderView = (view, shelfTab = '') => {
-      activeReaderView = ['points', 'shelf', 'security'].includes(view) ? view : 'overview';
+      activeReaderView = availableViews.includes(view) ? view : 'overview';
       viewButtons.forEach((button) => {
         const selected = button.dataset.readerView === activeReaderView;
         button.classList.toggle('is-active', selected);
@@ -898,6 +926,7 @@ const clientConfig = {
       authModeButtons.forEach((button) => {
         const visibleMode = isLegacyReset ? 'reset' : authMode;
         const selected = button.dataset.authMode === visibleMode;
+        button.tabIndex = selected ? 0 : -1;
         button.classList.toggle('is-active', selected);
         button.setAttribute('aria-selected', selected ? 'true' : 'false');
       });
@@ -996,6 +1025,39 @@ const clientConfig = {
       return cover;
     };
 
+    // The pager belongs to the list, so clearing the list on logout also removes its state.
+    const paginate = (list, count, first = 0) => {
+      if (!readerClientConfig.redesign || list.children.length <= count) return;
+      const rows = Array.from(list.children);
+      const pages = Math.ceil(rows.length / count);
+      let current = Math.max(0, Math.floor(first / count));
+      const pager = document.createElement('div');
+      pager.className = 'cottage-pages';
+      const position = document.createElement('output');
+      const control = (key, symbol, delta) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', memberText(readerLocale, key));
+        button.textContent = symbol;
+        button.addEventListener('click', () => {
+          current += delta;
+          display();
+        });
+        return button;
+      };
+      const prev = control('previous', '‹', -1);
+      const next = control('next', '›', 1);
+      function display() {
+        rows.forEach((row, index) => { row.hidden = Math.floor(index / count) !== current; });
+        prev.disabled = current === 0;
+        next.disabled = current === pages - 1;
+        position.textContent = `${current + 1} / ${pages}`;
+      }
+      pager.append(prev, position, next);
+      list.append(pager);
+      display();
+    };
+
     const renderLibrary = (items) => {
       libraryList.innerHTML = '';
       libraryEmpty.hidden = items.length > 0;
@@ -1039,6 +1101,7 @@ const clientConfig = {
         card.append(cover, body);
         libraryList.append(card);
       });
+      paginate(libraryList, 2);
     };
 
     const renderBookmarks = (items) => {
@@ -1117,6 +1180,7 @@ const clientConfig = {
         card.append(cover, body);
         bookmarkList.append(card);
       });
+      paginate(bookmarkList, 2);
     };
 
     const loadLibrary = async () => {
@@ -1207,8 +1271,12 @@ const clientConfig = {
         const response = await fetch('/api/novels/payments/status', { headers: { accept: 'application/json' }, cache: 'no-store' });
         const data = await response.json();
         const packs = Array.isArray(data.readerCredits?.packs) ? data.readerCredits.packs : [];
-        if (!response.ok || !data.ok || data.publicCheckoutEnabled !== true || packs.length === 0) {
+        if (!response.ok || !data.ok || data.publicCheckoutEnabled !== true || data.readerCredits?.enabled !== true || packs.length === 0) {
           publicPointsTitle.textContent = readerClientConfig.publicPriceUnavailable;
+          return;
+        }
+        if (readerClientConfig.redesign && packs.length > 1) {
+          publicPointsTitle.textContent = readerUi.pointsPack;
           return;
         }
         publicPointsTitle.textContent = packs
@@ -1250,7 +1318,9 @@ const clientConfig = {
         kicker.className = 'reader-v2-kicker';
         kicker.textContent = readerUi.pointsKicker;
         const title = document.createElement('h2');
-        title.textContent = pack.label || `${pack.credits} Station Points`;
+        const amount = `${pack.credits} Station Points`;
+        title.textContent = readerClientConfig.redesign && pack.label && !pack.label.includes(String(pack.credits))
+          ? `${pack.label} · ${amount}` : pack.label || amount;
         const price = document.createElement('p');
         price.className = 'reader-points-product__price';
         price.textContent = formatPackPrice(pack);
@@ -1268,6 +1338,7 @@ const clientConfig = {
         product.append(ticket, details);
         creditPacks.append(product);
       });
+      paginate(creditPacks, 1, packs.findIndex(pack => String(pack.credits) === preferredCredits));
     };
 
     const activityPresentation = (item) => {
@@ -1330,6 +1401,7 @@ const clientConfig = {
     const renderCreditLedger = (items) => {
       renderLedgerList(recentActivity, items.slice(0, 4));
       renderLedgerList(ledgerHistory, items);
+      paginate(ledgerHistory, 5);
     };
 
     const renderMembership = (membership, settings, creditAccount) => {
@@ -1570,7 +1642,17 @@ const clientConfig = {
       setCreditStatus(formatReaderMessage('paymentCancelled'), 'error');
     }
 
-    authModeButtons.forEach((button) => {
+    authModeButtons.forEach((button, index) => {
+      button.addEventListener('keydown', (event) => {
+        const last = authModeButtons.length - 1;
+        const target = {
+          Home: 0, End: last, ArrowLeft: index ? index - 1 : last, ArrowRight: index === last ? 0 : index + 1
+        }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        authModeButtons[target].click();
+        authModeButtons[target].focus();
+      });
       button.addEventListener('click', () => setAuthMode(button.dataset.authMode));
     });
 
@@ -1836,7 +1918,7 @@ const clientConfig = {
       if (!pendingCreditPack) return;
       const version = readerEpoch.capture();
 
-      const buttons = Array.from(creditPacks.querySelectorAll('button'));
+      const buttons = Array.from(creditPacks.querySelectorAll('.reader-credit-pack-button'));
       buttons.forEach((item) => {
         item.disabled = true;
       });
