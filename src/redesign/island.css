@@ -95,12 +95,15 @@ body.station-island, .station-island.is-service-bar {
   background:var(--gold); transform:skew(-18deg) rotate(45deg); border:solid var(--ink); border-width:0 var(--line) var(--line) 0;
 }
 .is-pin:hover span,.is-pin:focus-visible span { transform:translateY(-4px) }
-.is-pin::after { content:""; position:absolute; top:100%; left:0; width:100%; height:12dvh }
+.is-pin::after { content:""; position:absolute; top:100%; left:0; width:100%; height:min(12dvh,8.5cqw) }
 .pin-boba { --x:17%; --y:30% }
-.is-terrain .is-kiosk {
+.pin-ashfall { --x:59%; --y:16% }
+.is-terrain .is-pin img {
   position:absolute; top:calc(100% + .25em); left:50%; transform:translateX(-50%);
-  width:10.2cqw; max-width:none; filter:drop-shadow(0 .18em .08em #3d251a55);
+  max-width:none; mask-image:none; filter:drop-shadow(0 .18em .08em #3d251a55);
 }
+.is-terrain .is-kiosk { width:10.2cqw }
+.is-terrain .is-camp { width:11cqw }
 .pin-angler { --x:18%; --y:62% }
 .pin-miner { --x:78%; --y:22% }
 .pin-cat { --x:38%; --y:19% }
@@ -201,6 +204,7 @@ body.station-island, .station-island.is-service-bar {
 .station-island .sc-game-hero-art::before { display:none }
 .station-island .sc-game-hero-art a { display:block; height:100% }
 .station-island .sc-game-hero-art img { object-position:center }
+.station-island img[src$="/ashfall.webp"] { object-position:50% 25% }
 .station-island .sc-game-hero-art a:focus-visible img { outline:4px solid var(--gold); outline-offset:-6px }
 .station-island .sc-game-page .sc-button { min-height:46px; text-align:center; white-space:normal; font-size:16px; box-shadow:0 3px var(--ink) }
 .station-island .sc-game-kicker { font-size:15px; letter-spacing:.08em; font-weight:850; color:#015e7a }
@@ -283,8 +287,6 @@ body.station-island, .station-island.is-service-bar {
   :lang(en) .is-title h1 { font-size:min(3.35vw,68px) }
   :lang(en) .is-title p { font-size:min(1.44vw,28px) }
   :lang(en) .is-pin { font-size:min(1.75vw,3.1dvh,34px) }
-  :lang(en) .pin-cat { --x:42% }
-  :lang(en) .pin-miner { --x:75%; --y:23% }
   :lang(en) .is-list { font-size:min(1.58vw,28px) }
   :lang(en) .is-summary p { font-size:min(1.55vw,26px) }
   :lang(en) .is-launch { font-size:min(2.05vw,36px) }
@@ -298,10 +300,17 @@ body.station-island, .station-island.is-service-bar {
   .pin-tank { --y:59% }
   .pin-angler { --y:63% }
 }
-@media (min-aspect-ratio:8/5) and (max-aspect-ratio:17/10) {
+@media (min-aspect-ratio:3/2) and (max-aspect-ratio:17/10) {
+  .pin-miner { --x:75% }
   .is-title h1 { font-size:4.1cqw }
   .is-title p { font-size:1.6cqw }
-  .pin-boba { --y:35% }
+  .pin-boba { --y:34% }
+}
+/* Fit the three longer English names across the ridge. */
+@media (width < 761px) and (aspect-ratio > 2/3), (aspect-ratio > 17/20) {
+  :lang(en) .pin-cat { --x:40.5% }
+  :lang(en) .pin-miner { --x:78.4%; --y:25% }
+  :lang(en) .is-pin span { font-size:min(1em,1.9cqw) }
 }
 /* Match the portrait artwork selected by renderMap's picture source. */
 @media (max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20) {
@@ -315,10 +324,12 @@ body.station-island, .station-island.is-service-bar {
   .is-list { font-size:3vw; right:4%; top:3% }
   .is-pin { font-size:3.25vw }
   :lang(en) .is-pin { font-size:3vw }
-  .is-pin::after { height:9dvh }
+  .is-pin::after { height:min(9dvh,12cqw) }
   .pin-cat { --x:27%; --y:20% }
   .pin-miner { --x:76%; --y:20% }
   .pin-coin { --x:50%; --y:40% }
+  .pin-ashfall { --x:19%; --y:40.5% }
+  .is-terrain .is-camp { width:19cqw }
   .pin-boba { --x:81%; --y:40.5% }
   .is-terrain .is-kiosk { width:15cqw }
   .pin-angler { --x:21%; --y:62% }
@@ -358,7 +369,7 @@ body.station-island, .station-island.is-service-bar {
   .is-languages div { z-index:12 }
   .is-member svg { display:none }
   .is-wordmark { font-size:clamp(16px,4.9vw,25px); gap:5px }
-  .is-map { min-height:425px }
+  .is-map { min-height:375px }
   .is-selection { padding:12px 4% 14px }
   .is-selection article { display:grid; grid-template-columns:21% 1fr; gap:12px }
   .is-selection img { width:100%; aspect-ratio:1; border-radius:10px }
@@ -389,12 +400,22 @@ body.station-island, .station-island.is-service-bar {
   .is-list { top:2%; font-size:3.2vw }
   .pin-cat,.pin-miner { --y:24% }
 }
+@media (max-height:650px) and (max-aspect-ratio:2/3) {
+  .pin-cat,.pin-miner { --y:26% }
+  .pin-cat::after,.pin-miner::after { height:7cqw }
+}
+@media (max-height:540px) and (orientation:portrait) {
+  body.station-island:has(.is-map) { --bar:74px }
+  .station-island:has(.is-map) .is-header { grid-template-rows:40px 32px }
+}
+@media (max-height:540px) and (max-aspect-ratio:2/3) {
+  .pin-cat,.pin-miner { --y:29% }
+}
 @media (max-width:370px) and (orientation:portrait) {
   :lang(en) .is-header nav { font-size:3.95vw }
 }
 @media (max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20) {
-  :lang(en) .pin-coin { --x:47% }
-  :lang(en) .is-pin { font-size:min(3.05cqw,2.5dvh) }
+  :lang(en) .is-pin { font-size:min(2.88cqw,2.5dvh) }
 }
 @media (max-width:640px) and (orientation:portrait) {
   .is-library { --page-size:1; padding:0 5%; justify-content:space-evenly }
@@ -436,9 +457,7 @@ body.station-island, .station-island.is-service-bar {
   .is-summary small { font-size:2.8dvh; display:block }
   .is-details,.is-launch { width:auto; padding:.5em; min-height:32px; font-size:1.95vw }
   .is-pin,:lang(en) .is-pin { font-size:min(2.1vw,3.4dvh) }
-  .pin-cat { --x:41% }
-  :lang(en) .pin-cat { --x:45% }
-  :lang(en) .pin-miner { --x:74%; --y:24% }
+  .pin-cat { --x:43% }
   .is-list { font-size:1.85vw }
   .is-title h1 { font-size:min(4vw,7dvh) }
   .is-title p { font-size:3.3dvh }
@@ -471,7 +490,6 @@ body.station-island, .station-island.is-service-bar {
   .is-title h1 { font-size:3.15vw }
   .is-title p { font-size:1.4vw }
   .is-pin,:lang(en) .is-pin { font-size:1.6vw }
-  :lang(en) .pin-cat { --x:44% }
   .is-list { font-size:1.65vw }
 }
 @media (min-height:641px) and (min-aspect-ratio:17/10) {
