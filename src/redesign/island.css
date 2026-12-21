@@ -97,6 +97,7 @@ body.station-island, .station-island.is-service-bar {
 .is-pin:hover span,.is-pin:focus-visible span { transform:translateY(-4px) }
 .is-pin::after { content:""; position:absolute; top:100%; left:0; width:100%; height:min(12dvh,8.5cqw) }
 .pin-boba { --x:17%; --y:30% }
+.pin-affix { --x:37.5%; --y:68.5% }
 .pin-ashfall { --x:59%; --y:16% }
 .is-terrain .is-pin img {
   position:absolute; top:calc(100% + .25em); left:50%; transform:translateX(-50%);
@@ -104,6 +105,7 @@ body.station-island, .station-island.is-service-bar {
 }
 .is-terrain .is-kiosk { width:10.2cqw }
 .is-terrain .is-camp { width:11cqw }
+.is-terrain .is-mimic { width:7cqw }
 .pin-angler { --x:18%; --y:62% }
 .pin-miner { --x:78%; --y:22% }
 .pin-cat { --x:38%; --y:19% }
@@ -204,6 +206,7 @@ body.station-island, .station-island.is-service-bar {
 .station-island .sc-game-hero-art::before { display:none }
 .station-island .sc-game-hero-art a { display:block; height:100% }
 .station-island .sc-game-hero-art img { object-position:center }
+.station-island .sc-game-hero-art img[src$="/affix.webp"] { object-position:50% 34% }
 .station-island img[src$="/ashfall.webp"] { object-position:50% 25% }
 .station-island .sc-game-hero-art a:focus-visible img { outline:4px solid var(--gold); outline-offset:-6px }
 .station-island .sc-game-page .sc-button { min-height:46px; text-align:center; white-space:normal; font-size:16px; box-shadow:0 3px var(--ink) }
@@ -293,6 +296,10 @@ body.station-island, .station-island.is-service-bar {
   :lang(en) .is-card h2 { font-size:min(2.55vw,46px) }
   :lang(en) .is-tools h1 { font-size:min(4.2vw,76px) }
 }
+/* Keep the full English title on one line when the panel sits below the map. */
+@media (orientation:landscape) and (min-height:641px) and (aspect-ratio < 17/10) {
+  :lang(en) [data-info="affix-outbreak-greed"] h2 { font-size:min(2.95vw,56px) }
+}
 @media (min-aspect-ratio:8/5) and (min-height:641px) {
   .is-card[data-game-slug="cat-life-game"] img { object-position:50% 72% }
   .pin-cat { --y:16%; --x:39% }
@@ -328,6 +335,8 @@ body.station-island, .station-island.is-service-bar {
   .pin-cat { --x:27%; --y:20% }
   .pin-miner { --x:76%; --y:20% }
   .pin-coin { --x:50%; --y:40% }
+  .pin-affix { --x:49%; --y:69% }
+  .is-terrain .is-mimic { width:10cqw }
   .pin-ashfall { --x:19%; --y:40.5% }
   .is-terrain .is-camp { width:19cqw }
   .pin-boba { --x:81%; --y:40.5% }
@@ -413,6 +422,7 @@ body.station-island, .station-island.is-service-bar {
 }
 @media (max-width:370px) and (orientation:portrait) {
   :lang(en) .is-header nav { font-size:3.95vw }
+  :lang(en) [data-info="affix-outbreak-greed"] h2 { font-size:5.6vw }
 }
 @media (max-aspect-ratio:2/3), (min-width:761px) and (max-aspect-ratio:17/20) {
   :lang(en) .is-pin { font-size:min(2.88cqw,2.5dvh) }
