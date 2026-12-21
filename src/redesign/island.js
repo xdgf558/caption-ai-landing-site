@@ -30,6 +30,11 @@ const places = {
   'reed-hat-angler': { art: 'angler', action: 'play', alias: '苇帽渔铺',
     zh: ['葦帽漁鋪', '休閒釣魚', '陪小橘走遍三座湖，釣齊十二種珍魚。', 'TapTap Play · 瀏覽器即玩'],
     en: ['Reed Hat Angler', 'Fishing', 'Reel in twelve rare fish across three lakes.', 'TapTap Play · Browser'] },
+  'affix-outbreak-greed': { art: 'affix', action: 'play', alias: '词条失控：贪婪试炼 3D 肉鸽 roguelike roguelite',
+    landmark: { art: 'mimic', width: 300, height: 313 },
+    pin: { 'zh-Hant': '詞條失控', en: 'Affix Outbreak' },
+    zh: ['詞條失控：貪婪試煉', '動作肉鴿', '打倒寶箱王，帶走金幣還是再闖一層？', 'TapTap Play · 瀏覽器即玩'],
+    en: ['Affix Outbreak: Greed', 'Action roguelite', 'Beat the Mimic King. Cash out or go deeper?', 'TapTap Play · Browser'] },
   'ashfall-outpost': { art: 'ashfall', action: 'play', alias: '余烬哨站 末日生存 17 號營地 survival',
     landmark: { art: 'camp', width: 480, height: 300 },
     zh: ['餘燼哨站', '末日生存', '守住 17 號營地，找回電池修好求救電台。', 'TapTap Play · 瀏覽器即玩'],
@@ -90,9 +95,9 @@ export function renderMap(model) {
           <img width="1800" height="954" src="${artRoot}map.webp" fetchpriority="high" alt="">
         </picture>
         ${games.map((game, i) => {
-          const { art, landmark } = game.place;
-          return `<a class="is-pin pin-${art}" href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}">
-            <span>${e(game.name)}</span>${landmark ? `<img class="is-${landmark.art}" width="${landmark.width}" height="${landmark.height}" src="${artRoot}${landmark.art}.webp" alt="">` : ''}
+          const { art, landmark, pin } = game.place;
+          return `<a class="is-pin pin-${art}" href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}"${pin ? ` aria-label="${e(game.name)}"` : ''}>
+            <span>${e(pin?.[model.locale] || game.name)}</span>${landmark ? `<img class="is-${landmark.art}" width="${landmark.width}" height="${landmark.height}" src="${artRoot}${landmark.art}.webp" alt="">` : ''}
           </a>`;
         }).join('')}
       </div>

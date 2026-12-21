@@ -16,6 +16,7 @@ export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
+export const AFFIX_OUTBREAK_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/fsdgkg-affix-outbreak-greed';
 export const ASHFALL_OUTPOST_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/js4bht-ashfall-outpost';
 export const BOBA_TYCOON_TAPTAP_URL = 'https://www.taptap.cn/app/1146741';
 export const ANTIQUE_COIN_MATCH_TAPTAP_URL = 'https://www.taptap.cn/app/1138130';
@@ -45,6 +46,7 @@ const macChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 const ANGLER_ART = '/images/games/reed-hat-angler/';
+const AFFIX_ART = '/images/games/affix-outbreak-greed/';
 const ASHFALL_ART = '/images/games/ashfall-outpost/';
 const BOBA_ART = '/images/games/boba-tycoon/';
 const COIN_ART = '/images/games/antique-coin-match/';
@@ -218,6 +220,44 @@ export const GAME_RELEASES = {
       { key: 'anglerBook', icon: 'book', tone: 'sage' },
     ],
     channels: [tapTapPlayChannel(REED_HAT_ANGLER_TAPTAP_PLAY_URL, ANGLER_ART, 'reedHatAnglerTapTapPlay')],
+  },
+  'affix-outbreak-greed': {
+    category: 'single-player',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '詞條失控：貪婪試煉',
+        summary: '血怒劍讓你每揮一刀就掉 2 點生命。你會帶著它去挑戰寶箱王嗎？在這款 3D 動作肉鴿遊戲裡，每一波都能換上新裝備。打贏之後，還得決定要帶著戰利品回城，還是賭上這一趟的收穫再闖一層。',
+        featuresKicker: 'MIMIC KING',
+        featuresTitle: '藍門回城，還是紅門再戰？',
+        platformsIntro: '在手機或電腦瀏覽器開啟 TapTap Play，無需安裝。',
+        languages: '支援簡體中文與英文。',
+        notesLabel: '操作方式',
+        notesText: '拖曳移動，靠近敵人會自動連斬。看見地上的紅圈，點一下就能突進閃避。',
+      },
+      en: {
+        title: 'Affix Outbreak: Greed',
+        summary: 'Blood Edge costs you 2 HP with every swing. Would you take it into a fight with the Mimic King? Pick new gear between waves in this 3D action roguelite, then decide whether to bank your loot or push on to the next floor.',
+        featuresKicker: 'MIMIC KING',
+        featuresTitle: 'Take the blue gate or push through the red?',
+        platformsIntro: 'Open TapTap Play in a phone or desktop browser. No installation required.',
+        languages: 'Available in Simplified Chinese and English.',
+        notesLabel: 'Controls',
+        notesText: 'Drag to move. Your knight swings automatically at close range. When a red circle appears, tap to dash clear.',
+      },
+    },
+    art: {
+      key: { url: '/images/games/island/affix.webp', width: 600, height: 800 },
+      screen: { url: AFFIX_ART + 'arena.webp', width: 390, height: 844 },
+    },
+    features: [
+      { key: 'affixArena' },
+      { key: 'affixStorm' },
+      { key: 'affixMimic' },
+      { key: 'affixGates' },
+    ],
+    channels: [tapTapPlayChannel(AFFIX_OUTBREAK_TAPTAP_PLAY_URL, AFFIX_ART, 'affixTapTapPlay')],
   },
   'ashfall-outpost': {
     category: 'single-player',

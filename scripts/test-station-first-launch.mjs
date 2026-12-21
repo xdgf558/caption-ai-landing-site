@@ -147,12 +147,14 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('game island replaces home promotions with seven published game destinations in both locales', async () => {
+test('game island replaces home promotions with eight published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /data-map/);
-    assert.equal((html.match(/data-pin=/g) || []).length, 7);
+    assert.equal((html.match(/data-pin=/g) || []).length, 8);
+    assert.ok(html.includes('data-pin="affix-outbreak-greed"'));
+    assert.ok(html.includes('href="https://play.taptap.com/g/fsdgkg-affix-outbreak-greed"'));
     assert.ok(html.includes('data-pin="ashfall-outpost"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
     assert.match(html, /map\.webp" fetchpriority="high"/);
@@ -210,7 +212,7 @@ test('actual pruned Assets and game-only local publications produce both languag
 
 test('both languages serve downloadable QR cards and X intents pointing at each canonical game', async () => {
   for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) {
-    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost']) {
+    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost','affix-outbreak-greed']) {
       const path = prefix + '/games/' + slug + '/';
       const card = '/images/games/island/share/' + locale + '/' + slug.replace('/', '-') + '.jpg';
       const detail = await get(path);
@@ -308,21 +310,30 @@ test('retired music pages leave games, members and search online without music d
   assert.doesNotMatch(base, /\/music\//);
   for (const prefix of ['', '/en']) {
     assert.ok(base.includes(prefix + '/games/boba-tycoon/'));
-    const ashfall = prefix + '/games/ashfall-outpost/';
-    assert.ok(base.includes(ashfall));
-    const game = await request(ashfall);
-    assert.equal(game.status, 200);
-    const detail = await game.text();
-    assert.ok(detail.includes(prefix ? 'Ashfall Outpost' : '餘燼哨站'));
-    assert.ok(detail.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
-    assert.ok(detail.includes('/images/games/ashfall-outpost/taptap-play-qr.svg'));
-    assert.ok(detail.includes('/images/games/ashfall-outpost/night-watch.webp'));
-    assert.match(detail, /"@type":"VideoGame"/);
-    assert.match(detail, /content="index,follow"/);
+    const soloGames = [
+      { slug: 'ashfall-outpost', id: 'js4bht', title: prefix ? 'Ashfall Outpost' : '餘燼哨站', screen: 'night-watch' },
+      { slug: 'affix-outbreak-greed', id: 'fsdgkg', title: prefix ? 'Affix Outbreak: Greed' : '詞條失控：貪婪試煉', screen: 'arena' },
+    ];
+    for (const { slug, id, title, screen } of soloGames) {
+      const path = `${prefix}/games/${slug}/`;
+      assert.ok(base.includes(path), path);
+      const game = await request(path);
+      assert.equal(game.status, 200, path);
+      const detail = await game.text();
+      assert.ok(detail.includes(title), path);
+      assert.ok(detail.includes(`href="https://play.taptap.com/g/${id}-${slug}"`), path);
+      assert.ok(detail.includes(`/images/games/${slug}/taptap-play-qr.svg`), path);
+      assert.ok(detail.includes(`/images/games/${slug}/${screen}.webp`), path);
+      assert.match(detail, /"@type":"VideoGame"/);
+      assert.match(detail, /content="index,follow"/);
+    }
     for (const category of ['single-player', 'online']) {
       const list = await request(prefix + '/games/' + category + '/');
       assert.equal(list.status, 200);
-      assert.equal((await list.text()).includes('data-game-slug="ashfall-outpost"'), category === 'single-player');
+      const html = await list.text();
+      for (const { slug } of soloGames) {
+        assert.equal(html.includes(`data-game-slug="${slug}"`), category === 'single-player', slug);
+      }
     }
     for (const name of ['privacy', 'terms']) {
       const res = await request((prefix || '/zh-hant') + '/' + name + '/');

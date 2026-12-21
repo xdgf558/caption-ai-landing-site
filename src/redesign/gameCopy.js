@@ -215,6 +215,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
+      affixTapTapPlay: {
+        title: 'TapTap Play 即開即玩', intro: '進入競技場，試試第一件失控裝備。',
+        cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，從第一層開始挑戰。',
+      },
       ashfallTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '直向握住手機，左手移動，右手採集和攻擊。',
         cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，從 17 號營地出發。',
@@ -301,6 +305,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
+      affixTapTapPlay: {
+        title: 'TapTap Play', intro: 'Step into the arena and try your first volatile affix.',
+        cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to start on the first floor.',
+      },
       ashfallTapTapPlay: {
         title: 'TapTap Play', intro: 'Hold your phone upright. Move with your left thumb and gather or attack with your right.',
         cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to start at Outpost 17.',
@@ -338,6 +346,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: '控線手感', title: '等浮漂沉下去', text: '按住收線。魚突然往外衝時，趕在張力進入紅區前鬆手，等牠慢下來再收。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
     anglerBook: { chip: '十二魚鑑', title: '十二種魚圖鑑與裝扮', text: '集齊銀鱗鯽、日冠錦鯉、赤霞龍魚到極光鱘等 12 種珍魚，刷新重量紀錄並收集多款小貓穿戴。' },
+    affixArena: { title: '把追兵引到一起', text: '沿著競技場邊緣走位，等敵人追成一團，回身靠近就能一劍掃中好幾隻。' },
+    affixStorm: { title: '看清詞條的代價', text: '清完一波，挑一件裝備。雷暴符能讓劍擊電到附近 3 個敵人，卻也讓敵人跑快 20%。' },
+    affixMimic: { title: '讓寶箱王撞上石柱', text: '站到石柱前，等寶箱王朝你衝過來再往旁邊突進。趁牠暈眩時貼身連斬。' },
+    affixGates: { title: '帶著戰利品選一道門', text: '走藍門，把金幣和裝備帶回城。走紅門能回復 35% 生命，挑戰下一層。萬一倒下，只有保險箱裡的裝備帶得走。' },
     ashfallSpear: { title: '砍下第一棵樹', text: '用 5 份木材在工作台做一把長矛。把追兵引到同一側，一矛就能刺中好幾個。' },
     ashfallCamp: { title: '把多餘物資存進營地箱', text: '拆廢車能拿到修電台的廢鐵。倒下時會掉落一半隨身物資，放進藍色箱子裡的則能留到下一局。' },
     ashfallNight: { title: '守住火堆旁的缺口', text: '趁白天挑好位置架起拒馬。入夜後，等感染者擠到防線前，再繞到背後出手。' },
@@ -368,6 +380,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: 'Tension reel', title: 'Watch the float', text: 'Hold to reel in when the float dips. If the fish bolts, release before the tension reaches red and reel again when it slows.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
     anglerBook: { chip: '12 species', title: '12-species journal & styles', text: 'Land every species from Silver Bream and Sun Crown to Aurora King, beat weight records, and unlock cat outfits.' },
+    affixArena: { title: 'Draw a crowd', text: 'Circle the edge of the arena until the pack bunches up. Turn back into range to catch several foes in one swing.' },
+    affixStorm: { title: 'Read the fine print', text: 'Pick a piece of gear after each wave. Storm Sigil zaps three nearby enemies on hit, but it also makes your pursuers 20% faster.' },
+    affixMimic: { title: 'Bait the Mimic King', text: 'Stand in front of a pillar. When the king charges, dash aside and let him hit the stone. Close in while he’s stunned.' },
+    affixGates: { title: 'Choose your gate', text: 'Blue takes you home with your gold and gear. Red heals 35% of your HP and leads to the next floor. Fall there and only the gear in your safe comes home.' },
     ashfallSpear: { title: 'Fell your first tree', text: 'Spend five wood at the bench to make a spear. Line up your pursuers and a single thrust can hit several at once.' },
     ashfallCamp: { title: 'Stash scrap at camp', text: 'Strip old cars for radio parts. You lose half of what you carry when you fall, but supplies in the blue chest stay there for your next run.' },
     ashfallNight: { title: 'Hold the gap by the fire', text: 'Set a barricade before sunset. When the infected crowd around it, slip behind them and strike.' },
