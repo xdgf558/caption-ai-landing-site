@@ -16,6 +16,7 @@ export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
+export const ASHFALL_OUTPOST_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/js4bht-ashfall-outpost';
 export const BOBA_TYCOON_TAPTAP_URL = 'https://www.taptap.cn/app/1146741';
 export const ANTIQUE_COIN_MATCH_TAPTAP_URL = 'https://www.taptap.cn/app/1138130';
 
@@ -44,6 +45,7 @@ const macChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 const ANGLER_ART = '/images/games/reed-hat-angler/';
+const ASHFALL_ART = '/images/games/ashfall-outpost/';
 const BOBA_ART = '/images/games/boba-tycoon/';
 const COIN_ART = '/images/games/antique-coin-match/';
 const MINER_ART = '/images/games/starfall-miner/';
@@ -108,22 +110,22 @@ const starfallTrailTapTapChannel = {
   copyKey: 'starfallTrailTapTap',
 };
 
-const reedHatAnglerTapTapPlayChannel = {
+const tapTapPlayChannel = (href, art, copyKey) => ({
   id: 'taptap-play',
   platform: 'taptap',
   channel: 'Play',
   status: 'live',
   primary: true,
-  href: REED_HAT_ANGLER_TAPTAP_PLAY_URL,
+  href,
   qr: {
-    url: ANGLER_ART + 'taptap-play-qr.svg',
+    url: art + 'taptap-play-qr.svg',
     width: 240,
     height: 240,
     captionKey: 'taptapPlayQrHint',
     altKey: 'taptapPlayQrAlt',
   },
-  copyKey: 'reedHatAnglerTapTapPlay',
-};
+  copyKey,
+});
 
 const antiqueCoinMatchTapTapChannel = {
   id: 'taptap-store',
@@ -215,7 +217,45 @@ export const GAME_RELEASES = {
       { key: 'anglerShop', icon: 'store', tone: 'amber' },
       { key: 'anglerBook', icon: 'book', tone: 'sage' },
     ],
-    channels: [reedHatAnglerTapTapPlayChannel],
+    channels: [tapTapPlayChannel(REED_HAT_ANGLER_TAPTAP_PLAY_URL, ANGLER_ART, 'reedHatAnglerTapTapPlay')],
+  },
+  'ashfall-outpost': {
+    category: 'single-player',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '餘燼哨站',
+        summary: '天黑前只有 60 秒。在廢棄公路上搜集物資、架起木牆，守住 17 號營地。想讓求救電台重新響起，還得離開火堆，去找重型感染者身上的電池。',
+        featuresKicker: 'OUTPOST 17',
+        featuresTitle: '先做矛，還是先築牆？',
+        platformsIntro: '在手機或電腦瀏覽器開啟 TapTap Play，無需安裝。',
+        languages: '支援繁體中文、簡體中文、英文等 14 種語言。',
+        notesLabel: '操作方式',
+        notesText: '點一下目標就能走近，按住攻擊鍵可連續採集或出招。使用鍵盤時，以方向鍵移動，空白鍵攻擊，Enter 鍵互動。',
+      },
+      en: {
+        title: 'Ashfall Outpost',
+        summary: 'You have 60 seconds until dark. Scavenge the abandoned highway and fortify Outpost 17 before the infected arrive. To get the SOS radio working, leave the fire and hunt down the heavies carrying its batteries.',
+        featuresKicker: 'OUTPOST 17',
+        featuresTitle: 'A spear or a wall before nightfall?',
+        platformsIntro: 'Open TapTap Play in a phone or desktop browser. No installation required.',
+        languages: 'Available in 14 languages, including English, Traditional Chinese and Simplified Chinese.',
+        notesLabel: 'Controls',
+        notesText: 'Tap a target to approach it. Hold the attack button to gather or fight. On a keyboard, use the arrow keys to move, Space to attack and Enter to interact.',
+      },
+    },
+    art: {
+      key: { url: '/images/games/island/ashfall.webp', width: 600, height: 800 },
+      screen: { url: ASHFALL_ART + 'night-watch.webp', width: 390, height: 844 },
+    },
+    features: [
+      { key: 'ashfallSpear' },
+      { key: 'ashfallCamp' },
+      { key: 'ashfallNight' },
+      { key: 'ashfallRadio' },
+    ],
+    channels: [tapTapPlayChannel(ASHFALL_OUTPOST_TAPTAP_PLAY_URL, ASHFALL_ART, 'ashfallTapTapPlay')],
   },
   'boba-tycoon': {
     category: 'single-player',

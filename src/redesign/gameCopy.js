@@ -215,6 +215,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
+      ashfallTapTapPlay: {
+        title: 'TapTap Play 即開即玩', intro: '直向握住手機，左手移動，右手採集和攻擊。',
+        cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，從 17 號營地出發。',
+      },
       bobaTycoonTapTap: {
         title: 'TapTap 試玩版', intro: '在 TapTap 找到《打工首富記》，開張第一間奶茶店。',
         cta: '前往 TapTap 試玩', shortCta: '試玩版', steps: '開啟官方頁面或掃描二維碼，選擇試玩 DEMO。',
@@ -297,6 +301,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
+      ashfallTapTapPlay: {
+        title: 'TapTap Play', intro: 'Hold your phone upright. Move with your left thumb and gather or attack with your right.',
+        cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to start at Outpost 17.',
+      },
       bobaTycoonTapTap: {
         title: 'TapTap demo', intro: 'Find 打工首富记 on TapTap and open your first tea shop.',
         cta: 'Try the TapTap demo', shortCta: 'Try demo', steps: 'Open the listing or scan the QR code, then choose the demo.',
@@ -330,6 +338,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: '控線手感', title: '等浮漂沉下去', text: '按住收線。魚突然往外衝時，趕在張力進入紅區前鬆手，等牠慢下來再收。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
     anglerBook: { chip: '十二魚鑑', title: '十二種魚圖鑑與裝扮', text: '集齊銀鱗鯽、日冠錦鯉、赤霞龍魚到極光鱘等 12 種珍魚，刷新重量紀錄並收集多款小貓穿戴。' },
+    ashfallSpear: { title: '砍下第一棵樹', text: '用 5 份木材在工作台做一把長矛。把追兵引到同一側，一矛就能刺中好幾個。' },
+    ashfallCamp: { title: '把多餘物資存進營地箱', text: '拆廢車能拿到修電台的廢鐵。倒下時會掉落一半隨身物資，放進藍色箱子裡的則能留到下一局。' },
+    ashfallNight: { title: '守住火堆旁的缺口', text: '趁白天挑好位置架起拒馬。入夜後，等感染者擠到防線前，再繞到背後出手。' },
+    ashfallRadio: { title: '湊齊三塊電池', text: '循著綠色閃電找到重型感染者，每擊倒一隻就能拿到一塊電池。分批交付 20 份木材、15 份廢鐵和 3 塊電池，修好求救電台。' },
     bobaStore: { chip: '奶茶店', title: '客人排到櫃檯了', text: '搖好第一杯奶茶，賺到的錢先拿來升級搖杯設備。下一波客人來時，你就能多做幾杯。' },
     bobaFloors: { chip: '樓層擴張', title: '抬頭看看二樓', text: '一樓的奶茶店照常做生意。往上開直播間、蓋科創工坊，再把事業拓展到商業航太。' },
     bobaTeam: { chip: '人才招募', title: '找夥伴打商戰', text: '招募秘書和商業人才，和曾經的對手較量。' },
@@ -356,6 +368,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: 'Tension reel', title: 'Watch the float', text: 'Hold to reel in when the float dips. If the fish bolts, release before the tension reaches red and reel again when it slows.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
     anglerBook: { chip: '12 species', title: '12-species journal & styles', text: 'Land every species from Silver Bream and Sun Crown to Aurora King, beat weight records, and unlock cat outfits.' },
+    ashfallSpear: { title: 'Fell your first tree', text: 'Spend five wood at the bench to make a spear. Line up your pursuers and a single thrust can hit several at once.' },
+    ashfallCamp: { title: 'Stash scrap at camp', text: 'Strip old cars for radio parts. You lose half of what you carry when you fall, but supplies in the blue chest stay there for your next run.' },
+    ashfallNight: { title: 'Hold the gap by the fire', text: 'Set a barricade before sunset. When the infected crowd around it, slip behind them and strike.' },
+    ashfallRadio: { title: 'Find three batteries', text: 'Follow the green lightning markers to the heavies. Each drops one battery. Bring the radio 20 wood, 15 scrap and three batteries over as many trips as you need.' },
     bobaStore: { chip: 'Tea shop', title: 'The first rush', text: 'Sell your first cup of tea and put the takings into a better shaker. You can serve more drinks when the next queue forms.' },
     bobaFloors: { chip: 'Expansion', title: 'Look upstairs', text: 'Keep the tea counter running downstairs as you open a streaming studio, build a tech workshop and expand into aerospace.' },
     bobaTeam: { chip: 'Recruiting', title: 'Find your team', text: 'Hire assistants and business specialists to take on your rivals.' },

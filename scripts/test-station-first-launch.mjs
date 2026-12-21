@@ -147,12 +147,14 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('game island replaces home promotions with six published game destinations in both locales', async () => {
+test('game island replaces home promotions with seven published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /data-map/);
-    assert.equal((html.match(/data-pin=/g) || []).length, 6);
+    assert.equal((html.match(/data-pin=/g) || []).length, 7);
+    assert.ok(html.includes('data-pin="ashfall-outpost"'));
+    assert.ok(html.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
     assert.match(html, /map\.webp" fetchpriority="high"/);
     assert.ok(html.includes('href="' + prefix + '/games/"'));
     assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
@@ -208,7 +210,7 @@ test('actual pruned Assets and game-only local publications produce both languag
 
 test('both languages serve downloadable QR cards and X intents pointing at each canonical game', async () => {
   for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) {
-    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon']) {
+    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost']) {
       const path = prefix + '/games/' + slug + '/';
       const card = '/images/games/island/share/' + locale + '/' + slug.replace('/', '-') + '.jpg';
       const detail = await get(path);
@@ -306,6 +308,22 @@ test('retired music pages leave games, members and search online without music d
   assert.doesNotMatch(base, /\/music\//);
   for (const prefix of ['', '/en']) {
     assert.ok(base.includes(prefix + '/games/boba-tycoon/'));
+    const ashfall = prefix + '/games/ashfall-outpost/';
+    assert.ok(base.includes(ashfall));
+    const game = await request(ashfall);
+    assert.equal(game.status, 200);
+    const detail = await game.text();
+    assert.ok(detail.includes(prefix ? 'Ashfall Outpost' : '餘燼哨站'));
+    assert.ok(detail.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
+    assert.ok(detail.includes('/images/games/ashfall-outpost/taptap-play-qr.svg'));
+    assert.ok(detail.includes('/images/games/ashfall-outpost/night-watch.webp'));
+    assert.match(detail, /"@type":"VideoGame"/);
+    assert.match(detail, /content="index,follow"/);
+    for (const category of ['single-player', 'online']) {
+      const list = await request(prefix + '/games/' + category + '/');
+      assert.equal(list.status, 200);
+      assert.equal((await list.text()).includes('data-game-slug="ashfall-outpost"'), category === 'single-player');
+    }
     for (const name of ['privacy', 'terms']) {
       const res = await request((prefix || '/zh-hant') + '/' + name + '/');
       const page = await res.text();
