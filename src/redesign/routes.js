@@ -33,7 +33,7 @@ export function islandGameLinks(locale) {
   const en = locale === 'en';
   const games = stationHref(locale, 'games');
   return [
-    { section: 'home', href: stationHref(locale, 'home'), label: en ? 'Game map' : '遊戲地圖' },
+    { section: 'home', href: stationHref(locale, 'home'), label: en ? 'Home' : '首頁' },
     { section: 'single-player', href: games + 'single-player/', label: en ? 'Single-player' : '單機遊戲' },
     { section: 'online', href: games + 'online/', label: en ? 'Online games' : '網路遊戲' },
   ];

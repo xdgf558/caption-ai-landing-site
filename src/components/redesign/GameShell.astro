@@ -7,8 +7,8 @@ import GameDialog from './GameDialog.astro';
 import { ClientRouter } from 'astro:transitions';
 import '../../redesign/music.css';
 import { gameCopy } from '../../redesign/gameCopy.js';
+import '../../redesign/site.css';
 import '../../redesign/games.css';
-import '../../redesign/island.css';
 interface Props { lang: 'zh-Hant' | 'en' }
 const { lang } = Astro.props;
 const copy = gameCopy[lang];

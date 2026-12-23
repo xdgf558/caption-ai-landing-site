@@ -1,5 +1,6 @@
 ---
 import ReaderLibraryPage from '../../../../../../../../src/components/ReaderLibraryPage.astro';
+import '../../../../../../../../src/redesign/site.css';
 export function getStaticPaths() { return ['zh-Hant', 'en'].map(lang => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
 ---

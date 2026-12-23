@@ -18,7 +18,7 @@ test('T21 integrated native Assets/Worker/D1/R2 fixture and collection boundarie
   });
   await t.test('A01 game island shows playable landmarks without featuring unrelated music', async () => {
     const response = await get('/'), html = await response.text(); assert.equal(response.status, 200);
-    assert.match(html, /<section\b[^>]*\bdata-map\b/);
+    assert.match(html, /<section\b[^>]*\bdata-showcase\b/);
     assert.match(html, /<a\b[^>]*\bdata-pin="reed-hat-angler"/);
     assert.doesNotMatch(html, /<(?:audio|video|iframe)\b/); assert.doesNotMatch(html, /晚一點告白/);
     assert.match(response.headers.get('x-robots-tag'), /noindex/);

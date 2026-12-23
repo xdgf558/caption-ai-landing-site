@@ -1,6 +1,6 @@
 ---
 import ReaderLibraryPage from '../../../components/ReaderLibraryPage.astro';
-import '../../../redesign/island.css';
+import '../../../redesign/site.css';
 export function getStaticPaths() {
   return ['zh-Hant', 'en'].map(lang => ({ params: { locale: lang }, props: { lang } }));
 }

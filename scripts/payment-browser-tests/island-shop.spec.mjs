@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 // Exercise the same compiled member shell that the migration Worker serves at /library/.
 // The payment test server itself serves the fallback layout at that address.
 for (const [path, locale, width, height] of [['zh-hant', 'zh-Hant', 390, 844], ['en', 'en', 844, 390]]) {
-  test(`${locale} Island Shop keeps the selected pack through member sign-in and waits for confirmation`, async ({ page }) => {
+  test(`${locale} Points Shop keeps the selected pack through member sign-in and waits for confirmation`, async ({ page }) => {
     const errors = [], writes = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width, height });
@@ -35,7 +35,7 @@ for (const [path, locale, width, height] of [['zh-hant', 'zh-Hant', 390, 844], [
     await expect(page.locator('#station-points-packs')).toContainText('125 Station Points');
     await expect(page.locator('.station-points-price')).toContainText('12');
     await page.locator('#station-points-purchase').click();
-    await expect(page.locator('.cottage-welcome')).toBeVisible();
+    await expect(page.locator('.member-intro')).toBeVisible();
     await page.locator('[data-auth-mode="register"]').click();
     await expect(page.locator('#reader-register-fields')).toBeVisible();
     await page.locator('[data-auth-mode="register"]').press('ArrowRight');
@@ -58,7 +58,7 @@ for (const [path, locale, width, height] of [['zh-hant', 'zh-Hant', 390, 844], [
     await expect(page.locator('#reader-checkout-account')).toHaveText('island@example.test');
     await expect(page.locator('#reader-checkout-confirm')).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('Escape');
-    await page.locator('#reader-credit-packs .cottage-pages button').first().click();
+    await page.locator('#reader-credit-packs .member-pages button').first().click();
     await expect(button).toHaveAttribute('data-credits', '40');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.locator('[data-reader-view="vip"]:visible').click();

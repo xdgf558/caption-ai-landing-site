@@ -5,7 +5,6 @@ import VipMark from './VipMark.astro';
 import IslandDrawer from './redesign/IslandDrawer.astro';
 import IslandToken from './redesign/IslandToken.astro';
 import { ArrowRight, ChevronLeft, ChevronRight } from '@lucide/astro';
-import '../styles/island-shop.css';
 import { getVipMembershipCopy } from '../data/vip-membership.js';
 import { stationPointsProduct } from '../data/products/station-points';
 
@@ -20,10 +19,10 @@ const copy = {
   'zh-Hant': {
     title: 'Station 積分價格與使用說明',
     description: 'Station Cat 全站通用積分的公開價格、目前用途、未來規劃、退款與帳戶規則。公開價格與實際結帳設定保持一致。',
-    heading: '島上商店',
-    intro: '積分可以兌換 VIP 會員。登入貓咪小屋後，選擇方案並確認付款。',
+    heading: '積分商店',
+    intro: '積分可以兌換 VIP 會員。登入會員中心後，選擇方案並確認付款。',
     billing: '一次性購買 · 無自動續費',
-    cta: '前往小屋購買積分',
+    cta: '前往會員中心購買積分',
     support: '付款或積分協助',
     useHeading: '積分可以換什麼？',
     useIntro: vip.useIntro,
@@ -58,9 +57,9 @@ const copy = {
     title: 'Station 积分价格与使用说明',
     description: 'Station Cat 全站通用积分的公开价格、目前用途、未来规划、退款与账户规则。公开价格与实际结账设置保持一致。',
     heading: '岛上商店',
-    intro: '积分可以兑换 VIP 会员。登录猫咪小屋后，选择方案并确认付款。',
+    intro: '积分可以兑换 VIP 会员。登录会员中心后，选择方案并确认付款。',
     billing: '一次性购买 · 无自动续费',
-    cta: '前往小屋购买积分',
+    cta: '前往会员中心购买积分',
     support: '付款或积分协助',
     useHeading: '积分可以换什么？',
     useIntro: vip.useIntro,
@@ -94,10 +93,10 @@ const copy = {
   en: {
     title: 'Station Points Pricing and Use',
     description: 'Public pricing, current uses, planned capabilities, refunds, and account rules for the site-wide Station Points balance.',
-    heading: 'Island Shop',
-    intro: 'Redeem points for VIP membership. Sign in at Cat Cottage to choose your pack and confirm payment.',
+    heading: 'Points Shop',
+    intro: 'Redeem points for VIP membership. Sign in to the Member Center to choose your pack and confirm payment.',
     billing: 'One-time purchase · No automatic renewal',
-    cta: 'Continue to Cat Cottage',
+    cta: 'Continue to Member Center',
     support: 'Payment or points support',
     useHeading: 'What can I redeem?',
     useIntro: vip.useIntro,
@@ -131,7 +130,7 @@ const copy = {
   ja: {
     title: 'Station Points の価格と利用方法',
     description: 'Station Cat 共通の Station Points に関する公開価格、現在の用途、今後の予定、返金、アカウント規則。',
-    heading: '島のショップ',
+    heading: 'ポイントショップ',
     intro: 'ポイントは VIP 会員権に交換できます。猫の家でログインして購入内容を確認してください。',
     billing: '一回払い · 自動更新なし',
     cta: '猫の家でポイントを購入',
@@ -222,15 +221,11 @@ const clientConfig = {
 
   <div class="is-visit">
     <section class="shop-counter" aria-labelledby="points-title">
-      <div class="shop-picture">
-        <img class="is-scene-art" src="/images/games/island/shop-1440.webp"
-          srcset="/images/games/island/shop-720.webp 720w, /images/games/island/shop-1440.webp 1440w"
-          sizes="(max-width:720px) 100vw, (max-width:1240px) 53vw, 620px"
-          width="1440" height="960" alt="" fetchpriority="high" />
-      </div>
-      <div class="shop-sales">
-        <h1 id="points-title"><IslandToken kind="coin" />{copy.heading}</h1>
+      <div class="shop-intro">
+        <h1 id="points-title">{copy.heading}</h1>
         <p data-sc-vip-paused={vip.paused}>{copy.intro}</p>
+      </div>
+      <div class="shop-panel">
         <div class="shop-ticket">
           <div class="shop-ticket-top">
             <h2>{labels[5]}</h2>

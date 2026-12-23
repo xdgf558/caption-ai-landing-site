@@ -26,7 +26,7 @@ export function renderGameShare(model) {
       ${card ? `<img width="1200" height="600" loading="lazy" src="${card}" alt="${e(title)} · ${en ? 'Scan for game details' : '掃碼看遊戲介紹'}">
         <p>${en ? 'For WeChat, save or long-press the image and send it to friends. The QR code opens this game page.' : '微信分享可儲存或長按上方圖片，再傳給好友。掃描圖中 QR Code 即可開啟遊戲介紹。'}</p>` : ''}
       <div class="is-share-actions">
-        ${card ? `<a class="is-btn is-gold" href="${card}" download>${en ? 'Save card' : '儲存分享卡'}</a>` : ''}
+        ${card ? `<a class="is-btn is-primary" href="${card}" download>${en ? 'Save card' : '儲存分享卡'}</a>` : ''}
         <a class="is-btn" href="${e(intent)}" rel="noopener noreferrer" target="_blank">${en ? 'Post on X' : '分享到 X'}</a>
         <button class="is-btn" data-copy-link>${en ? 'Copy link' : '複製連結'}</button>
         <button class="is-btn" data-device-share hidden>${en ? 'Share via…' : '系統分享'}</button>
@@ -46,7 +46,7 @@ export function islandMetadata(model, origin) {
     stationHref(locale, 'games') + (category ? category + '/' : ''));
   const url = origin + path;
   const card = game && gameShareData(model).card;
-  const image = new URL(card || entry?.cover || artRoot + 'map.webp', origin).href;
+  const image = new URL(card || entry?.cover || '/images/games/social-card.jpg', origin).href;
   const data = { '@context': 'https://schema.org', '@type': game ? 'VideoGame' : 'CollectionPage',
     name: title, description, url, image, inLanguage: locale,
     ...(entry ? { genre: entry.genre || undefined, gamePlatform: mac ? ['Mac'] : entry.platforms.map(id => platformLabel(id, c)),

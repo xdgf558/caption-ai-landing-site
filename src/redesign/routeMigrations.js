@@ -18,12 +18,15 @@ const messages = {
   400: ['地址參數不正確', '請從小站的作品目錄重新開啟。'],
   404: ['沒有找到這個頁面', '這個地址沒有對應的公開內容。'],
   405: ['此頁面不接受這個請求', '請使用頁面連結開啟。'],
-  410: ['這個舊頁面已經告一段落', '你可以回到遊戲島，探索其他作品。'],
+  410: ['這個舊頁面已經告一段落', '你可以回到首頁，看看現在的遊戲。'],
   503: ['小站正在準備這個入口', '內容或服務暫時無法確認，請稍後再試。'],
 };
+const failureStyle = 'body{margin:0;min-height:100vh;display:grid;align-items:center;background:#0b0b0d;color:#f5f5f3;font:17px/1.7 system-ui,"PingFang TC",sans-serif}'
+  + 'main{width:min(1120px,calc(100% - 48px));margin:auto}h1{margin:0 0 12px;font-size:clamp(32px,5vw,60px);line-height:1.1;letter-spacing:-.04em}p{margin:0 0 28px;color:#a9a9b0}'
+  + 'a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:#ff8a3d;color:#1a0a00;font-weight:700;text-decoration:none}';
 export function migrationFailure(request, status = 503) {
   const [title, text] = messages[status] || messages[503];
-  return new Response(request.method === 'HEAD' ? null : `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>${e(title)} | Station Cat</title></head><body><main><h1>${e(title)}</h1><p>${e(text)}</p><a href="/">Station Cat</a></main></body></html>`,
+  return new Response(request.method === 'HEAD' ? null : `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>${e(title)} | Station Cat</title><style>${failureStyle}</style></head><body><main><h1>${e(title)}</h1><p>${e(text)}</p><a href="/">Station Cat</a></main></body></html>`,
     { status, headers: { ...headers, ...(status === 405 ? { Allow: 'GET, HEAD' } : {}) } });
 }
 const redirect = (target, status = 301) => new Response(null, { status, headers: { ...headers, Location: target } });

@@ -232,15 +232,13 @@ const clientConfig = {
     </section>
     <section class="reader-auth-shell" id="reader-auth-shell" aria-labelledby="reader-auth-heading">
       {redesign ? (
-        <div class="cottage-picture">
-          <img class="is-scene-art" src="/images/games/island/cottage-1440.webp"
-            srcset="/images/games/island/cottage-720.webp 720w, /images/games/island/cottage-1440.webp 1440w"
-            sizes="(max-width:720px) 100vw, (max-width:1240px) 53vw, 620px"
-            width="1440" height="960" alt="" fetchpriority="high" />
-          <a class="cottage-shop" href={pointsPaths[localeKey]} data-astro-reload>
+        <div class="member-intro">
+          <h1 id="reader-auth-heading">{member.title}</h1>
+          <p>{member.authDesc}</p>
+          <a class="member-shop-link" href={pointsPaths[localeKey]} data-astro-reload>
             <IslandToken kind="coin" />
-            <span>{member.shop}<strong id="reader-public-points-title">{copy.publicTitle}</strong></span>
-            <ArrowRight size={22} aria-hidden="true"/>
+            <span>{member.shop} <small id="reader-public-points-title">{copy.publicTitle}</small></span>
+            <ArrowRight size={18} aria-hidden="true"/>
           </a>
         </div>
       ) : (
@@ -282,16 +280,12 @@ const clientConfig = {
       <div class="reader-auth-card-wrap">
         <span class="reader-offset-layer" aria-hidden="true"></span>
         <form class="reader-auth-card reader-panel" id="reader-login-form">
-          {redesign && <header class="cottage-welcome">
-            <h1 id="reader-auth-heading"><IslandToken kind="key" />{member.title}</h1>
-            <p>{member.authDesc}</p>
-          </header>}
           <div class="reader-auth-switch" role="tablist" aria-label={copy.authLabel}>
             <button class="reader-auth-switch__button is-active" type="button" role="tab" id="reader-login-tab" aria-controls="reader-login-fields" data-auth-mode="login" aria-selected="true">{copy.login}</button>
             <button class="reader-auth-switch__button" type="button" role="tab" id="reader-register-tab" aria-controls="reader-register-fields" data-auth-mode="register" aria-selected="false">{copy.register}</button>
             <button class="reader-auth-switch__button" type="button" role="tab" id="reader-reset-tab" aria-controls="reader-reset-fields" data-auth-mode="reset" aria-selected="false">{copy.reset}</button>
           </div>
-          <div class:list={{ 'cottage-form-title': redesign }}>
+          <div class:list={{ 'is-visually-hidden': redesign }}>
             <p class="reader-v2-kicker">Station Cat</p>
             <h2 id="reader-auth-title">{copy.authTitle}</h2>
           </div>
@@ -363,8 +357,7 @@ const clientConfig = {
 
     <section class="reader-dashboard-shell" id="reader-credits-panel" hidden>
       <aside class="reader-dashboard-sidebar" aria-label={ui.memberCenter}>
-        {redesign ? <header class="cottage-account">
-          <img src="/images/games/island/cottage-720.webp" alt="" width="720" height="480" loading="lazy" />
+        {redesign ? <header class="member-account">
           <h1>{member.title}</h1>
         </header> : <p class="reader-v2-kicker">Member Center</p>}
         <nav class="reader-dashboard-nav">
@@ -484,7 +477,6 @@ const clientConfig = {
 
         <section class="reader-dashboard-view" data-reader-view-panel="points" hidden>
           <header class="reader-page-heading">
-            {redesign && <img class="cottage-counter" src="/images/games/island/shop-720.webp" width="720" height="480" loading="lazy" alt="" />}
             <p class="reader-v2-kicker">{ui.pointsKicker}</p>
             <PageHeading>{redesign ? member.shop : ui.pointsHeading}</PageHeading>
             <p>{redesign ? ui.oneTime : ui.pointsDesc}</p>
@@ -1034,7 +1026,7 @@ const clientConfig = {
       const pages = Math.ceil(rows.length / count);
       let current = Math.max(0, Math.floor(first / count));
       const pager = document.createElement('div');
-      pager.className = 'cottage-pages';
+      pager.className = 'member-pages';
       const position = document.createElement('output');
       const control = (key, symbol, delta) => {
         const button = document.createElement('button');

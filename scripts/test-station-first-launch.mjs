@@ -147,17 +147,18 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('game island replaces home promotions with eight published game destinations in both locales', async () => {
+test('home replaces promotions with eight published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
-    assert.match(html, /data-map/);
+    assert.match(html, /data-showcase/);
     assert.equal((html.match(/data-pin=/g) || []).length, 8);
     assert.ok(html.includes('data-pin="affix-outbreak-greed"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/fsdgkg-affix-outbreak-greed"'));
     assert.ok(html.includes('data-pin="ashfall-outpost"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
-    assert.match(html, /map\.webp" fetchpriority="high"/);
+    assert.equal((html.match(/class="tile"/g) || []).length, 8);
+    assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
     assert.ok(html.includes('href="' + prefix + '/games/"'));
     assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
   }
@@ -368,8 +369,8 @@ test('retired music pages leave games, members and search online without music d
         assert.doesNotMatch(html, /付費小說章節|單獨解鎖|小說閱讀|fiction chapters|fiction reading|data-sc-legacy-offer/i);
         assert.doesNotMatch(html, /Redeem points for VIP|積分可以兌換 VIP|data-state="active"|Sign in to see the VIP points cost/);
         assert.match(html, /id="station-points-purchase"/);
-        assert.ok(html.includes(prefix ? 'Island Shop' : '島上商店'));
-        assert.ok(html.includes('/images/games/island/shop-1440.webp'));
+        assert.ok(html.includes(prefix ? 'Points Shop' : '積分商店'));
+        assert.match(html, /class="shop-panel"/);
         assert.match(html, /library\/#points/);
         assert.match(html, /aria-controls="points-rules"/);
         assert.ok(html.includes('href="' + (prefix ? '/zh-hant/' : '/en/') + 'points/"'));
@@ -379,8 +380,8 @@ test('retired music pages leave games, members and search online without music d
         assert.doesNotMatch(html, /class="reader-vip-existing"|id="reader-vip-reading-coverage"|<h4>(小說閱讀|Fiction reading)/);
         assert.match(html, /id="reader-membership-panel"[^>]+data-redemption-paused/);
         assert.match(html, /id="reader-membership-redeem"[^>]+hidden[^>]+disabled/);
-        assert.ok(html.includes(prefix ? 'Cat Cottage' : '貓咪小屋'));
-        assert.ok(html.includes('/images/games/island/cottage-1440.webp'));
+        assert.ok(html.includes(prefix ? 'Member Center' : '會員中心'));
+        assert.match(html, /class="member-intro"/);
         assert.match(html, /aria-controls="cottage-orders"/);
         assert.match(html, /data-sc-member-order-form/);
         assert.match(html, /data-sc-member-cloud/);
