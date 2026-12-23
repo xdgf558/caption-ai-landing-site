@@ -1,5 +1,5 @@
 import { renderGameShare } from './gameShare.js';
-import { renderLibrary, renderMap, islandGame } from './island.js';
+import { renderLibrary, renderHome, islandGame } from './island.js';
 import { gameCopy, gamePlatformCopy, gameFeatureCopy } from './gameCopy.js';
 import { gameHostCopy } from './gameHostCopy.js';
 import { GAME_PLATFORMS, resolveGameCopy, resolveGameDistribution } from './gamePlatforms.js';
@@ -193,12 +193,10 @@ function renderFacts(dist, copy, pCopy, meta, locale) {
 function renderClosing(dist, copy, pCopy, meta) {
   const actions = openChannelActions(dist.channels, copy, pCopy);
   if (!actions) return '';
-  const art = dist.panorama;
   const title = meta?.closingTitle || copy.closingTitle;
   const text = meta?.closingText || copy.closingText;
-  return `<section class="sc-game-closing${art ? ' has-art' : ''}">
+  return `<section class="sc-game-closing">
     <div class="sc-game-closing-copy"><h2>${e(title)}</h2><p>${e(text)}</p><div class="sc-game-actions">${actions}</div></div>
-    ${art ? `<img class="sc-game-closing-art" src="${e(art.url)}" alt="" width="${art.width}" height="${art.height}" loading="lazy" decoding="async">` : ''}
   </section>`;
 }
 
@@ -238,7 +236,7 @@ function renderDetail(model, copy, pCopy) {
   const hero = `<header class="sc-game-hero${isWideArt ? ' sc-game-hero-wide' : ''}">
     <div class="sc-game-hero-body">
       <p class="sc-game-kicker">${e(entry.genre || copy.kicker)}</p>
-      <h1 class="sc-heading">${e(meta.title)}</h1>
+      <h1 class="sc-heading">${e(meta.title).replaceAll(' · ', '\u00a0· ')}</h1>
       <p class="sc-game-lede">${e(meta.summary)}</p>
       ${badges}
       ${heroActions}
@@ -281,7 +279,7 @@ export function renderGamePage(model) {
     return `<section class="sc-game-page sc-container"><header class="sc-game-heading"><p class="sc-game-kicker">${copy.kicker}</p><h1 class="sc-heading">${e(model.game?.title || copy.title)}</h1><p>${e(model.game?.summary || copy.intro)}</p></header><div class="sc-game-empty"><h2>${copy.failed}</h2><a class="sc-button" href="${back}">${copy.retry}</a></div></section>`;
   }
   if (model.mode === 'mac') return renderCatDiaryMac(model, pCopy.channels.catLifeMac.cta, renderGameShare(model));
-  if (model.mode === 'home') return renderMap(model);
+  if (model.mode === 'home') return renderHome(model);
   if (model.mode === 'catalog') return renderLibrary(model);
   return renderDetail(model, copy, pCopy);
 }

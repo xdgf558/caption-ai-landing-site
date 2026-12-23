@@ -34,7 +34,7 @@ test('limited category scan distinguishes an unfinished page from a genuinely em
   const empty = await readGameCatalog(route, null, last);
   assert.equal(empty.emptyCategory, true);
   const emptyPage = renderGamePage({ mode: 'catalog', ...route, ...empty });
-  assert.match(emptyPage, /島上的網路遊戲還沒開張/);
+  assert.match(emptyPage, /目前還沒有網路遊戲/);
   assert.match(emptyPage, /href="\/games\/single-player\/"/);
 });
 for (const [prefix, locale] of locales) test(`${locale}: detail navigation links only to rendered, localized sections`, t => {
@@ -112,7 +112,6 @@ for (const [, locale] of locales) test(`${locale}: cat-life-game retires browser
       assert.ok(html.includes('data-channel-id="wechat-minigame"'));
       assert.ok(html.includes('/images/games/cat-life-art/wechat-qr.jpg'));
       assert.ok(html.includes('养猫日记本'));
-      assert.ok(html.includes('/images/games/cat-life-art/street.webp'));
     }
     assert.ok(!html.includes('data-sc-game-launch'));
     assert.ok(!html.includes('data-sc-game-entry'));

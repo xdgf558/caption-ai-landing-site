@@ -1,6 +1,6 @@
 ---
 import StationBrandLayout from '../../../../layouts/StationBrandLayout.astro';
-import '../../../../redesign/island.css';
+import '../../../../redesign/site.css';
 import { siteConfig } from '../../../../data/site';
 import { aboutCopy } from '../../../../redesign/aboutCopy.js';
 import { stationHref } from '../../../../redesign/routes.js';
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { locale } = Astro.props;
 const copy = aboutCopy[locale];
 const url = new URL(stationHref(locale, 'about', '', { brandRoutes: true }), siteConfig.baseUrl).href;
-const image = new URL('/images/games/island/map.webp', siteConfig.baseUrl).href;
+const image = new URL('/images/games/social-card.jpg', siteConfig.baseUrl).href;
 const title = copy.title + ' | Station Cat';
 const schema = { '@context': 'https://schema.org', '@type': 'AboutPage', name: title,
   url, description: copy.intro, image, inLanguage: locale };
@@ -29,30 +29,31 @@ const schema = { '@context': 'https://schema.org', '@type': 'AboutPage', name: t
     <meta name="twitter:image" content={image} />
     <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   </Fragment>
-  <section class="sc-container island-letter" aria-labelledby="sc-about-title" data-sc-brand-about>
+  <section class="about" aria-labelledby="sc-about-title" data-sc-brand-about>
     <div>
-      <p class="byline">Station Cat　/　{copy.title}</p>
       <h1 id="sc-about-title">{copy.headline}</h1>
       <p>{copy.intro}</p><p>{copy.body}</p><p>{copy.note}</p>
       <nav aria-label={copy.title}>
-        <a class="is-btn is-gold" href={stationHref(locale, 'home')}>{copy.back}</a>
-        <a href={stationHref(locale, 'games')}>{copy.games} →</a>
+        <a class="is-btn is-primary" href={stationHref(locale, 'games')}>{copy.games}</a>
+        <a class="is-btn" href={'mailto:' + siteConfig.supportEmail}>{copy.contact}</a>
       </nav>
     </div>
-    <a class="shop" href={stationHref(locale, 'games') + 'boba-tycoon/'} aria-label={copy.landmark}>
-      <img src="/images/games/boba-tycoon/milktea.jpg" width="940" height="529" alt="" />
-      <span>{copy.landmark} →</span>
-    </a>
+    <div class="art" aria-hidden="true">
+      {['ashfall', 'angler', 'coin', 'affix'].map(name => <img data-art={name} src={`/images/games/island/${name}.webp`} alt="" />)}
+    </div>
   </section>
 </StationBrandLayout>
 <style>
-  .island-letter { display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:5vw; padding-block:clamp(42px,8vw,124px) }
-  h1 { font-size:clamp(32px,3.7vw,56px); line-height:1.18; letter-spacing:-.035em; text-wrap:balance; margin:.45em 0 }
-  p { color:var(--sc-muted); font-size:clamp(16px,1.2vw,19px); line-height:1.8 }
-  .byline { color:var(--sea); font-size:14px; font-weight:750 }
-  nav { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:24px; font-weight:700 }
-  nav a:not(.is-btn):hover,.shop:hover span { text-decoration:underline; text-underline-offset:4px }
-  .shop img { width:100%; height:auto; border-radius:18px }
-  .shop span { display:block; text-align:end; padding-top:12px; font-weight:650 }
-  @media(max-width:820px) { .island-letter { grid-template-columns:1fr; max-width:min(580px,calc(100% - 36px)); padding-block:28px; gap:32px } }
+  .about { width:var(--page); min-height:calc(100dvh - 180px); margin:0 auto; padding:clamp(36px,6vw,88px) 0; display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:clamp(32px,6vw,96px) }
+  h1 { margin:0 0 .5em; font-size:clamp(38px,5.2vw,76px); font-weight:800; line-height:1.08; letter-spacing:-.045em; text-wrap:balance }
+  h1:lang(zh) { word-break:keep-all; overflow-wrap:anywhere }
+  p { max-width:34em; margin:0 0 1em; color:var(--muted); font-size:clamp(16px,1.3vw,19px); line-height:1.75 }
+  nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px }
+  .art { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr 3fr; gap:var(--gap); height:min(620px,70dvh) }
+  .art img { width:100%; height:100%; min-height:0; object-fit:cover; border-radius:var(--radius) }
+  .art img:nth-child(1), .art img:nth-child(4) { grid-row:span 2 }
+  .art img:nth-child(3) { grid-area:3/1 }
+  .art img:nth-child(2) { grid-area:1/2 }
+  .art img:nth-child(4) { grid-area:2/2/4/3 }
+  @media(max-width:820px) { .about { grid-template-columns:1fr } .art { height:420px } }
 </style>

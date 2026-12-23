@@ -212,7 +212,7 @@ test('index activation requires the production host; production sitemap/robots d
 test('island uses published games independently of music promotions and resource failure fails closed', async () => {
   const head=await runtime.db.prepare('SELECT status,published_revision FROM station_home_configs').first();
   await runtime.db.prepare("UPDATE station_home_configs SET status='draft'").run();
-  try {const response=await get('/');assert.equal(response.status,200);const html=await response.text();assert.match(html,/data-map/);assert.ok(!html.includes('data-home-track='));}
+  try {const response=await get('/');assert.equal(response.status,200);const html=await response.text();assert.match(html,/data-showcase/);assert.ok(!html.includes('data-home-track='));}
   finally {await runtime.db.prepare('UPDATE station_home_configs SET status=?,published_revision=?').bind(head.status,head.published_revision).run();}
   assert.equal((await get('/',{mode:'missing-music-db'})).status,503);
   assert.equal((await get('/',{mode:'missing-assets'})).status,503);

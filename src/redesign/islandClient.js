@@ -99,7 +99,7 @@ export function mountIsland(root) {
     select.value = initial.get('platform') || '';
     if (!select.value) select.value = '';
     let page = Math.max(0, parseInt(initial.get('page'), 10) - 1 || 0);
-    const pageSize = () => Number(getComputedStyle(library).getPropertyValue('--page-size')) || 3;
+    const pageSize = () => Number(getComputedStyle(library).getPropertyValue('--page-size')) || 12;
     let perPage = pageSize();
     const draw = () => {
       const keywords = input.value.toLowerCase().trim().split(/\s+/);
@@ -112,7 +112,7 @@ export function mountIsland(root) {
       cards.forEach(card => {
         card.hidden = !visible.includes(card);
       });
-      pager.hidden = total === 0;
+      pager.hidden = total < 2;
       empty.hidden = total > 0;
       prev.disabled = page === 0;
       next.disabled = page + 1 >= total;

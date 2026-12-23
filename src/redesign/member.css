@@ -1,29 +1,29 @@
 /* Shared account components in the member shell. */
 .station-gentle .reader-center-v2 {
-  --reader-paper: var(--sc-paper); --reader-card: #fff; --reader-ink: var(--sc-ink);
+  --reader-paper: var(--sc-paper); --reader-card: var(--surface); --reader-ink: var(--sc-ink);
   --reader-muted: var(--sc-muted); --reader-line: var(--sc-line); --reader-green: var(--sc-accent);
-  --reader-green-dark: #30396f; --reader-peach: var(--sc-promo-surface);
+  --reader-green-dark: var(--accent-hover); --reader-peach: var(--sc-promo-surface);
   width: min(var(--sc-content-width), calc(100% - var(--sc-gutter) * 2)); max-width: none;
   min-height: 0; margin-inline: auto; padding: 38px 0 48px; font-family: var(--sc-sans);
 }
 .station-gentle .reader-center-v2 :is(h1,h2,h3,h4) { font-family: var(--sc-sans); color: var(--sc-ink); line-height: 1.35; }
-.sc-member-account-status { display: flex; align-items: center; gap: 16px; padding: 14px 18px; margin-bottom: 18px; border: 1px solid #edcac7; border-radius: 12px; background: #fff3f2; color: #96342e; font-size: 13px; }
+.sc-member-account-status { display: flex; align-items: center; gap: 16px; padding: 14px 18px; margin-bottom: 18px; border: 1px solid #6b3330; border-radius: 12px; background: #3a1d1b; color: var(--bad); font-size: 13px; }
 .sc-member-account-status[hidden] { display: none; }
 .sc-member-account-status p { margin: 0; flex: 1; }
-.sc-member-account-status button { min-height: 44px; padding: 8px 14px; border: 1px solid #d9afab; border-radius: 9px; background: #fff; color: inherit; cursor: pointer; }
+.sc-member-account-status button { min-height: 44px; padding: 8px 14px; border: 1px solid #6b3330; border-radius: 9px; background: var(--surface); color: inherit; cursor: pointer; }
 .station-gentle .reader-auth-benefits, .station-gentle .reader-offset-layer, .station-gentle .reader-ticket-shadow { display: none; }
 .station-gentle .reader-auth-card-wrap { order: 1; margin: 0; min-width: 0; }
-.station-gentle .reader-panel { background: #fff; border: 1px solid var(--sc-line); border-radius: 14px; padding: 24px; box-shadow: none; }
+.station-gentle .reader-panel { background: var(--surface); border: 1px solid var(--sc-line); border-radius: 14px; padding: 24px; box-shadow: none; }
 .station-gentle .reader-v2-kicker { color: var(--sc-muted); font-size: 10px; font-weight: 650; letter-spacing: .12em; }
-.station-gentle .reader-panel :is(input,textarea,select) { background: #fdfdff; color: var(--sc-ink); border: 1px solid #c9cde2; border-radius: 9px; min-height: 46px; font-size: 16px; box-shadow: none; accent-color: var(--sc-accent); }
+.station-gentle .reader-panel :is(input,textarea,select) { background: var(--bg); color: var(--sc-ink); border: 1px solid var(--line-strong); border-radius: 9px; min-height: 46px; font-size: 16px; box-shadow: none; accent-color: var(--sc-accent); }
 .station-gentle .reader-panel input[type=checkbox] { width: 18px; min-height: 18px; }
 .station-gentle .reader-panel label { font-weight: 550; font-size: 13px; color: var(--sc-ink); }
-.station-gentle .reader-panel input::placeholder { color: #6b7496; opacity: 1; }
+.station-gentle .reader-panel input::placeholder { color: #8d8d95; opacity: 1; }
 .station-gentle .reader-auth-switch__button { font-size: 13px; min-height: 44px; font-weight: 600; }
-.station-gentle .reader-v2-button { min-height: 44px; border: 1px solid var(--sc-line); border-radius: 999px; background: #fcfcff; color: var(--sc-accent); font-size: 13px; font-weight: 650; box-shadow: none; white-space: normal; padding: 10px 18px; }
-.station-gentle .reader-v2-button--primary { background: #212436; color: #fff; border-color: #24283e; }
-.station-gentle .reader-v2-button:hover { background: #eeeeff; color: var(--sc-accent); transform: none; }
-.station-gentle .reader-v2-button--primary:hover { background: #353b58; color: #fff; }
+.station-gentle .reader-v2-button { min-height: 44px; border: 1px solid var(--sc-line); border-radius: 999px; background: var(--surface-2); color: var(--sc-accent); font-size: 13px; font-weight: 650; box-shadow: none; white-space: normal; padding: 10px 18px; }
+.station-gentle .reader-v2-button--primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.station-gentle .reader-v2-button:hover { background: var(--surface-3); color: var(--sc-accent); transform: none; }
+.station-gentle .reader-v2-button--primary:hover { background: var(--accent-hover); color: var(--on-accent); }
 .station-gentle .reader-v2-button :is(svg,img) { flex-shrink: 0; }
 .station-gentle :is(.reader-v2-button,.reader-balance-ticket,.reader-points-ticket)::before,
 .station-gentle :is(.reader-v2-button,.reader-balance-ticket,.reader-points-ticket)::after { display: none; }
@@ -40,8 +40,8 @@
 .station-gentle .reader-balance-ticket { border: 1px solid var(--sc-line); border-radius: 14px; background: var(--sc-promo-surface); min-height: 210px; padding: 22px; }
 .station-gentle .reader-balance-ticket>strong { color: var(--sc-accent); font-size: 54px; }
 .station-gentle .reader-overview-security { gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-.station-gentle .reader-overview-security button { background: #eff6f1; color: #2f6147; border-color: #c8decf; min-height: 44px; }
-.station-gentle .reader-vip { border: 1px solid var(--sc-line); border-radius: 14px; background: #fff; overflow: hidden; }
+.station-gentle .reader-overview-security button { background: #1d3a29; color: var(--good); border-color: transparent; min-height: 44px; }
+.station-gentle .reader-vip { border: 1px solid var(--sc-line); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .station-gentle .reader-vip-account, .station-gentle .reader-vip-services { padding: 24px; }
 .station-gentle .reader-vip-status strong { font-size: 20px; }
 .station-gentle .reader-vip-services small { background: var(--sc-promo-surface); color: var(--sc-muted); }
@@ -52,23 +52,23 @@
 .station-gentle .reader-points-ticket { background: var(--sc-promo-surface); color: var(--sc-accent); padding: 24px; }
 .station-gentle .reader-points-ticket>span, .station-gentle .reader-points-ticket>small, .station-gentle .reader-points-ticket>p { color: var(--sc-muted); }
 .station-gentle .reader-points-product__details { padding: 24px; }
-.station-gentle .reader-points-rules article { border: 1px solid var(--sc-line); border-radius: 12px; padding: 18px; background: #fff; }
-.station-gentle .reader-status, .station-gentle .reader-status-badge { background: #f1f2fa; color: var(--sc-muted); border-color: var(--sc-line); border-radius: 8px; }
-.station-gentle .reader-status[data-tone=error] { background: #fff3f2; color: #96342e; border-color: #edcac7; }
-.station-gentle .reader-status[data-tone=success], .station-gentle .reader-status-badge[data-state=active] { background: #eff8f1; color: #316447; border-color: #c9dfd0; }
-.station-gentle .reader-shelf-card { border: 1px solid var(--sc-line); border-radius: 12px; padding: 0; overflow: hidden; background: #fff; display: grid; grid-template-rows: 90px minmax(0,1fr); gap: 0; }
+.station-gentle .reader-points-rules article { border: 1px solid var(--sc-line); border-radius: 12px; padding: 18px; background: var(--surface); }
+.station-gentle .reader-status, .station-gentle .reader-status-badge { background: var(--surface-2); color: var(--sc-muted); border-color: var(--sc-line); border-radius: 8px; }
+.station-gentle .reader-status[data-tone=error] { background: #3a1d1b; color: var(--bad); border-color: #6b3330; }
+.station-gentle .reader-status[data-tone=success], .station-gentle .reader-status-badge[data-state=active] { background: #1d3a29; color: var(--good); border-color: transparent; }
+.station-gentle .reader-shelf-card { border: 1px solid var(--sc-line); border-radius: 12px; padding: 0; overflow: hidden; background: var(--surface); display: grid; grid-template-rows: 90px minmax(0,1fr); gap: 0; }
 .station-gentle .reader-shelf-cover { background: var(--sc-promo-surface); }
 .station-gentle .reader-shelf-cover::before, .station-gentle .reader-shelf-cover::after { display: none; }
 .station-gentle .reader-shelf-cover img { width: 36px; height: 36px; }
 .station-gentle .reader-library-card h3 { font-size: 18px; }
-.station-gentle .reader-empty-shelf { border: 1px dashed var(--sc-line); border-radius: 12px; background: #f9f9fe; }
-.station-gentle .reader-account-profile { background: #f9f9fe; border-color: var(--sc-line); }
+.station-gentle .reader-empty-shelf { border: 1px dashed var(--sc-line); border-radius: 12px; background: var(--surface-2); }
+.station-gentle .reader-account-profile { background: var(--surface-2); border-color: var(--sc-line); }
 .station-gentle .reader-account-avatar { background: var(--sc-promo-surface); }
 .station-gentle .reader-center-v2 .reader-security-grid .reader-panel { border-radius: 14px; min-width: 0; }
-.station-gentle .reader-checkout-dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 0; overflow-y: auto; color: var(--sc-ink); background: #fff; border: 1px solid var(--sc-line); border-radius: 16px; }
-.station-gentle .reader-checkout-dialog__card { --reader-ink: var(--sc-ink); --reader-muted: var(--sc-muted); --reader-line: var(--sc-line); background: #fff; border: 0; border-radius: 16px; padding: 24px; box-shadow: none; }
+.station-gentle .reader-checkout-dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 0; overflow-y: auto; color: var(--sc-ink); background: var(--surface); border: 1px solid var(--sc-line); border-radius: 16px; }
+.station-gentle .reader-checkout-dialog__card { --reader-ink: var(--sc-ink); --reader-muted: var(--sc-muted); --reader-line: var(--sc-line); background: var(--surface); border: 0; border-radius: 16px; padding: 24px; box-shadow: none; }
 .sc-member-services { margin-top: 40px; }
-.sc-member-card { min-width: 0; padding: 24px; border: 1px solid var(--sc-line); border-radius: 14px; background: #fff; }
+.sc-member-card { min-width: 0; padding: 24px; border: 1px solid var(--sc-line); border-radius: 14px; background: var(--surface); }
 .sc-member-card>header { display: flex; align-items: center; gap: 12px; color: var(--sc-accent); margin-bottom: 12px; }
 .sc-member-card h3 { font-size: 19px; font-weight: 750; margin: 0; }
 .sc-member-card>p { margin: 0 0 18px; color: var(--sc-muted); font-size: 13px; }
@@ -76,7 +76,7 @@
 .sc-member-music>header { color: var(--sc-music); }
 .sc-member-status { font-size: 12px; color: var(--sc-muted); line-height: 1.65; overflow-wrap: anywhere; }
 .sc-member-status:empty { display: none; }
-.sc-member-card details { background: #ffffffa8; border: 1px solid var(--sc-line); border-radius: 10px; margin-block: 12px; }
+.sc-member-card details { background: var(--surface-2); border: 1px solid var(--sc-line); border-radius: 10px; margin-block: 12px; }
 .sc-member-card summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; min-height: 48px; padding: 12px 14px; font-size: 13px; }
 .sc-member-card summary>span { display: flex; align-items: center; gap: 7px; }
 .sc-member-card summary>strong { color: var(--sc-muted); font-weight: 550; font-size: 12px; margin-left: auto; }
@@ -89,7 +89,7 @@
 .sc-member-native h4 { font-size: 13px; margin: 0 0 6px; }
 .sc-member-native p { font-size: 12px; margin: 0; }
 .sc-member-native>svg { flex-shrink: 0; }
-.sc-member-save-status { background: #ffffffb8; border: 1px solid var(--sc-line); border-radius: 10px; padding: 6px 14px; margin: 0 0 14px; }
+.sc-member-save-status { background: var(--surface-2); border: 1px solid var(--sc-line); border-radius: 10px; padding: 6px 14px; margin: 0 0 14px; }
 .sc-member-save-status>div { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 10px; padding-block: 10px; font-size: 12px; }
 .sc-member-save-status>div+div { border-top: 1px solid var(--sc-line); }
 .sc-member-save-status dt { color: var(--sc-muted); }
@@ -97,7 +97,7 @@
 .sc-member-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sc-member-card form { display: grid; gap: 10px; }
 .sc-member-card form label { font-size: 12px; font-weight: 550; }
-.sc-member-card form input { width: 100%; border: 1px solid #c9cde2; border-radius: 9px; background: #fdfdff; color: var(--sc-ink); min-height: 46px; padding: 10px 12px; font-size: 16px; }
+.sc-member-card form input { width: 100%; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--bg); color: var(--sc-ink); min-height: 46px; padding: 10px 12px; font-size: 16px; }
 .sc-member-card form button { justify-self: start; }
 .sc-member-orders .sc-member-status { margin: 14px 0 0; }
 .sc-member-support nav { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 12px; margin-top: 20px; }
@@ -116,9 +116,9 @@
   .station-gentle .reader-dashboard-sidebar>:is(.reader-v2-kicker,.reader-dashboard-nav,.reader-sidebar-balance) { display: none; }
   .station-gentle .reader-sidebar-account { display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; }
   .station-gentle .reader-sidebar-account p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
-  .station-gentle .reader-sidebar-account button { min-height: 44px; padding: 8px 14px; flex-shrink: 0; border: 1px solid var(--sc-line); border-radius: 9px; background: #fff; }
+  .station-gentle .reader-sidebar-account button { min-height: 44px; padding: 8px 14px; flex-shrink: 0; border: 1px solid var(--sc-line); border-radius: 9px; background: var(--surface); }
   .station-gentle .reader-dashboard-main { width: 100%; order: 2; }
-  .station-gentle .reader-mobile-nav { position: static; order: 1; width: 100%; border: 1px solid var(--sc-line); border-radius: 10px; background: #fff; padding: 4px; z-index: auto; }
+  .station-gentle .reader-mobile-nav { position: static; order: 1; width: 100%; border: 1px solid var(--sc-line); border-radius: 10px; background: var(--surface); padding: 4px; z-index: auto; }
   .station-gentle .reader-mobile-nav button { font-weight: 600; min-height: 48px; border-radius: 7px; }
   .station-gentle .reader-mobile-nav button.is-active { background: var(--sc-promo-surface); color: var(--sc-accent); }
   .station-gentle .reader-security-grid, .station-gentle .reader-points-product, .station-gentle .reader-vip { grid-template-columns: 1fr; }
@@ -132,253 +132,111 @@
   .sc-member-services { margin-top: 32px; }
 }
 
-/* The signed-out form and its links stay in the same frame across auth modes. */
-.station-island [data-sc-member] .reader-auth-shell { gap:0; align-items:stretch }
-.cottage-picture { border-right:var(--edge) }
-.cottage-picture .is-scene-art { object-position:50% center }
-.cottage-shop {
-  position:absolute; inset:auto auto 18px 18px; max-width:calc(100% - 36px);
-  display:flex; align-items:center; gap:10px; padding:9px 14px; border:var(--edge);
-  border-radius:15px; background:var(--cream); box-shadow:0 3px var(--ink); text-decoration:none;
-  color:var(--ink); font-size:17px; font-weight:850; line-height:1.3;
-}
-.cottage-shop .is-token { width:37px; height:37px }
-.cottage-shop svg:last-child { flex:none; margin-left:auto }
-.cottage-shop strong { display:block; font-size:12px; font-weight:600; color:var(--soft) }
-.cottage-shop:hover { background:#fff1be; color:var(--ink) }
-.station-island .reader-center-v2 .reader-auth-card { display:grid; background:none; border:0; padding:0; gap:16px }
-.station-island .reader-center-v2 .reader-auth-switch {
-  display:flex; background:transparent; border:none; border-bottom:1px solid var(--sc-line); border-radius:0; padding:0; gap:4px;
-}
-.station-island .reader-center-v2 .reader-auth-switch__button {
-  flex:1 0 auto; border-radius:0; border-bottom:4px solid transparent; margin-bottom:-1px; background:none;
-  color:var(--soft); font-size:15px; font-weight:650; padding:6px 3px; min-height:43px;
-}
-.station-island .reader-center-v2 .reader-auth-switch__button.is-active { background:transparent; border-color:#ed8c28; font-weight:850; color:var(--ink) }
-.station-island .reader-auth-switch__button:hover { text-decoration:underline; text-underline-offset:4px }
-.station-island .reader-auth-fields { gap:12px }
-.station-island .reader-auth-fields label { font-size:14px; font-weight:700; gap:5px }
-.station-island .reader-panel input:not([type=checkbox]), .sc-member-orders input {
-  width:100%; border:1.5px solid #8a9db0; height:46px; padding:10px 14px;
-  border-radius:10px; color:var(--ink); background:#fff; font-size:16px;
-}
-.station-island .reader-panel input[type=checkbox] { accent-color:var(--sea); margin:0; height:18px }
-.station-island .reader-auth-options :is(button,label) { font-size:13px; color:var(--sea); font-weight:700 }
-.station-island .reader-auth-options button { background:none; padding:0; cursor:pointer }
-.station-island .reader-auth-fields .reader-form-note { margin:0; font-size:12px; line-height:1.5; color:var(--soft) }
+/* Signed-out page */
+.member-intro .member-shop-link { display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-top:22px; color:var(--link); font-size:16px; font-weight:600; text-decoration:none }
+.member-shop-link:hover { text-decoration:underline; text-underline-offset:4px }
+.member-shop-link small { color:var(--muted); font-size:14px; font-weight:400 }
+.station-island .reader-center-v2 .reader-auth-card { display:grid; gap:18px; padding:0; border:0; background:none }
+.station-island .reader-center-v2 .reader-auth-switch { display:flex; gap:4px; padding:4px; border:0; border-radius:999px; background:var(--bg) }
+.station-island .reader-center-v2 .reader-auth-switch__button { flex:1 1 auto; min-height:44px; padding:6px 8px; border:0; border-radius:999px; background:none; color:var(--muted); font-size:15px; font-weight:600 }
+.station-island .reader-center-v2 .reader-auth-switch__button.is-active { background:var(--surface-3); color:var(--text) }
+.station-island .reader-auth-switch__button:hover { color:var(--text) }
+.station-island .reader-auth-fields { gap:14px }
+.station-island .reader-auth-fields label { gap:6px; font-size:14px; font-weight:600 }
+.station-island .reader-panel input:not([type=checkbox]), .sc-member-card form input { width:100%; height:50px; padding:10px 16px; border:1px solid var(--line-strong); border-radius:14px; background:var(--bg); color:var(--text); font-size:16px }
+.station-island .reader-panel input[type=checkbox] { height:18px; margin:0; accent-color:var(--accent) }
+.station-island .reader-auth-options :is(button,label) { min-height:36px; font-size:14px; font-weight:500; color:var(--muted) }
+.station-island .reader-auth-options button { padding:0; background:none; color:var(--link) }
+.station-island .reader-auth-options { flex-wrap:wrap; gap:4px 12px }
+.station-island .reader-auth-fields .reader-form-note { margin:0; font-size:14px; line-height:1.55; color:var(--muted) }
+.station-island .reader-form-note a { color:var(--link) }
+.station-island .reader-auth-card #reader-login-status { margin:0 }
 .station-island .reader-auth-card #reader-login-status:empty { display:none }
-.station-island .reader-auth-card #reader-login-status:not(:empty) { margin:0 }
+/* Services */
 .station-island .sc-member-services { margin:0 }
-.station-island .is-drawer .sc-member-card { background:none; padding:0; border:0 }
-.station-island .sc-member-card>p { font-size:15px; color:var(--soft) }
-.station-island .sc-member-save-status { border:1px solid #d6c6a8; background:#fff1cf; border-radius:12px }
-.station-island .sc-member-card .sc-button { border-radius:10px; border:var(--edge); background:var(--gold); color:var(--ink); font-weight:750; min-height:44px }
-.station-island .sc-member-card a.sc-button { display:inline-flex; text-align:center; gap:8px; white-space:normal; height:auto; padding:12px }
-.station-island .sc-member-support nav a { color:var(--sea); text-decoration:underline; font-weight:700; font-size:14px }
-/* Signed-in account pages */
-.station-island .reader-dashboard-shell {
-  align-items:start; padding:18px; gap:24px; border:var(--edge); border-radius:22px;
-  background:var(--cream); box-shadow:0 4px var(--ink);
-}
-.station-island .reader-dashboard-sidebar { gap:12px; background:#f5ead0; padding:0 10px 18px; border:1px solid #d5bc82; border-radius:15px }
-.cottage-account img { display:block; width:calc(100% + 20px); max-width:none; margin:0 -10px; height:114px; object-fit:cover; border-radius:14px 14px 0 0 }
-.station-island .cottage-account h1 { font-size:21px; font-weight:850; text-align:center; margin:12px 0 }
-.station-island :is(.reader-dashboard-nav,.reader-mobile-nav) button.is-active { background:var(--gold); color:var(--ink); font-weight:800 }
-.station-island .reader-balance-ticket, .station-island .reader-points-ticket { border:var(--edge); border-radius:16px; background:#ffdf72; color:var(--ink); box-shadow:0 3px var(--ink) }
-.station-island .reader-balance-ticket>strong { color:var(--ink); line-height:1.1 }
-.station-island .reader-balance-ticket footer { align-items:center }
-.station-island .reader-balance-ticket .is-token { height:32px; width:32px }
-.station-island .reader-dashboard-main { width:100%; padding:8px; min-width:0 }
-.station-island .reader-dashboard-view { gap:18px }
-.station-island [data-reader-view-panel="points"] { gap:12px }
-.station-island [data-reader-view-panel="points"] .reader-points-rules-link { margin:0 }
-.station-island .reader-sidebar-balance strong { color:var(--ink) }
-.station-island .reader-overview-hero { background:transparent; margin:0; align-items:center }
-.station-island .reader-overview-copy h2,.station-island .reader-page-heading h2 { font-size:clamp(24px,2.5vw,32px); font-weight:850 }
-.station-island .reader-vip { border:1px solid #d0ba86 }
-.station-island .reader-vip-services { background:#f9efd8 }
-.station-island .reader-v2-button--outline { background:#fff; border:1.5px solid var(--ink); color:var(--ink); border-radius:12px }
-.station-island .reader-checkout-dialog { border:var(--edge); box-shadow:0 4px var(--ink); padding:0; margin:auto }
-.station-island .reader-checkout-dialog::backdrop { background:#06183da8 }
-.station-island .reader-checkout-dialog__card { background:var(--cream) }
-.station-island .reader-points-product { min-height:0; background:white; border-color:#cfb886 }
-.station-island .reader-points-ticket { border-radius:0; box-shadow:none; border:0 }
-.station-island .reader-points-rules article { background:#fff5db; border-color:#e3d4b1 }
-.cottage-counter { float:right; margin:0 0 12px 18px; width:min(28%,185px); height:auto; border-radius:15px }
-#reader-credit-purchase-controls { clear:both }
-@media(max-width:820px) {
-  .station-island .reader-dashboard-shell { padding:12px; gap:14px }
-  .station-island .reader-dashboard-sidebar { display:flex; align-items:center; padding:0; gap:10px; background:none; flex-wrap:wrap; border:0 }
-  .cottage-account { display:flex; align-items:center; gap:8px }
-  .cottage-account img { width:60px; height:48px; margin:0; border-radius:10px }
-  .station-island .cottage-account h1 { margin:0; font-size:18px }
-  .station-island .reader-sidebar-account { flex:1 1 240px }
-  .station-island .reader-dashboard-main { padding:0 }
-  .station-island .reader-mobile-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:#f4ead1 }
-}
-@media(max-width:720px) and (orientation:portrait), (max-width:620px) {
-  .cottage-picture { border-right:0; border-bottom:var(--edge) }
-  .cottage-shop { inset:auto auto 9px 10px; gap:6px; padding:5px 9px; font-size:14px; border-radius:10px }
-  .cottage-shop .is-token { width:27px; height:27px }
-  .cottage-shop strong { font-size:11px }
-  .station-island .reader-center-v2 .reader-auth-card,.station-island .reader-auth-fields { gap:9px }
-  .station-island .reader-center-v2 .reader-auth-switch__button { font-size:14px }
-  .station-island .reader-auth-options :is(button,label) { font-size:12px }
-  .station-island .reader-auth-fields label { font-size:13px }
-  .station-island .reader-panel input:not([type=checkbox]) { height:42px; min-height:42px }
-}
-@media(max-height:540px) and (orientation:landscape) {
-  .cottage-picture { border-right:var(--edge); border-bottom:0 }
-  .cottage-shop { inset:auto 10px 10px; max-width:none; font-size:14px; padding:6px 10px }
-  .cottage-shop .is-token { height:28px; width:28px }
-  .station-island .reader-center-v2 .reader-auth-card,.station-island .reader-auth-fields { gap:6px }
-  .station-island .reader-center-v2 .reader-auth-switch__button { min-height:32px; font-size:13px; padding:2px }
-  .station-island .reader-panel input:not([type=checkbox]) { height:37px; min-height:37px; padding:6px 9px }
-  .station-island .reader-auth-fields label { font-size:12px; gap:2px }
-  .station-island .reader-auth-fields .reader-form-note { font-size:11px }
-}
-
-.cottage-pages { display:flex; justify-content:center; align-items:center; grid-column:1/-1; gap:14px; margin:10px 0 }
-.cottage-pages output { font-variant-numeric:tabular-nums; font-weight:750 }
-.cottage-pages button { cursor:pointer; min-width:44px; min-height:44px; border:1.5px solid var(--ink); background:var(--gold); color:var(--ink); font-size:24px; border-radius:10px }
-.station-island .reader-dashboard-main .reader-page-heading:has(.cottage-counter) {
-  display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:14px; align-items:center;
-  margin-bottom:0; padding-bottom:0;
-}
-.station-island .reader-page-heading:has(.cottage-counter) h2 { margin:0; align-self:end }
-.station-island .reader-page-heading:has(.cottage-counter)>p:last-child { font-size:14px; line-height:1.4; margin:0; align-self:start }
+.station-island .is-drawer .sc-member-card { padding:0; border:0; background:none }
+.station-island .sc-member-card>p { font-size:15px }
+.station-island .sc-member-card :is(.sc-member-status,summary,ul,form label), .station-island .sc-member-save-status>div { font-size:14px }
+.station-island .sc-member-card .sc-button { white-space:normal }
+.station-island .sc-member-support nav a { color:var(--link); font-size:15px }
+/* Signed-in pages */
+.station-island .reader-dashboard-shell { align-items:start; gap:clamp(24px,3.5vw,56px) }
+.station-island .reader-dashboard-sidebar { top:calc(var(--bar) + 20px); gap:16px; padding:0; border:0; background:none }
+.station-island .member-account h1 { margin:0 0 6px; font-size:22px; font-weight:750; letter-spacing:-.02em }
+.station-island .reader-dashboard-nav button { min-height:46px; border-radius:14px; font-size:15px; color:var(--muted) }
+.station-island :is(.reader-dashboard-nav,.reader-mobile-nav) button.is-active { background:var(--surface-2); color:var(--text) }
+.station-island .reader-dashboard-sidebar .reader-sidebar-balance { gap:6px; padding:18px 0; border-color:var(--line) }
+.station-island .reader-sidebar-balance p { margin:0 }
+.station-island .reader-sidebar-account { margin-top:0 }
+.station-island .reader-dashboard-main { width:100%; min-width:0; padding:0 }
+.station-island .reader-dashboard-view { gap:20px }
 .station-island .reader-dashboard-shell .reader-v2-kicker { display:none }
-.station-island .cottage-counter { float:none; margin:0; width:105px; grid-row:1/3; border-radius:12px }
-.station-island :is(.reader-balance-ticket,.reader-points-ticket,.reader-sidebar-balance)>strong,
-.station-island .reader-sidebar-balance strong { font-family:var(--sc-sans); font-weight:900 }
-.station-island .reader-dashboard-main .reader-points-product__details { min-height:0; gap:8px; padding:20px; align-content:center }
-.station-island .reader-dashboard-main .reader-points-product__details h2 { font-size:23px; margin:0; line-height:1.25 }
-.station-island .reader-dashboard-main .reader-points-product__details p { font:500 14px/1.5 var(--sc-sans); margin:0 }
-.station-island .reader-dashboard-main .reader-points-product__details .reader-points-product__price { color:#913e0b; font:850 27px/1.2 var(--sc-sans) }
-.station-island .reader-dashboard-main .reader-points-product__details button { margin-block:8px 0 }
-.station-island .reader-dashboard-main .reader-points-ticket { padding:18px; min-height:0 }
-.station-island .reader-dashboard-main .reader-points-ticket>strong { margin:0; line-height:1.1; font-size:42px }
-.station-island .reader-dashboard-main .reader-points-ticket>p { margin-top:6px; padding-top:6px }
+.station-island .reader-overview-hero { align-items:stretch; margin:0; padding:0; border:0; background:none }
+.station-island .reader-overview-copy { align-content:center; gap:12px }
+.station-island .reader-overview-copy p { margin:0 }
+.station-island .reader-dashboard-main :is(.reader-overview-copy,.reader-page-heading,.reader-shelf-heading>div)>h2 { margin:0 0 6px; font-size:clamp(28px,3.4vw,46px); font-weight:800; letter-spacing:-.04em; line-height:1.12 }
+.station-island .reader-overview-actions { flex-wrap:wrap; gap:10px; margin:8px 0 0 }
+.station-island .reader-v2-button--outline { border:1px solid var(--line-strong); background:none; color:var(--text) }
+.station-island .reader-v2-button { font-size:15px }
+.station-island :is(.reader-balance-ticket,.reader-points-ticket) { border:0; border-radius:var(--radius); background:var(--accent); color:var(--on-accent); box-shadow:none }
+.station-island :is(.reader-balance-ticket,.reader-points-ticket) :is(strong,span,small,p,.is-token) { color:inherit }
+.station-island :is(.reader-balance-ticket,.reader-points-ticket)>strong, .station-island .reader-sidebar-balance strong { font-family:var(--sc-sans); font-weight:800; letter-spacing:-.04em; line-height:1.1 }
+.station-island .reader-balance-ticket footer { align-items:center; border-color:#1a0a0040; color:inherit }
+.station-island .reader-account-profile { border-color:var(--line) }
+.station-island .reader-account-email { color:var(--text) }
+/* The cat mark is navy, so it always sits on a light chip. */
+.station-island .reader-account-avatar { border:0; background:#fff }
+.station-island .reader-shelf-cover img { box-sizing:content-box; padding:8px; border-radius:14px; background:#fff }
+.station-island :is(.reader-totp-state,.reader-totp-setup-box p,.reader-library-card p,.reader-library-list p) { color:var(--muted) }
+.station-island .reader-totp-step>span { background:var(--accent); color:var(--on-accent) }
+.station-island .reader-library-card .button { border:1px solid var(--line-strong); border-radius:999px; background:none; color:var(--text) }
+.station-island .reader-library-card .button:hover { background:#ffffff14 }
+.station-island .reader-shelf-block+.reader-shelf-block { margin-top:36px }
+.station-island .reader-sidebar-account button { display:inline-flex; align-items:center; gap:6px }
+.station-island .reader-sidebar-balance strong { color:var(--text) }
+.station-island .reader-dashboard-main .reader-overview-section { margin-top:36px }
+.station-island .reader-dashboard-main [data-reader-view-panel="vip"] { margin-top:0 }
+.station-island .reader-dashboard-main .reader-section-heading { align-items:center; margin-bottom:14px; padding-bottom:12px; border-color:var(--line) }
+.station-island .reader-dashboard-main .reader-section-heading>p { margin:0; font-size:14px; line-height:1.5 }
+.station-island .reader-section-heading button { min-height:44px; color:var(--link) }
+.station-island .reader-vip { border-color:var(--line); border-radius:var(--radius) }
+.station-island .reader-vip-services { background:var(--surface-2) }
+.station-island .reader-vip-account { border-color:var(--line) }
+.station-island .reader-checkout-dialog { margin:auto; border-radius:24px }
+.station-island .reader-checkout-dialog::backdrop { background:#000000b3 }
+.station-island .reader-points-product { min-height:0; border-color:var(--line); border-radius:var(--radius); background:var(--surface) }
+.station-island .reader-points-ticket { border-radius:0 }
+.station-island .reader-dashboard-main .reader-points-product__details { align-content:center; gap:8px; min-height:0; padding:24px }
+.station-island .reader-dashboard-main .reader-points-product__details h2 { margin:0; font-size:22px; overflow-wrap:anywhere }
+.station-island .reader-dashboard-main .reader-points-product__details p { margin:0; font:400 15px/1.5 var(--sc-sans) }
+.station-island .reader-dashboard-main .reader-points-product__details .reader-points-product__price { color:var(--text); font:800 34px/1.2 var(--sc-sans); letter-spacing:-.03em }
 .station-island .reader-dashboard-main .reader-points-rules { gap:10px; margin:18px 0 }
-.station-island .reader-dashboard-main .reader-points-rules article { padding:12px 16px }
-.station-island .reader-dashboard-main .reader-points-rules h2 { font-size:17px; margin:0 0 4px }
-.station-island .reader-dashboard-main .reader-points-rules p { margin:0; line-height:1.5 }
-.station-island .reader-dashboard-main .reader-overview-copy { gap:12px }
-.station-island .reader-dashboard-main .reader-overview-copy h2 { margin:0 }
-.station-island .reader-dashboard-main .reader-overview-copy p { margin:0 }
-.station-island .reader-dashboard-main .reader-overview-actions { margin:0; gap:10px }
-.station-island .reader-dashboard-main .reader-overview-section { margin-top:20px }
-.station-island .reader-overview-hero { padding-bottom:0 }
-.station-island .reader-dashboard-main .reader-section-heading { padding-bottom:10px; margin-bottom:14px }
-.station-island .reader-dashboard-main .reader-section-heading>p { font-size:14px; line-height:1.5; margin:0 }
-.station-island .reader-dashboard-main .reader-vip-account,.station-island .reader-dashboard-main .reader-vip-services { padding:18px }
-.station-island .reader-mobile-nav button { min-width:0; overflow-wrap:anywhere; line-height:1.2; padding:5px 2px; white-space:normal }
+.station-island .reader-dashboard-main .reader-points-rules h2 { margin:0 0 6px; font-size:17px }
+.station-island .reader-dashboard-main .reader-points-rules p { margin:0; line-height:1.55 }
+.station-island .reader-points-rules-link { color:var(--link) }
+#reader-credit-purchase-controls { clear:both }
+.member-pages { grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:14px; margin:10px 0 }
+.member-pages output { font-variant-numeric:tabular-nums }
+.member-pages button { min-width:44px; min-height:44px; border:1px solid var(--line-strong); border-radius:50%; background:none; color:var(--text); font-size:22px }
 @media(max-width:1000px) {
   .station-island .reader-dashboard-main .reader-points-product { grid-template-columns:1fr }
   .station-island .reader-dashboard-main .reader-points-ticket { display:none }
-  .station-island .reader-dashboard-main .reader-points-product__details { padding:14px 16px 17px }
-  .station-island .reader-dashboard-main .reader-points-product { background:#fff0bd; border-color:#bea168 }
-  .station-island .reader-dashboard-main .reader-points-product__details h2 { overflow-wrap:anywhere }
-  .station-island .reader-dashboard-main .reader-points-product__details h2 { font-size:19px }
-  .station-island .reader-dashboard-main .reader-points-product__details p { font-size:13px }
-  .station-island .reader-dashboard-main .reader-points-product__details .reader-points-product__price { font-size:22px }
-  .station-island .reader-dashboard-main .reader-points-product__details button { margin-top:4px; min-height:44px; font-size:15px }
 }
 @media(max-width:820px) {
-  .station-island .reader-sidebar-account button { min-height:36px; font-size:14px; display:flex; align-items:center; gap:4px }
-  .station-island .reader-sidebar-account p { font-size:12px }
-  .station-island .cottage-counter { width:76px }
-  .station-island .reader-dashboard-main .reader-page-heading:has(.cottage-counter) h2 { font-size:21px }
-
-  .station-island .reader-dashboard-main .reader-page-heading:has(.cottage-counter)>p:last-child { font-size:12px }
-  .station-island .reader-balance-ticket { min-height:0; padding:12px 16px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:0 6px }
-  .station-island .reader-balance-ticket>span { grid-column:1/3 }
-  .station-island .reader-balance-ticket>strong { grid-row:2; grid-column:1 }
-  .station-island .reader-balance-ticket>small { grid-row:2; grid-column:2 }
-  .station-island .reader-balance-ticket>div,.station-island .reader-balance-ticket footer span { display:none }
-  .station-island .reader-balance-ticket footer { grid-area:1/3/3/4; margin:0; padding:0; border:0 }
-  .station-island .reader-balance-ticket .is-token { height:44px; width:44px }
-  .station-island .reader-overview-hero { gap:14px }
-  .station-island .reader-dashboard-main .reader-overview-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .station-island .reader-dashboard-main .reader-overview-copy { gap:6px }
-  .station-island .reader-overview-security { gap:8px; margin-top:6px }
-  .station-island .reader-overview-security button { min-height:36px }
-  .station-island .reader-dashboard-main .reader-overview-section { margin-top:14px }
-  .station-island .reader-balance-ticket>strong { font-size:32px; margin:6px 0 }
+  .station-island .reader-dashboard-sidebar { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+  .station-island .member-account h1 { margin:0 }
+  .station-island .reader-sidebar-account { flex:1 1 220px; justify-content:end }
+  .station-island .reader-sidebar-account p { font-size:14px }
+  .station-island .reader-sidebar-account button { display:flex; align-items:center; gap:6px; border-color:var(--line); border-radius:999px; background:none }
+  .station-island .reader-mobile-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border:0; border-radius:18px; background:var(--surface) }
+  .station-island .reader-mobile-nav button { min-width:0; padding:6px 2px; border-radius:14px; color:var(--muted); font-size:12px; line-height:1.2; white-space:normal; overflow-wrap:anywhere }
   .station-island .reader-dashboard-main .reader-balance-visual { order:-1 }
-  .station-island .reader-overview-actions { flex-wrap:wrap }
-  .station-island .reader-dashboard-main .reader-overview-actions button { font-size:14px; min-height:42px; padding:7px 10px }
-  .station-island .reader-dashboard-main .reader-section-heading { gap:5px }
-  .station-island .reader-section-heading--row { flex-direction:row; flex-wrap:wrap; align-items:center }
-  .station-island .reader-section-heading--row h2 { font-size:18px }
-  .station-island .reader-sidebar-account { gap:6px }
-  .station-island .reader-mobile-nav button { font-size:11px }
-  .station-island .reader-mobile-nav button span { line-height:1 }
+  .station-island .reader-overview-hero { gap:20px }
+  .station-island .reader-section-heading--row { flex-direction:row; flex-wrap:wrap }
 }
-@media(max-width:420px) {
-  .station-island .reader-auth-options { flex-wrap:wrap; gap:6px 12px }
-  .station-island .reader-auth-options button { margin-left:auto }
-  .station-island .reader-center-v2 .reader-auth-options :is(label,button) { font-size:12px; font-weight:600 }
-}
-@media(max-height:720px) and (orientation:portrait) {
-  .station-island .cottage-picture { height:16svh }
-  .station-island .reader-auth-shell:has(#reader-login-fields[hidden]) .cottage-picture { height:66px }
-  .station-island .cottage-welcome p { display:none }
-  .station-island .cottage-shop strong { display:none }
-  .station-island .cottage-picture .is-scene-art { object-position:50% 36% }
-  .station-island .cottage-shop { inset:auto auto 6px 6px }
-  .station-island .reader-auth-card-wrap { padding:10px 14px 16px }
-  .station-island .reader-center-v2 .reader-auth-switch__button { min-height:32px; font-size:13px; padding:2px }
-  .station-island .reader-center-v2 .reader-auth-card, .station-island .reader-auth-fields { gap:6px }
-  .station-island .reader-auth-fields label { gap:3px; font-size:12px }
-  .station-island .reader-panel input:not([type=checkbox]) { height:37px; min-height:37px; padding:4px 9px }
-  .station-island [data-sc-member] #reader-login-submit { min-height:41px; font-size:15px; padding:6px }
-  .station-island .reader-auth-fields .reader-form-note { font-size:11px }
-}
-@media(max-height:540px) and (orientation:landscape) and (min-width:541px) {
-  .station-island .cottage-welcome p { display:none }
-  .station-island .reader-auth-fields { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:10px }
-  .station-island .reader-auth-fields :is(.reader-form-note,.reader-auth-options) { grid-column:1/-1 }
-  .station-island .reader-center-v2 .reader-auth-fields input::placeholder { font-size:13px; font-weight:500 }
-  .station-island .reader-center-v2 .reader-auth-fields label { align-content:end; font-size:12px }
-  .station-island .reader-auth-options { flex-wrap:wrap; gap:4px 10px }
-  .station-island .reader-center-v2 .reader-auth-options :is(label,button) { font-size:11px }
-  .station-island .reader-center-v2 .reader-auth-card { gap:5px }
-}
-
 @media(max-width:520px), (max-height:620px) {
-  .station-island .reader-checkout-dialog__card { padding:16px; gap:10px }
-  .station-island .reader-checkout-dialog__card h2 { font-size:22px }
-  .station-island .reader-checkout-dialog__card>p:not(.reader-v2-kicker) { font-size:13px; line-height:1.4 }
+  .station-island .reader-checkout-dialog__card { gap:12px; padding:18px }
   .station-island .reader-checkout-dialog dl>div { grid-template-columns:minmax(70px,30%) 1fr; gap:8px; padding:8px 0; font-size:14px }
   .station-island .reader-checkout-dialog dd { text-align:right }
   .station-island .reader-checkout-dialog__actions { grid-template-columns:1fr 1.55fr }
-  .station-island [data-sc-member] .reader-checkout-dialog__actions button { min-height:42px; font-size:14px; padding:6px }
-  .station-island .reader-checkout-dialog__card .creem-trust { margin-top:4px }
-}
-@media(max-height:540px) and (min-width:560px) {
-  .station-island .reader-checkout-dialog { width:min(750px,95vw); max-width:none; max-height:calc(100dvh - 16px) }
-  .station-island .reader-checkout-dialog__card { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); align-items:center; gap:8px 18px }
-  .station-island .reader-checkout-dialog__card .reader-v2-kicker { display:none }
-  .station-island .reader-checkout-dialog__card dl { grid-area:1/2/4/3 }
-  .station-island .reader-checkout-dialog__card .reader-form-note { grid-column:1 }
-  .station-island .reader-checkout-dialog__actions { grid-area:4/2 }
-  .station-island .reader-checkout-dialog__card .creem-trust { grid-area:4/1 }
-}
-
-.station-island .reader-dashboard-sidebar .reader-sidebar-balance { padding:12px 0; gap:5px }
-.station-island .reader-dashboard-sidebar .reader-sidebar-balance p { margin:0 }
-.station-island .reader-dashboard-sidebar .reader-sidebar-account { margin-top:0 }
-.station-island .reader-dashboard-main [data-reader-view-panel="vip"] { margin-top:0 }
-.station-island .reader-dashboard-main .reader-overview-section .reader-section-heading { align-items:center }
-.station-island .reader-dashboard-main .reader-overview-section .reader-empty-line { margin:0; padding:6px 0; font-size:14px }
-@media(max-width:720px) and (orientation:portrait) {
-  .station-island .reader-auth-shell:has(#reader-login-fields[hidden]) .cottage-welcome>p { display:none }
-  .station-island .reader-auth-shell:has(#reader-login-fields[hidden]) .cottage-picture { height:13svh }
-  .station-island .reader-auth-shell:has(#reader-login-fields[hidden]) .cottage-shop strong { display:none }
-  .station-island .reader-auth-shell:has(#reader-login-fields[hidden]) .cottage-picture img { object-position:50% 36% }
-}
-@media(max-width:360px) {
-  .station-island .reader-mobile-nav button { font-size:10px }
-  .station-island .reader-mobile-nav { gap:0; padding:3px }
 }
