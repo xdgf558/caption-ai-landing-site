@@ -34,6 +34,8 @@ for (const [path, locale, width, height] of [['zh-hant', 'zh-Hant', 390, 844], [
     await page.locator('#shop-pages button').last().click();
     await expect(page.locator('#station-points-packs')).toContainText('125 Station Points');
     await expect(page.locator('.station-points-price')).toContainText('12');
+    // The price must stay readable on the dark panel.
+    await expect(page.locator('.station-points-price')).toHaveCSS('color', 'rgb(245, 245, 243)');
     await page.locator('#station-points-purchase').click();
     await expect(page.locator('.member-intro')).toBeVisible();
     await page.locator('[data-auth-mode="register"]').click();

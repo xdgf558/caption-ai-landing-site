@@ -194,6 +194,10 @@
 .station-island .reader-shelf-block+.reader-shelf-block { margin-top:36px }
 .station-island .reader-sidebar-account button { display:inline-flex; align-items:center; gap:6px }
 .station-island .reader-sidebar-balance strong { color:var(--text) }
+.station-island #reader-overview-totp-badge { background:var(--surface-2); color:var(--text) }
+.station-island #reader-overview-totp-badge[data-state=active] { background:#1d3a29; color:var(--good) }
+.station-island .reader-activity-row__mark { background:#17351f; color:var(--good) }
+.station-island .reader-activity-row:is([data-tone=spend],[data-tone=refund]) .reader-activity-row__mark { background:var(--surface-3); color:var(--text) }
 .station-island .reader-dashboard-main .reader-overview-section { margin-top:36px }
 .station-island .reader-dashboard-main [data-reader-view-panel="vip"] { margin-top:0 }
 .station-island .reader-dashboard-main .reader-section-heading { align-items:center; margin-bottom:14px; padding-bottom:12px; border-color:var(--line) }
