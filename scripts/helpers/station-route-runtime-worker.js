@@ -9,6 +9,7 @@ export default {
       if (mode === 'member-only') local.STATION_MEMBER_PAGES_ENABLED = 'true';
     }
     if (migrationFlags.includes(mode)) local[mode] = 'false';
+    if (mode === 'missing-music-bucket') delete local.MUSIC_BUCKET;
     if (mode === 'missing-music-db') local.MUSIC_DB = env.EMPTY_DB;
     if (mode === 'missing-reader-db') local.WAITLIST_DB = env.EMPTY_DB;
     if (mode === 'missing-assets') local.ASSETS = null;

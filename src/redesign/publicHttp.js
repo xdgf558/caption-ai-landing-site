@@ -7,6 +7,7 @@ import { checkedContentRuntime, contentFailure, requestDeadline, contentTrack, c
 import { contentBase, uuid, slug, positive, millis, metadata, strictJson, requestInput, cursorFor } from './publicValidation.js';
 import { promotion, projectTrack, projectClip, projectGame, publicHome } from './publicContent.js';
 import { previewIdentity, resourceReady, streamContentAsset } from './publicResources.js';
+import { musicWebRetired } from './routeMigrationPaths.js';
 import { musicCursorFor } from './musicCursor.js';
 import { musicDisplayCover } from '../music/coverDisplay.js';
 
@@ -150,7 +151,8 @@ export async function handleStationContent(request, env, { clock = Date.now, tim
   if (env?.STATION_CONTENT_PUBLIC_ENABLED !== true && env?.STATION_CONTENT_PUBLIC_ENABLED !== 'true') return error(request, 'CONTENT_DISABLED', 503, context);
   try {
     if (!positive(deadlineMs) || deadlineMs > 10000 || !positive(timeoutMs) || timeoutMs > 5000) throw contentFailure();
-    const run = requestDeadline(deadlineMs), runtime = await run(() => checkedContentRuntime(env));
+    const gameMetadataOnly = musicWebRetired(env) && ['games', 'game'].includes(currentRoute.kind);
+    const run = requestDeadline(deadlineMs), runtime = await run(() => checkedContentRuntime(env, { gameMetadataOnly }));
     const now = clock();
     if (!millis(now)) throw contentFailure();
     const country = /^[A-Z]{2}$/.test(request.cf?.country || '') ? request.cf.country : null;
