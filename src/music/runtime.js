@@ -10,10 +10,15 @@ export function musicRuntimeFlags(env = {}) {
 }
 
 // Internal binding checks, not authorization or proof that an R2 bucket is private.
+export function musicDatabase(env = {}) {
+  const db = env?.MUSIC_DB;
+  if (!db || db === env?.WAITLIST_DB || typeof db.withSession !== 'function') throw publicationError('MUSIC_NOT_CONFIGURED', 503);
+  return db;
+}
+
 export function musicRuntime(env = {}) {
-  const db = env?.MUSIC_DB, bucket = env?.MUSIC_BUCKET;
-  if (!db || db === env?.WAITLIST_DB || typeof db.withSession !== 'function' ||
-    !bucket || typeof bucket.get !== 'function') throw publicationError('MUSIC_NOT_CONFIGURED', 503);
+  const db = musicDatabase(env), bucket = env?.MUSIC_BUCKET;
+  if (!bucket || typeof bucket.get !== 'function') throw publicationError('MUSIC_NOT_CONFIGURED', 503);
   return { db, bucket, flags: musicRuntimeFlags(env) };
 }
 

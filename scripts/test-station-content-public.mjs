@@ -423,6 +423,31 @@ test('game detail preserves the real runtime directory; unregistered stored laun
   assert.equal((await body(f, '/games/cat-life-game')).game.launchPath, null);
 });
 
+test('retired music storage cannot take down the public game catalog or expose a stale screenshot', async () => {
+  const f = await fixture(), { game } = f.content;
+  const detail = '/games/cat-life-game';
+  const asset = '/assets/' + game.screenshot;
+  assert.equal((await body(f, detail)).game.screenshots[0].id, game.screenshot);
+  let reads = 0;
+  f.env.MUSIC_BUCKET.head = async () => { reads++; throw new Error('R2 bucket not found'); };
+  f.env.STATION_MUSIC_PAGES_ENABLED = 'retired';
+  for (const locale of ['zh-Hant', 'en']) {
+    const list = await body(f, '/games?locale=' + locale);
+    const item = (await body(f, detail + '?locale=' + locale)).game;
+    assert.equal(item.slug, game.slug);
+    assert.deepEqual(item.screenshots, []);
+    assert.deepEqual(list.items, [item]);
+  }
+  assert.equal(reads, 0);
+  await denied(await call(f, asset), 503, 'CONTENT_MEDIA_UNAVAILABLE');
+  delete f.env.MUSIC_BUCKET;
+  assert.equal((await body(f, detail)).game.slug, game.slug);
+  await denied(await call(f, asset), 503, 'CONTENT_NOT_CONFIGURED');
+  await denied(await call(f, '/tracks'), 503, 'CONTENT_NOT_CONFIGURED');
+  f.env.MUSIC_DB = f.env.WAITLIST_DB;
+  await denied(await call(f, '/games'), 503, 'CONTENT_NOT_CONFIGURED');
+});
+
 test('asset IDs colliding across music/media domains are omitted rather than resolved by arrival order', async () => {
   const f = await fixture(), { game, tracks } = f.content, cover = tracks[1].cover;
   await mediaFixture(f.music.db, f.r2.bucket, game.id, 'game_screenshot', cover);

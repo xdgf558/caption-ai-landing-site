@@ -151,7 +151,7 @@ export async function projectGame(runtime, row, options) {
   const meta = metadata(row.metadata_json, locale), assets = assetRows(row.assets_json, 10);
   let ids, devices;
   try {
-    ids = idList(row.screenshot_ids_json, 10);
+    ids = runtime.bucket ? idList(row.screenshot_ids_json, 10) : [];
     devices = strictJson(row.supported_devices_json, 2048);
     if (!Array.isArray(devices) || devices.length > 10 || new Set(devices).size !== devices.length ||
       devices.some(device => typeof device !== 'string' || !device.trim() || device.length > 80 || /[\u0000-\u001f\u007f]/.test(device))) return null;

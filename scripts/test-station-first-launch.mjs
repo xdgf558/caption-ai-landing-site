@@ -292,7 +292,7 @@ test('retired music pages leave games, members and search online without music d
   });
   t.after(() => instance.close());
   const request = (path, method = 'GET') => instance.mf.dispatchFetch('https://wwwstationcat.org' + path, {
-    method, redirect: 'manual', headers: { 'CF-Connecting-IP': '192.0.2.9' },
+    method, redirect: 'manual', headers: { 'CF-Connecting-IP': '192.0.2.9', 'x-sc-fixture-mode': 'missing-music-bucket' },
   });
   for (const path of ['/music/', '/music?track=old', '/en/music/iphone/', '/zh-hant/music/tracks/song/',
     '/%6dusic/tracks/song/', '/music/share/track/song/', '/music/share/track/song/card.png', '/sitemaps/tracks-1.xml?at=1']) {
@@ -306,10 +306,21 @@ test('retired music pages leave games, members and search online without music d
   }
   const index = await (await request('/sitemap.xml')).text();
   assert.doesNotMatch(index, /tracks-/);
-  assert.match(index, /games-1/);
+  const shard = index.match(/<loc>https:\/\/wwwstationcat\.org(\/sitemaps\/games-1\.xml[^<]*)<\/loc>/)?.[1];
+  assert.ok(shard);
+  const games = await (await request(shard.replaceAll('&amp;', '&'))).text();
   const base = await (await request('/sitemaps/base.xml')).text();
   assert.doesNotMatch(base, /\/music\//);
   for (const prefix of ['', '/en']) {
+    for (const suffix of ['', 'cat-life-game/', 'cat-life-game/mac/']) {
+      const path = prefix + '/games/' + suffix;
+      if (suffix) assert.ok(games.includes('<loc>https://wwwstationcat.org' + path + '</loc>'), path);
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      const page = await response.text();
+      assert.ok(page.includes('cat-life-game'), path);
+      assert.doesNotMatch(page, /CONTENT_MEDIA_UNAVAILABLE/);
+    }
     assert.ok(base.includes(prefix + '/games/boba-tycoon/'));
     const soloGames = [
       { slug: 'ashfall-outpost', id: 'js4bht', title: prefix ? 'Ashfall Outpost' : '餘燼哨站', screen: 'night-watch' },

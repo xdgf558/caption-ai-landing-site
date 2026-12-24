@@ -55,7 +55,7 @@ export async function handleStationSearch(request, env, { clock = Date.now, dead
   if ([...url.searchParams.keys()].some(key => !['at','from','until'].includes(key)) || ['at','from','until'].some(key => url.searchParams.getAll(key).length > 1)) throw Object.assign(new Error(), { status: 400 });
   const now = clock(), raw = url.searchParams.get('at'), at = raw === null ? now : Number(raw);
   if ((raw !== null && !/^\d{1,16}$/.test(raw)) || !Number.isSafeInteger(at) || at < 0 || at > now) throw Object.assign(new Error(), { status: 400 });
-  const run = requestDeadline(deadlineMs), runtime = await run(() => checkedContentRuntime(env));
+  const run = requestDeadline(deadlineMs), runtime = await run(() => checkedContentRuntime(env, { gameMetadataOnly: !includeTracks }));
   const limited = await run(() => checkMusicRateLimit(request, env, 'catalog', { clock, timeoutMs: 1500 }));
   if (limited) throw Object.assign(new Error('CATALOG_ADMISSION_FAILED'), { status: limited.status });
   if (url.pathname === '/sitemap.xml') {

@@ -1,4 +1,4 @@
-import { checkMusicDatabase, musicRuntime } from '../music/runtime.js';
+import { checkMusicDatabase, musicDatabase, musicRuntime } from '../music/runtime.js';
 import { stationHomeConfig } from '../data/station-home.js';
 
 export const contentFailure = (code = 'CONTENT_DATABASE_UNAVAILABLE', status = 503) => Object.assign(new Error(code), { code, status });
@@ -31,11 +31,13 @@ const schemaColumns = Object.freeze({
   music_collections: 'id,slug,original_locale,title_json,description_json,status,version,collection_type,updated_at',
   music_collection_tracks: 'collection_id,track_id,position'
 });
-export async function checkedContentRuntime(env) {
+export async function checkedContentRuntime(env, { gameMetadataOnly = false } = {}) {
   let runtime;
-  try { runtime = musicRuntime(env); }
+  // Game pages use bundled artwork after music retirement. Keep the same D1
+  // isolation and schema checks without asking R2 for legacy screenshots.
+  try { runtime = gameMetadataOnly ? { db: musicDatabase(env), bucket: null } : musicRuntime(env); }
   catch { throw contentFailure('CONTENT_NOT_CONFIGURED'); }
-  if (typeof runtime.bucket.head !== 'function') throw contentFailure('CONTENT_NOT_CONFIGURED');
+  if (!gameMetadataOnly && typeof runtime.bucket.head !== 'function') throw contentFailure('CONTENT_NOT_CONFIGURED');
   let session;
   try {
     session = runtime.db.withSession('first-primary');
