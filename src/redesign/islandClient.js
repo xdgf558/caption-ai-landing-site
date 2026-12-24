@@ -92,6 +92,8 @@ export function mountIsland(root) {
   if (input) {
     const select = library.querySelector('select');
     const cards = [...library.querySelectorAll('[data-game-slug]')];
+    const genres = [...library.querySelectorAll('[data-genre]')];
+    let genre = genres.find(button => button.dataset.genre === initial.get('genre'))?.dataset.genre || 'all';
     const pager = library.querySelector('.is-pager');
     const prev = pager.querySelector('[data-prev]'), next = pager.querySelector('[data-next]');
     const empty = library.querySelector('.is-empty');
@@ -103,9 +105,17 @@ export function mountIsland(root) {
     let perPage = pageSize();
     const draw = () => {
       const keywords = input.value.toLowerCase().trim().split(/\s+/);
-      const matches = cards.filter(card =>
+      const filtered = cards.filter(card =>
         (!select.value || card.dataset.platforms.split(' ').includes(select.value)) &&
         keywords.every(word => card.dataset.keywords.toLowerCase().includes(word)));
+      const matches = filtered.filter(card => genre === 'all' || card.dataset.gameGenre === genre);
+      library.classList.toggle('is-pair', genre !== 'all' && matches.length === 2);
+      for (const button of genres) {
+        const id = button.dataset.genre;
+        button.setAttribute('aria-pressed', String(id === genre));
+        button.querySelector('[data-count]').textContent = String(id === 'all' ? filtered.length :
+          filtered.filter(card => card.dataset.gameGenre === id).length);
+      }
       const total = Math.ceil(matches.length / perPage);
       page = Math.max(0, Math.min(page, total - 1));
       const visible = matches.slice(page * perPage, (page + 1) * perPage);
@@ -117,14 +127,20 @@ export function mountIsland(root) {
       prev.disabled = page === 0;
       next.disabled = page + 1 >= total;
       pager.querySelector('output').textContent = (page + 1) + ' / ' + total;
-      remember({ page: page ? page + 1 : '', q: input.value, platform: select.value });
+      remember({ page: page ? page + 1 : '', q: input.value, platform: select.value, genre: genre === 'all' ? '' : genre });
     };
+    for (const button of genres) listen(button, 'click', () => {
+      genre = button.dataset.genre;
+      page = 0;
+      draw();
+    });
     listen(input, 'input', () => { page = 0; draw(); });
     listen(select, 'change', () => { page = 0; draw(); });
     listen(prev, 'click', () => { page--; draw(); });
     listen(next, 'click', () => { page++; draw(); });
     listen(library.querySelector('[data-clear]'), 'click', () => {
       page = 0;
+      genre = 'all';
       input.value = select.value = '';
       draw();
       input.focus();
