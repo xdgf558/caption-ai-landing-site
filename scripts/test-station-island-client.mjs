@@ -36,15 +36,49 @@ function library(t, hash) {
   const input = element(), select = element(), next = element(), output = element();
   const pager = element({ '[data-prev]': element(), '[data-next]': next, output });
   const cards = ['Cat', 'Miner', 'Trail', 'Angler'].map(name => Object.assign(element(), {
-    dataset: { keywords: name, platforms: 'web' },
+    dataset: { keywords: name, platforms: 'web', gameGenre: ['Cat', 'Angler'].includes(name) ? 'casual' : 'action' },
   }));
-  const shelf = element({ input, select, '[data-game-slug]': cards, '.is-pager': pager, '.is-empty': element() });
+  const genres = ['all', 'casual', 'action'].map(genre => Object.assign(element({ '[data-count]': element() }), {
+    dataset: { genre }, setAttribute(key, value) { this[key] = value; },
+  }));
+  const clear = element();
+  input.focus = () => {};
+  const shelf = element({ input, select, '[data-game-slug]': cards, '.is-pager': pager, '.is-empty': element(),
+    '[data-genre]': genres, '[data-clear]': clear });
   let size = 2;
   const ui = mount(t, '/games/?cursor=abc' + hash, element({ '[data-library]': shelf }), {
     getComputedStyle: () => ({ getPropertyValue: () => String(size) }),
   });
-  return { ...ui, input, select, next, output, resize(n) { size = n; ui.window.dispatchEvent(new Event('resize')); } };
+  return { ...ui, input, select, next, output, cards, genres, clear, resize(n) { size = n; ui.window.dispatchEvent(new Event('resize')); } };
 }
+
+test('genre combines with search and platform, resets pagination and survives a language change', t => {
+  const ui = library(t, '#page=2&genre=unknown');
+  const visible = () => ui.cards.filter(card => !card.hidden).map(card => card.dataset.keywords);
+  assert.equal(ui.location.hash, '#page=2');
+  ui.genres[2].dispatchEvent(new Event('click'));
+  assert.deepEqual(visible(), ['Miner', 'Trail']);
+  assert.equal(ui.genres[2]['aria-pressed'], 'true');
+  assert.equal(ui.alternate.hash, '#genre=action');
+  ui.input.value = 'Miner';
+  ui.input.dispatchEvent(new Event('input'));
+  ui.select.value = 'web';
+  ui.select.dispatchEvent(new Event('change'));
+  assert.deepEqual(visible(), ['Miner']);
+  assert.equal(ui.alternate.hash, '#q=Miner&platform=web&genre=action');
+  assert.equal(ui.genres[1].querySelector('[data-count]').textContent, '0');
+  ui.genres[1].dispatchEvent(new Event('click'));
+  assert.deepEqual(visible(), []);
+  ui.clear.dispatchEvent(new Event('click'));
+  assert.equal(ui.location.hash, '');
+  assert.equal(ui.genres[0]['aria-pressed'], 'true');
+  assert.deepEqual(visible(), ['Cat', 'Miner']);
+});
+test('a shared genre link goes directly to the selected games', t => {
+  const ui = library(t, '#genre=casual&unknown=1');
+  assert.equal(ui.location.hash, '#genre=casual');
+  assert.deepEqual(ui.cards.map(card => card.hidden), [false, true, true, false]);
+});
 
 test('ordinary fragments survive initial draw and repeated resizing, then yield to clean library state', t => {
   const ui = library(t, '#station-main');

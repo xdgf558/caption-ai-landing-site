@@ -7,7 +7,7 @@ export const categories = ['single-player', 'online'];
 export const islandCopy = {
   'zh-Hant': {
     home: 'Station Cat 獨立遊戲', choose: '一個人做的遊戲，全部在這裡。', pick: '選擇遊戲', detail: '遊戲詳情',
-    catalog: '遊戲圖鑑', 'single-player': '單機遊戲', online: '網路遊戲',
+    genres: '遊戲類型', catalog: '遊戲圖鑑', 'single-player': '單機遊戲', online: '網路遊戲',
     search: '搜尋遊戲', platforms: '所有平台', play: '立即遊玩', try: '立即試玩', store: '前往 TapTap', select: '選擇平台',
     prev: '上一頁', next: '下一頁', reset: '清除篩選', empty: '找不到符合條件的遊戲', more: '查看更多遊戲',
     onlineTitle: '目前還沒有網路遊戲。', onlineNote: '單機遊戲都已經可以玩了，先挑一款吧。', browseSolo: '看看單機遊戲',
@@ -16,8 +16,8 @@ export const islandCopy = {
   },
   en: {
     home: 'Station Cat Games', choose: 'Every game by one independent developer.', pick: 'Choose a game', detail: 'Game details',
-    catalog: 'Game Library', 'single-player': 'Single-player', online: 'Online games',
-    search: 'Search games', platforms: 'Platforms', play: 'Play now', try: 'Try now', store: 'View on TapTap', select: 'Choose platform',
+    genres: 'Game genres', catalog: 'Game Library', 'single-player': 'Single-player', online: 'Online games',
+    search: 'Search games', searchHint: 'Search', platforms: 'Platforms', play: 'Play now', try: 'Try now', store: 'View on TapTap', select: 'Choose platform',
     prev: 'Previous page', next: 'Next page', reset: 'Clear filters', empty: 'No matching games', more: 'See more games',
     onlineTitle: 'No online games yet.', onlineNote: 'All the single-player games are ready to play.', browseSolo: 'See single-player games',
     noGames: 'No games in this category yet', noPageMatches: 'No matching games on this page', all: 'All games', web: 'Web', wechat: 'WeChat',
@@ -25,33 +25,46 @@ export const islandCopy = {
   },
 };
 
+// A broad genre groups related games. Each card keeps its more specific gameplay label.
+const genres = {
+  all: { 'zh-Hant': '全部', en: 'All', path: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z' },
+  casual: { 'zh-Hant': '休閒益智', en: 'Casual & Puzzle', compact: 'Casual',
+    path: 'M4 5h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v4h-5a3 3 0 1 0-6 0H4v-5a3 3 0 1 0 0-6z' },
+  simulation: { 'zh-Hant': '經營養成', en: 'Simulation',
+    path: 'M12 21v-6C12 8 16 4 22 4c0 6-3 10-10 10ZM12 17C6 17 2 14 2 8c6 0 10 3 10 9ZM6 21h12' },
+  action: { 'zh-Hant': '動作戰鬥', en: 'Action',
+    path: 'M8 13 18 3h3v3L11 16M5 12l7 7M3 21l5-5M3 19l2 2M9 10 3 4V3h3l5 5M15 14l6 6M17 19l2-2M14 18l4-4' },
+  survival: { 'zh-Hant': '生存探索', en: 'Survival & Exploration', compact: 'Survival',
+    path: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16 8l-2.5 5.5L8 16l2.5-5.5z' },
+};
+
 // Keys are the published game slugs. Distribution and availability come from the existing catalog.
 // `tile` is the game's shape in the home page grid, picked to suit its artwork (see site.css).
 // `keyArt` marks games whose promotional art is larger than the cover used in lists.
 const places = {
-  'reed-hat-angler': { art: 'angler', tile: 'large', keyArt: true, action: 'play', alias: '苇帽渔铺',
+  'reed-hat-angler': { art: 'angler', genre: 'casual', tile: 'large', keyArt: true, action: 'play', alias: '苇帽渔铺',
     zh: ['葦帽漁鋪', '休閒釣魚', '陪小橘走遍三座湖，釣齊十二種珍魚。', 'TapTap Play · 瀏覽器即玩'],
     en: ['Reed Hat Angler', 'Fishing', 'Reel in twelve rare fish across three lakes.', 'TapTap Play · Browser'] },
-  'affix-outbreak-greed': { art: 'affix', tile: 'tall', action: 'play', alias: '词条失控：贪婪试炼 3D 肉鸽 roguelike roguelite',
+  'affix-outbreak-greed': { art: 'affix', genre: 'action', tile: 'tall', action: 'play', alias: '词条失控：贪婪试炼 3D 肉鸽 roguelike roguelite',
     short: { 'zh-Hant': '詞條失控', en: 'Affix Outbreak' },
     zh: ['詞條失控：貪婪試煉', '動作肉鴿', '打倒寶箱王，帶走金幣還是再闖一層？', 'TapTap Play · 瀏覽器即玩'],
     en: ['Affix Outbreak: Greed', 'Action roguelite', 'Beat the Mimic King. Cash out or go deeper?', 'TapTap Play · Browser'] },
-  'ashfall-outpost': { art: 'ashfall', tile: 'tall', action: 'play', alias: '余烬哨站 末日生存 17 號營地 survival',
+  'ashfall-outpost': { art: 'ashfall', genre: 'survival', tile: 'tall', action: 'play', alias: '余烬哨站 末日生存 17 號營地 survival',
     zh: ['餘燼哨站', '末日生存', '守住 17 號營地，找回電池修好求救電台。', 'TapTap Play · 瀏覽器即玩'],
     en: ['Ashfall Outpost', 'Survival', 'Defend Outpost 17 and repair the SOS radio.', 'TapTap Play · Browser'] },
-  'boba-tycoon': { art: 'boba', tile: 'wide', action: 'try', alias: '打工首富记 奶茶店',
+  'boba-tycoon': { art: 'boba', genre: 'simulation', tile: 'wide', action: 'try', alias: '打工首富记 奶茶店',
     zh: ['打工首富記', '放置經營', '從奶茶店起家，蓋出你的商業大樓。', 'TapTap · 試玩版'],
     en: ['Boba Tycoon', 'Idle tycoon', 'Grow a tea shop into a business empire.', 'TapTap · Demo'] },
-  'starfall-miner': { art: 'miner', tile: 'wide', keyArt: true, action: 'try', alias: '星陨矿主',
+  'starfall-miner': { art: 'miner', genre: 'survival', tile: 'wide', keyArt: true, action: 'try', alias: '星陨矿主',
     zh: ['星隕礦主', '採礦冒險', '五分鐘下礦，帶著稀有礦石安全撤離。', 'CrazyGames · 微信小遊戲'],
     en: ['Starfall Miner', 'Mining', 'Mine rare crystals and escape in five minutes.', 'CrazyGames · WeChat'] },
-  'cat-life-game': { art: 'cat', tile: 'large', keyArt: true, action: 'select', alias: '养猫日记本',
+  'cat-life-game': { art: 'cat', genre: 'simulation', tile: 'large', keyArt: true, action: 'select', alias: '养猫日记本',
     zh: ['養貓日記本', '模擬養成', '和小橘、雪球一起佈置新家，出門逛逛貓町。', 'iOS · Mac · 微信小遊戲'],
     en: ['Cat Diary', 'Simulation', 'Make a home for Marmalade and Snowball.', 'iOS · Mac · WeChat'] },
-  'antique-coin-match': { art: 'coin', tile: 'split', action: 'store', alias: '古泉翻翻乐',
+  'antique-coin-match': { art: 'coin', genre: 'casual', tile: 'split', action: 'store', alias: '古泉翻翻乐',
     zh: ['古泉翻翻樂', '益智消除', '在夜市翻找古錢，辨別真偽，收集二十八枚古泉。', 'TapTap · 36 道關卡'],
     en: ['Antique Coin Match', 'Puzzle', 'Spot fakes and collect 28 coins at the night market.', 'TapTap · 36 levels'] },
-  'starfall-trail': { art: 'tank', tile: 'split', action: 'store', alias: '铁履逐星',
+  'starfall-trail': { art: 'tank', genre: 'action', tile: 'split', action: 'store', alias: '铁履逐星',
     zh: ['鐵履逐星', '坦克冒險', '駕駛三款戰車，穿越六大戰役，守住星隕要塞。', 'TapTap · 36 道關卡'],
     en: ['Starfall Trail', 'Tank action', 'Take three tanks through six campaigns.', 'TapTap · 36 missions'] },
 };
@@ -158,6 +171,22 @@ function platformLink(game, platform, copy) {
   return `<a href="${e(href)}" data-platform="${e(platform)}" ${channel.href ? 'target="_blank" rel="noopener noreferrer"' : ''}>${e(label)}</a>`;
 }
 
+function genreFilters(games, locale) {
+  const groups = Object.keys(genres).filter(id => id === 'all' || games.some(game => game.place?.genre === id));
+  if (groups.length < 3) return ''; // No choice beyond “All” and a single genre.
+  return `<div class="is-genres" role="group" aria-label="${islandCopy[locale].genres}">
+    ${groups.map(id => {
+      const group = genres[id], name = group[locale];
+      const short = locale === 'en' && group.compact;
+      return `<button type="button" data-genre="${id}" aria-pressed="${id === 'all'}">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="${group.path}"/></svg>
+        <span>${short ? `${short}<span class="is-genre-extra">${name.slice(short.length)}</span>` : name}</span>
+        <span data-count></span>
+      </button>`;
+    }).join('')}
+  </div>`;
+}
+
 export function renderLibrary(model) {
   const c = islandCopy[model.locale], list = stationHref(model.locale, 'games');
   const games = model.items.map(g => g.platforms ? g : islandGame(g, model.locale));
@@ -170,18 +199,21 @@ export function renderLibrary(model) {
     <header class="is-tools">
       <h1>${heading}</h1>
       ${games.length ? `<div class="is-filters">
-        <label>${icon('search')}<input type="search" aria-label="${c.search}" placeholder="${c.search}" maxlength="80"></label>
+        <label>${icon('search')}<input type="search" aria-label="${c.search}" placeholder="${c.searchHint || c.search}" maxlength="80"></label>
         <label>${icon('desktop')}<select aria-label="${c.platforms}"><option value="">${c.platforms}</option>${platforms.map(p => `<option value="${e(p)}">${e(platformLabel(p, c))}</option>`).join('')}</select>${icon('down')}</label>
       </div>` : ''}
     </header>
+    ${genreFilters(games, model.locale)}
     <div class="is-shelf" aria-live="polite">
       ${games.map((g, i) => {
-        const aliases = [g.name,g.title,g.genre,g.place?.alias,g.place?.zh[0],g.place?.en[0],g.slug].join(' ');
+        const genre = g.place?.genre, group = genres[genre];
+        const aliases = [g.name,g.title,g.genre,group?.['zh-Hant'],group?.en,g.place?.alias,g.place?.zh[0],g.place?.en[0],g.slug].join(' ');
         const line = g.platforms.map(p => platformLink(g, p, c)).join(' / ');
-        return `<article class="is-card" data-game-slug="${e(g.slug)}" data-keywords="${e(aliases)}" data-platforms="${e(g.platforms.join(' '))}">
+        return `<article class="is-card" data-game-slug="${e(g.slug)}" data-game-genre="${genre || ''}" data-keywords="${e(aliases)}" data-platforms="${e(g.platforms.join(' '))}">
           ${thumb(g, i >= 4)}
           <div><h2><a href="${e(g.href)}" aria-label="${e(g.name + ' · ' + c.detail)}">${e(g.name)}</a></h2>
             <p>${[e(g.genre),line].filter(Boolean).join(' · ') || e(g.summary)}</p>
+            ${g.teaser ? `<p class="is-teaser">${e(g.teaser)}</p>` : ''}
           </div>
         </article>`;
       }).join('')}

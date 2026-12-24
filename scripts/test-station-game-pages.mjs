@@ -5,6 +5,26 @@ import { GAME_RELEASES } from '../src/redesign/gamePlatforms.js';
 import { renderGamePage } from '../src/redesign/gameRender.js';
 import { islandItems } from '../src/redesign/island.js';
 const locales = [['', 'zh-Hant'], ['/en', 'en']];
+test('game genres group the same titles in both languages and leave an empty category unfiltered', () => {
+  const expected = {
+    casual: ['reed-hat-angler', 'antique-coin-match'],
+    simulation: ['boba-tycoon', 'cat-life-game'],
+    action: ['affix-outbreak-greed', 'starfall-trail'],
+    survival: ['ashfall-outpost', 'starfall-miner'],
+  };
+  for (const [prefix,locale] of locales) {
+    const items = Object.values(expected).flat().map(slug => ({ slug, href: `${prefix}/games/${slug}/` }));
+    const html = renderGamePage({ mode: 'catalog', locale, items });
+    assert.ok(html.includes(locale === 'en' ? 'Game genres' : '遊戲類型'));
+    assert.equal((html.match(/data-genre=/g) || []).length, 5);
+    for (const [genre, slugs] of Object.entries(expected)) {
+      assert.ok(html.includes(`data-genre="${genre}"`));
+      for (const slug of slugs) assert.ok(html.includes(`data-game-slug="${slug}" data-game-genre="${genre}"`));
+    }
+    assert.doesNotMatch(renderGamePage({ mode: 'catalog', locale, items: [], category: 'online', emptyCategory: true }), /data-genre=/);
+  }
+});
+
 test('category listing skips source batches with no matches and retains the next unscanned cursor', async () => {
   const route = stationGameRoute('/en/games/online/');
   const seen = [];
