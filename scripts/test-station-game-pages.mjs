@@ -8,7 +8,7 @@ const locales = [['', 'zh-Hant'], ['/en', 'en']];
 test('game genres group the same titles in both languages and leave an empty category unfiltered', () => {
   const expected = {
     casual: ['reed-hat-angler', 'antique-coin-match'],
-    simulation: ['boba-tycoon', 'cat-life-game'],
+    simulation: ['heaven-s-thunderforge', 'boba-tycoon', 'cat-life-game'],
     action: ['affix-outbreak-greed', 'starfall-trail'],
     survival: ['ashfall-outpost', 'starfall-miner'],
   };

@@ -147,17 +147,19 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('home replaces promotions with eight published game destinations in both locales', async () => {
+test('home replaces promotions with nine published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /data-showcase/);
-    assert.equal((html.match(/data-pin=/g) || []).length, 8);
+    assert.equal((html.match(/data-pin=/g) || []).length, 9);
+    assert.ok(html.includes('data-pin="heaven-s-thunderforge"'));
+    assert.ok(html.includes('href="https://play.taptap.com/g/n58vqu-heaven-s-thunderforge"'));
     assert.ok(html.includes('data-pin="affix-outbreak-greed"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/fsdgkg-affix-outbreak-greed"'));
     assert.ok(html.includes('data-pin="ashfall-outpost"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
-    assert.equal((html.match(/class="tile"/g) || []).length, 8);
+    assert.equal((html.match(/class="tile"/g) || []).length, 9);
     assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
     assert.ok(html.includes('href="' + prefix + '/games/"'));
     assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
@@ -213,7 +215,7 @@ test('actual pruned Assets and game-only local publications produce both languag
 
 test('both languages serve downloadable QR cards and X intents pointing at each canonical game', async () => {
   for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) {
-    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost','affix-outbreak-greed']) {
+    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost','affix-outbreak-greed','heaven-s-thunderforge']) {
       const path = prefix + '/games/' + slug + '/';
       const card = '/images/games/island/share/' + locale + '/' + slug.replace('/', '-') + '.jpg';
       const detail = await get(path);
@@ -324,6 +326,7 @@ test('retired music pages leave games, members and search online without music d
     assert.ok(base.includes(prefix + '/games/boba-tycoon/'));
     const soloGames = [
       { slug: 'ashfall-outpost', id: 'js4bht', title: prefix ? 'Ashfall Outpost' : '餘燼哨站', screen: 'night-watch' },
+      { slug: 'heaven-s-thunderforge', id: 'n58vqu', title: prefix ? 'Thunderforge' : '天劫煉器宗', screen: 'forge' },
       { slug: 'affix-outbreak-greed', id: 'fsdgkg', title: prefix ? 'Affix Outbreak: Greed' : '詞條失控：貪婪試煉', screen: 'arena' },
     ];
     for (const { slug, id, title, screen } of soloGames) {

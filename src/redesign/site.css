@@ -90,7 +90,7 @@ html:has(body.station-island,body.site-page) { background:#0b0b0d; scroll-paddin
 .hero small a { color:var(--link) }
 .hero .is-btn { min-height:52px; padding-inline:26px }
 
-.picker { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:var(--gap); margin-top:var(--gap) }
+.picker { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:var(--gap); margin-top:var(--gap) }
 .picker a { min-width:0; color:var(--muted); font-size:14px; font-weight:600; text-decoration:none; text-align:center }
 .picker img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:14px; opacity:.62; transition:opacity .2s,box-shadow .2s }
 .picker span { display:block; padding-top:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -328,7 +328,7 @@ html:has(body.station-island,body.site-page) { background:#0b0b0d; scroll-paddin
 }
 @media (min-width:1021px) and (min-height:690px) {
   .library { --page-size:8; width:min(94%,clamp(900px,120dvh,1040px)) }
-  .is-card>img { max-height:min(224px,50dvh - 198px) }
+  .is-card>img { max-height:min(224px,50dvh - 209px) }
 }
 @media (min-width:641px) and (max-width:1020px) {
   .library { --page-size:3; max-width:768px }
