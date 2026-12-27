@@ -215,6 +215,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
+      thunderforgeTapTapPlay: {
+        title: 'TapTap Play 即開即玩', intro: '第一錘落下，看看這爐仙材能煉出什麼。',
+        cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，在手機上開爐煉器。',
+      },
       affixTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '進入競技場，試試第一件失控裝備。',
         cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，從第一層開始挑戰。',
@@ -305,6 +309,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
+      thunderforgeTapTapPlay: {
+        title: 'TapTap Play', intro: 'Take your first swing and see what comes out of the forge.',
+        cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to forge on your phone.',
+      },
       affixTapTapPlay: {
         title: 'TapTap Play', intro: 'Step into the arena and try your first volatile affix.',
         cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to start on the first floor.',
@@ -346,6 +354,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: '控線手感', title: '等浮漂沉下去', text: '按住收線。魚突然往外衝時，趕在張力進入紅區前鬆手，等牠慢下來再收。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
     anglerBook: { chip: '十二魚鑑', title: '十二種魚圖鑑與裝扮', text: '集齊銀鱗鯽、日冠錦鯉、赤霞龍魚到極光鱘等 12 種珍魚，刷新重量紀錄並收集多款小貓穿戴。' },
+    forgeHammer: { title: '一份仙材，開一爐', text: '買入仙材，第一錘會消耗一份。每次引雷都能聚集靈力，法寶升品時還會覺醒新詞條。' },
+    forgeStorm: { title: '仙寶之後再賭三錘', text: '爐溫隨著鍛打升高。煉出仙寶後，可以就此開爐渡劫，也能再賭三錘，看看能否煉出更好的法寶。' },
+    forgeDuel: { title: '上照妖臺試鋒', text: '渡劫後，在「西遊試鋒」挑選對手。最後一擊等指針進入金色區域再出手，試著破招。' },
+    forgeDisplay: { title: '賣掉，還是留在鎮閣？', text: '把法寶收入鎮閣鑑賞，或賣掉換取升級所需的資源。錘力、暴率、暴傷和控溫都能練到 100 級。' },
     affixArena: { title: '把追兵引到一起', text: '沿著競技場邊緣走位，等敵人追成一團，回身靠近就能一劍掃中好幾隻。' },
     affixStorm: { title: '看清詞條的代價', text: '清完一波，挑一件裝備。雷暴符能讓劍擊電到附近 3 個敵人，卻也讓敵人跑快 20%。' },
     affixMimic: { title: '讓寶箱王撞上石柱', text: '站到石柱前，等寶箱王朝你衝過來再往旁邊突進。趁牠暈眩時貼身連斬。' },
@@ -380,6 +392,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: 'Tension reel', title: 'Watch the float', text: 'Hold to reel in when the float dips. If the fish bolts, release before the tension reaches red and reel again when it slows.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
     anglerBook: { chip: '12 species', title: '12-species journal & styles', text: 'Land every species from Silver Bream and Sun Crown to Aurora King, beat weight records, and unlock cat outfits.' },
+    forgeHammer: { title: 'Start with a single piece of ore', text: 'Buy ore for the first strike of each relic. Call down lightning to build energy and unlock new traits as the relic rises in rank.' },
+    forgeStorm: { title: 'Watch the heat', text: 'Each blow heats the furnace. Once your relic reaches immortal rank, open the furnace for the trial or gamble on three more strikes.' },
+    forgeDuel: { title: 'Face the Monkey King’s double', text: 'After the storm, choose a challenger from Journey to the West. On the final strike, tap as the marker enters the gold zone to break their attack.' },
+    forgeDisplay: { title: 'Keep the relic or sell it', text: 'Display your favorites or sell them to train your hammer power, critical chance, critical damage and heat control. Each skill goes up to level 100.' },
     affixArena: { title: 'Draw a crowd', text: 'Circle the edge of the arena until the pack bunches up. Turn back into range to catch several foes in one swing.' },
     affixStorm: { title: 'Read the fine print', text: 'Pick a piece of gear after each wave. Storm Sigil zaps three nearby enemies on hit, but it also makes your pursuers 20% faster.' },
     affixMimic: { title: 'Bait the Mimic King', text: 'Stand in front of a pillar. When the king charges, dash aside and let him hit the stone. Close in while he’s stunned.' },

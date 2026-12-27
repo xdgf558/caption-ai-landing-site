@@ -16,6 +16,7 @@ export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
+export const THUNDERFORGE_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/n58vqu-heaven-s-thunderforge';
 export const AFFIX_OUTBREAK_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/fsdgkg-affix-outbreak-greed';
 export const ASHFALL_OUTPOST_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/js4bht-ashfall-outpost';
 export const BOBA_TYCOON_TAPTAP_URL = 'https://www.taptap.cn/app/1146741';
@@ -46,6 +47,7 @@ const macChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 const ANGLER_ART = '/images/games/reed-hat-angler/';
+const THUNDERFORGE_ART = '/images/games/heaven-s-thunderforge/';
 const AFFIX_ART = '/images/games/affix-outbreak-greed/';
 const ASHFALL_ART = '/images/games/ashfall-outpost/';
 const BOBA_ART = '/images/games/boba-tycoon/';
@@ -220,6 +222,44 @@ export const GAME_RELEASES = {
       { key: 'anglerBook', icon: 'book', tone: 'sage' },
     ],
     channels: [tapTapPlayChannel(REED_HAT_ANGLER_TAPTAP_PLAY_URL, ANGLER_ART, 'reedHatAnglerTapTapPlay')],
+  },
+  'heaven-s-thunderforge': {
+    category: 'single-player',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '天劫煉器宗',
+        summary: '一件仙寶已經出爐，你還敢再敲三錘嗎？在《天劫煉器宗》裡引雷鍛打，收集 112 種法寶。渡過天劫後，帶著得意之作登上照妖臺，試試能否破開齊天大聖的分身。',
+        featuresKicker: 'THUNDERFORGE',
+        featuresTitle: '這一爐，收錘還是再賭一把？',
+        platformsIntro: '在電腦或手機瀏覽器開啟 TapTap Play，無需安裝。',
+        languages: '支援繁體中文、簡體中文、英文等多種語言。',
+        notesLabel: '操作方式',
+        notesText: '點按「引雷鍛打」累積靈力，留意下方的爐溫。準備好時，點按「開爐渡劫」。',
+      },
+      en: {
+        title: "Heaven's Thunderforge",
+        summary: "Your relic is ready. Would you risk three more strikes? Call down lightning to forge 112 different relics, weather the heavenly trial, then test your best creation against the Monkey King's double.",
+        featuresKicker: 'THUNDERFORGE',
+        featuresTitle: 'Stop here or risk three more strikes?',
+        platformsIntro: 'Play in a desktop or mobile browser on TapTap Play. No installation required.',
+        languages: 'Available in English, Traditional Chinese, Simplified Chinese and more.',
+        notesLabel: 'Controls',
+        notesText: 'Click or tap to hammer the relic. Watch the energy and heat gauges, then open the furnace to face the storm.',
+      },
+    },
+    art: {
+      key: { url: '/images/games/island/thunderforge.webp', width: 600, height: 800 },
+      screen: { url: THUNDERFORGE_ART + 'forge.webp', width: 390, height: 844 },
+    },
+    features: [
+      { key: 'forgeHammer' },
+      { key: 'forgeStorm' },
+      { key: 'forgeDuel' },
+      { key: 'forgeDisplay' },
+    ],
+    channels: [tapTapPlayChannel(THUNDERFORGE_TAPTAP_PLAY_URL, THUNDERFORGE_ART, 'thunderforgeTapTapPlay')],
   },
   'affix-outbreak-greed': {
     category: 'single-player',
