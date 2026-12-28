@@ -25,17 +25,17 @@ test('game genres group the same titles in both languages and leave an empty cat
   }
 });
 
-for (const [prefix, locale] of locales) test(locale + ': the online feature launches the version picker without a member request', async () => {
+for (const [prefix, locale] of locales) test(locale + ': the online feature opens the 2A invitation screen without a member request', async () => {
   const route = stationGameRoute(prefix + '/games/online/');
   const page = async () => ({ items: [], nextCursor: null });
   const catalog = await readGameCatalog(route, null, page);
   const html = renderGamePage({ ...route, mode: 'catalog', ...catalog });
   assert.equal(catalog.emptyCategory, false);
   assert.equal((html.match(/data-game-slug="frontier-legends"/g) || []).length, 1);
-  assert.ok(html.includes('href="/games/frontier/"'));
+  assert.ok(html.includes('href="/games/frontier-2a/"'));
   assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
-  assert.match(html, /邀請碼|by invite/);
-  assert.doesNotMatch(html, /frontier-lab|frontier-2a|api\/games|data-library/);
+  assert.match(html, /邀請碼|Invitation code/);
+  assert.doesNotMatch(html, /frontier-lab|href="\/games\/frontier\/"|原版|Original|api\/games|data-library/);
   const continuation = await readGameCatalog(route, 'page2', page);
   assert.deepEqual(continuation.items, []);
   const multi = await readGameCatalog(route, null, async () => ({ items: [
