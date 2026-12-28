@@ -76,7 +76,7 @@ test('image failure can retry; closing during generation does not reopen or leak
   await dialog.getByRole('button', { name: '重試' }).click();
   await expect(dialog.getByRole('status')).toHaveText('分享卡片已準備好');
   await dialog.getByRole('button', { name: '關閉', exact: true }).click();
-  await page.route('**/station-cat-logo-1668c2e5-160.webp', async route => { await new Promise(resolve => setTimeout(resolve, 300)); await route.abort(); });
+  await page.route('**/station-cat-logo-98fbbd10-160.webp', async route => { await new Promise(resolve => setTimeout(resolve, 300)); await route.abort(); });
   await page.getByRole('button', { name: '分享卡片' }).click();
   await dialog.getByRole('button', { name: '關閉', exact: true }).click();
   await expect(dialog).not.toBeVisible();

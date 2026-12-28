@@ -1,4 +1,5 @@
 ---
+import StationIcons from '../components/StationIcons.astro';
 import IslandNavigation from '../components/redesign/IslandNavigation.astro';
 import BrandNavigation from '../components/redesign/BrandNavigation.astro';
 import StationFooter from '../components/redesign/StationFooter.astro';
@@ -22,7 +23,7 @@ const copy = stationCopy[lang];
     <title>{title} | Station Cat</title>
     {description && <meta name="description" content={description} />}
     {preview && <meta name="robots" content="noindex,nofollow" />}
-    <link rel="icon" href="/images/station-gentle/cat-mark.webp" />
+    <StationIcons />
     <slot name="head" />
   </head>
   <body class:list={["station-gentle", island ? "station-island" : "station-paper"]} data-station-shell data-game-runtime={String(gameRuntime)} transition:animate={persistentPlayer ? 'none' : undefined}>

@@ -142,7 +142,7 @@ test('only music admin, public read routes and exact static dependencies are all
     ['/images/apps/mindbudget/warm-botanical.png', 'GET'],
     ['/images/apps/snapcopy-app-icon.png', 'GET'],
     ['/favicon.ico', 'HEAD'],
-    ['/images/optimized/station-cat-logo-1668c2e5-160.webp', 'GET'],
+    ['/images/optimized/station-cat-logo-98fbbd10-160.webp', 'GET'],
     ['/_astro/music.astro_astro_type_script_index_0_lang.hash.js', 'GET'],
     ['/_astro/collections.astro_astro_type_script_index_0_lang.hash.js', 'GET'],
     ['/_astro/featured.astro_astro_type_script_index_0_lang.hash.js', 'GET'],

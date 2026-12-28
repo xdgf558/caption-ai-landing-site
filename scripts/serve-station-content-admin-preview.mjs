@@ -9,7 +9,7 @@ import { createContentObject } from '../src/redesign/contentAdmin.js';
 
 const port=4216,origin=`http://127.0.0.1:${port}`,dist=fileURLToPath(new URL('../dist/',import.meta.url));
 const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff'};
-const allowedAsset=path=>['/admin/music/','/admin/music/content/','/admin/music/media/','/styles/admin-music.css','/styles/admin-station-content.css','/styles/admin-station-media.css','/images/optimized/station-cat-logo-1668c2e5-160.webp','/favicon.ico','/vendor/music-mp3/lamejs-1.2.7.js','/vendor/music-mp3/NOTICE.txt'].includes(path)||/^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(path);
+const allowedAsset=path=>['/admin/music/','/admin/music/content/','/admin/music/media/','/styles/admin-music.css','/styles/admin-station-content.css','/styles/admin-station-media.css','/images/optimized/station-cat-logo-98fbbd10-160.webp','/favicon.ico','/vendor/music-mp3/lamejs-1.2.7.js','/vendor/music-mp3/NOTICE.txt'].includes(path)||/^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(path);
 async function assets(request){
  const path=new URL(request.url).pathname;if(!allowedAsset(path))return new Response(null,{status:404});
  const file=resolve(dist,'.'+path,path.endsWith('/')?'index.html':'');if(!file.startsWith(resolve(dist)+sep))return new Response(null,{status:404});

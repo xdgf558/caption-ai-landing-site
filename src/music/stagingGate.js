@@ -5,7 +5,7 @@ const staticPaths = new Set([
   '/favicon.ico',
   '/favicon-64.png',
   '/apple-touch-icon.png',
-  '/images/optimized/station-cat-logo-1668c2e5-160.webp',
+  '/images/optimized/station-cat-logo-98fbbd10-160.webp',
   '/images/music-turntable-silver.webp',
   '/images/music-night-hero.webp',
   '/styles/admin-music.css',

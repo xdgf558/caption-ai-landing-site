@@ -19,7 +19,7 @@ const current = (item: {href:string;label:string}) => ((gamePage || pointsPage |
 const localeLink = (prefix: string) => libraryPage ? `/${prefix}/library/` : novelPage ? (prefix === 'en' ? '/en/novel/' : prefix === 'zh-hant' ? '/novel/' : `/${prefix}/`) : pointsPage ? `/${prefix}/points/` : gamePage ? `/${prefix}/apps/cat-life-game/` : apps ? `/${prefix}/apps/` : prefix === 'zh-hant' ? '/' : `/${prefix}/`;
 ---
 <header class="night-header">
-  <a class="night-brand" href={home} aria-label="Station Cat home"><img src="/images/home-night/cat-mark.webp" alt="" width="42" height="50" /><span><strong>Station Cat</strong><small>{subtitle}</small></span></a>
+  <a class="night-brand" href={home} aria-label="Station Cat home"><img src="/images/home-night/cat-mark.webp?v=98fbbd10" alt="" width="42" height="50" /><span><strong>Station Cat</strong><small>{subtitle}</small></span></a>
   <nav class="night-desktop-nav" aria-label={menuLabel}>{apps && <a href={home}>{homeLabel}</a>}{nav.map(i => <a href={i.href} aria-current={current(i) ? 'page' : undefined}>{i.label}</a>)}</nav>
   <div class="night-header-actions"><a class="night-member" href={member.href} aria-current={libraryPage ? 'page' : undefined}>{member.label}</a><a class="night-follow" href={follow.href} target="_blank" rel="noopener noreferrer"><X size={18}/>{follow.label}</a></div>
   <details class="night-mobile-menu"><summary aria-label={menuLabel}><Menu size={23} /></summary><nav aria-label={menuLabel}>{apps && <a href={home}>{homeLabel}</a>}{items.map(i => <a href={i.href} aria-current={current(i) ? 'page' : undefined}>{i.label}</a>)}<div class="night-mobile-locales"><a href={localeLink('zh-hant')}>繁中</a><a href={localeLink('en')}>EN</a></div></nav></details>

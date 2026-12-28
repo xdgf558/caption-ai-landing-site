@@ -19347,7 +19347,7 @@ const dynamicHtmlShell = ({ body, canonicalPath, description, lang, ogImage = ''
     ? `<header class="signal-station-header">
         <div class="signal-station-header__inner">
           <a class="signal-station-brand" href="${escapeHtml(homePath)}">
-            ${pageKind === 'articles' ? '<img class="articles-brand-logo" src="/images/home-night/cat-mark.webp" width="40" height="40" alt="" />' : '<span class="signal-station-brand__mark">SC</span>'}
+            ${pageKind === 'articles' ? '<img class="articles-brand-logo" src="/images/home-night/cat-mark.webp?v=98fbbd10" width="40" height="40" alt="" />' : '<span class="signal-station-brand__mark">SC</span>'}
             <span class="signal-station-brand__copy">
               <strong>${pageKind === 'articles' ? 'Station Cat' : 'STATION CAT'}</strong>
               <small>${escapeHtml(pageKind === 'articles' ? navCopy.signal : signalPageCopy.platformLabel)}</small>
@@ -19414,8 +19414,9 @@ const dynamicHtmlShell = ({ body, canonicalPath, description, lang, ogImage = ''
     ${ogImageUrl ? `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">` : ''}
     ${ogImageUrl ? `<meta name="twitter:image:src" content="${escapeHtml(ogImageUrl)}">` : ''}
     ${ogImageUrl ? `<meta name="twitter:image:alt" content="${escapeHtml(title)}">` : ''}
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+    <link rel="icon" href="/favicon.ico?v=98fbbd10" sizes="any">
+    <link rel="icon" href="/favicon-64.png?v=98fbbd10" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=98fbbd10" sizes="180x180">
     ${structuredDataScripts}
     <style>
       :root { color-scheme: light; --bg: #fffaf4; --surface: #ffffff; --soft: #f5efe7; --ink: #1f2d29; --muted: #64736d; --line: #e4dbd0; --teal: #08796d; --coral: #d95d45; }

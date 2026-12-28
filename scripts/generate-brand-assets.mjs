@@ -8,7 +8,7 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 
 const logoSourcePath = resolve(projectRoot, 'scripts/assets/station-cat-logo.png');
-const expectedLogoHash = '1668c2e5';
+const expectedLogoHash = '98fbbd10';
 
 const createIco = (png, size) => {
   const header = Buffer.alloc(22);
@@ -48,12 +48,17 @@ await writeFile(resolve(publicRoot, 'apple-touch-icon.png'), appleTouchIcon);
 for (const size of [160, 320]) {
   const optimizedLogo = await sharp(logoSource)
     .resize(size, size, { fit: 'contain' })
-    .webp({ quality: 86, alphaQuality: 90, effort: 6 })
+    .webp({ lossless: true, effort: 6 })
     .toBuffer();
   await writeFile(
     resolve(publicRoot, `images/optimized/station-cat-logo-${logoHash}-${size}.webp`),
     optimizedLogo
   );
+  if (size === 160) {
+    for (const theme of ['station-gentle', 'home-night']) {
+      await writeFile(resolve(publicRoot, `images/${theme}/cat-mark.webp`), optimizedLogo);
+    }
+  }
 }
 
 console.log(`Generated Station Cat brand assets for logo ${logoHash}.`);

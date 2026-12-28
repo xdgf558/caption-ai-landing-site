@@ -184,9 +184,9 @@
 .station-island .reader-balance-ticket footer { align-items:center; border-color:#1a0a0040; color:inherit }
 .station-island .reader-account-profile { border-color:var(--line) }
 .station-island .reader-account-email { color:var(--text) }
-/* The cat mark is navy, so it always sits on a light chip. */
-.station-island .reader-account-avatar { border:0; background:#fff }
-.station-island .reader-shelf-cover img { box-sizing:content-box; padding:8px; border-radius:14px; background:#fff }
+.station-island .reader-account-avatar { border:0; overflow:hidden }
+.station-island .reader-account-avatar img { width:100%; height:100% }
+.station-island .reader-shelf-cover img { border-radius:50% }
 .station-island :is(.reader-totp-state,.reader-totp-setup-box p,.reader-library-card p,.reader-library-list p) { color:var(--muted) }
 .station-island .reader-totp-step>span { background:var(--accent); color:var(--on-accent) }
 .station-island .reader-library-card .button { border:1px solid var(--line-strong); border-radius:999px; background:none; color:var(--text) }

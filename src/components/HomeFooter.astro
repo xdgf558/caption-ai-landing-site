@@ -14,7 +14,7 @@ const copy = {
 }[lang];
 ---
 <footer class="night-footer"><div class="night-footer-inner">
-  <div class="night-footer-brand"><a class="night-brand" href={lang === 'zh-Hant' ? '/' : `/${prefix}/`}><img src="/images/home-night/cat-mark.webp" width="42" height="50" alt=""/><span><strong>Station Cat</strong><small>{copy.caption}</small></span></a><p>{copy.line}</p></div>
+  <div class="night-footer-brand"><a class="night-brand" href={lang === 'zh-Hant' ? '/' : `/${prefix}/`}><img src="/images/home-night/cat-mark.webp?v=98fbbd10" width="42" height="50" alt=""/><span><strong>Station Cat</strong><small>{copy.caption}</small></span></a><p>{copy.line}</p></div>
   <nav aria-label="Footer"><a href="/about/">About</a><a href={article[1]}>{article[0]}</a><a href={`/${prefix}/privacy/`}>{copy.privacy}</a><a href={`/${prefix}/terms/`}>{copy.terms}</a></nav>
   <div class="night-footer-end"><div class="night-footer-social"><a href={`mailto:${siteConfig.supportEmail}`} aria-label={copy.support}><Mail size={18}/></a><a href={siteConfig.xUrl} aria-label="Follow on X" target="_blank" rel="noopener noreferrer"><X size={18}/></a><LanguageSwitcher lang={lang}/></div><p>© {new Date().getFullYear()} Station Cat. All rights reserved.</p></div>
 </div></footer>

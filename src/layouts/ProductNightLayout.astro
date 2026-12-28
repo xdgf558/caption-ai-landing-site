@@ -1,4 +1,5 @@
 ---
+import StationIcons from '../components/StationIcons.astro';
 import { siteConfig } from '../data/site';
 import { brandNavigation, zhBrandNavigation, zhHansBrandNavigation, jaBrandNavigation } from '../data/navigation';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
@@ -108,16 +109,14 @@ const resolvedBodyClass = ['product-night', bodyClass].filter(Boolean).join(' ')
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={`${fullTitle} social preview`} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <StationIcons />
   </head>
   <body class={resolvedBodyClass}>
     <a class="skip-link" href="#main">{lang === 'ja' ? '本文へ移動' : lang === 'zh-Hant' ? '跳到主要內容' : lang === 'zh-Hans' ? '跳到主要内容' : 'Skip to content'}</a>
 
     <header class="pn-header">
       <a class="pn-brand" href={homeHref} aria-label="Station Cat home">
-        <img src="/images/home-night/cat-mark.webp" alt="Station Cat" width="34" height="34" />
+        <img src="/images/home-night/cat-mark.webp?v=98fbbd10" alt="Station Cat" width="34" height="34" />
         <span>
           <strong>Station Cat</strong>
           <small>{subtitle}</small>
@@ -171,7 +170,7 @@ const resolvedBodyClass = ['product-night', bodyClass].filter(Boolean).join(' ')
       <div class="pn-footer-inner">
         <div class="pn-footer-brand">
           <a class="pn-brand" href={homeHref}>
-            <img src="/images/home-night/cat-mark.webp" alt="Station Cat" width="34" height="34" />
+            <img src="/images/home-night/cat-mark.webp?v=98fbbd10" alt="Station Cat" width="34" height="34" />
             <span>
               <strong>Station Cat</strong>
               <small>{footerCopy.caption}</small>

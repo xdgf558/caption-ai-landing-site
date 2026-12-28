@@ -16,7 +16,7 @@ const path = activeSection === 'member' || activeSection === 'about'
 ---
 <header class="is-header" data-station-chrome>
   <a class="is-wordmark" href={stationHref(lang, 'home')}>
-    <img src="/images/station-gentle/cat-mark.webp" width="55" height="55" alt="" />Station Cat
+    <img src="/images/station-gentle/cat-mark.webp?v=98fbbd10" width="55" height="55" alt="" />Station Cat
   </a>
   <nav aria-label={copy.navigation} data-sc-service-nav={service || undefined}>
     {links.map(({ section, href, label }) => <a href={href} data-section={section}>{label}</a>)}

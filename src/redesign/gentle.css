@@ -33,6 +33,7 @@
 .sc-icon-button:hover { background: #eeeefe; }
 .sc-header { width: min(1220px, calc(100% - var(--sc-gutter) * 2)); display: flex; align-items: center; justify-content: space-between; gap: 22px; position: relative; min-height: 62px; padding-block: 8px; }
 .sc-brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; flex-shrink: 0; }
+.sc-brand img, .sc-footer-brand img { border-radius: 50%; }
 .sc-brand img { width: 34px; height: 34px; object-fit: contain; }
 .sc-brand strong { font-weight: 800; font-size: 23px; line-height: 1.2; letter-spacing: -.035em; white-space: nowrap; }
 .sc-brand-note { color: #6c75a2; font-family: var(--sc-hand); font-size: 18px; margin-left: 12px; white-space: nowrap; }

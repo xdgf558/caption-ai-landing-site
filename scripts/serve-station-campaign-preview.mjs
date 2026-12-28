@@ -6,7 +6,7 @@ import {contentAdminActor} from './helpers/station-content-admin-runtime.mjs';
 
 const port=4217,origin=`http://127.0.0.1:${port}`,dist=fileURLToPath(new URL('../dist/',import.meta.url));
 const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff'};
-const allowedAsset=path=>['/admin/music/','/admin/music/content/','/admin/music/media/','/styles/admin-music.css','/styles/admin-station-content.css','/styles/admin-station-media.css','/favicon.ico','/images/station-gentle/cat-mark.webp','/images/optimized/station-cat-logo-1668c2e5-160.webp'].includes(path)||/^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(path)||/^\/music\/site-shell\/(?:zh-Hant|zh-Hans|en|ja)\/$/.test(path);
+const allowedAsset=path=>['/admin/music/','/admin/music/content/','/admin/music/media/','/styles/admin-music.css','/styles/admin-station-content.css','/styles/admin-station-media.css','/favicon.ico','/images/station-gentle/cat-mark.webp','/images/optimized/station-cat-logo-98fbbd10-160.webp'].includes(path)||/^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(path)||/^\/music\/site-shell\/(?:zh-Hant|zh-Hans|en|ja)\/$/.test(path);
 const musicPage=path=>/^\/(?:en\/|ja\/|zh-hans\/|zh-hant\/)?music(?:\/tracks\/[a-z0-9-]+)?\/?$/.test(path);
 async function assets(request){
   const path=new URL(request.url).pathname;if(!allowedAsset(path))return new Response(null,{status:404});

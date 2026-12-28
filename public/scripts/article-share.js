@@ -25,7 +25,7 @@ export function wrapCardText(ctx, text, width, limit) {
 
 async function loadLogo() {
   const image = new Image();
-  image.src = '/images/optimized/station-cat-logo-1668c2e5-160.webp';
+  image.src = '/images/optimized/station-cat-logo-98fbbd10-160.webp';
   let timeout;
   try {
     await Promise.race([image.decode(), new Promise((_, reject) => { timeout = setTimeout(() => reject(Error('Image timeout')), 8000); })]);
