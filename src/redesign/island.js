@@ -49,6 +49,10 @@ const places = {
     short: { en: 'Thunderforge' },
     zh: ['天劫煉器宗', '煉器養成', '引雷煉出法寶，上照妖臺挑戰大聖分身。', 'TapTap Play · 瀏覽器即玩'],
     en: ["Heaven's Thunderforge", 'Relic crafting', 'Forge a relic with lightning and face the Monkey King’s double.', 'TapTap Play · Browser'] },
+  'shanhe-yexing': { art: 'shanhe', genre: 'action', tile: 'large', action: 'play', alias: '山河夜行 洛阳遗城 洛陽遺城 武侠 武俠 水墨 九州 Google 武者 方士 灵祝 靈祝 wuxia RPG shanhe yexing',
+    short: { en: 'Shanhe' },
+    zh: ['山河夜行', '武俠 RPG', '選武者、方士或靈祝，從洛陽出發，與其他俠客同遊九境。', 'Google 帳號登入 · 簡體中文'],
+    en: ['Shanhe Yexing', 'Wuxia RPG', 'Choose a warrior, mage or healer and explore nine realms with other players.', 'Google sign-in · Simplified Chinese'] },
   'frontier-legends': { art: 'frontier', genre: 'survival', tile: 'large', action: 'pilot', alias: '拓荒者传奇 松溪谷 家園 建造 探索',
     short: { en: 'Frontier' },
     zh: ['拓荒者傳奇', '探索建造', '從松溪谷出發，親手造一把斧頭，蓋一間小屋，再去赤鐵嶺尋礦。', '2A · 會員登入，首次遊玩需邀請碼'],
@@ -144,7 +148,7 @@ function heroPanel(game, model, c, i, listing = false) {
       <p class="hero-teaser">${e(game.teaser)}</p>
       <div class="hero-actions">
         <a class="is-btn is-primary" ${launch.attrs}>${launch.external ? icon('play') : ''}${launch.label}</a>
-        <a class="is-btn" href="${e(game.href)}">${c.detail}</a>
+        <a class="is-btn" href="${e(game.href)}" aria-label="${e(c.detail + ' · ' + game.name)}">${c.detail}</a>
       </div>
       <small>${line}</small>
     </div>
@@ -202,10 +206,12 @@ export function renderLibrary(model) {
   const games = model.items.map(g => g.platforms ? g : islandGame(g, model.locale));
   const platforms = [...new Set(games.flatMap(g => g.platforms))];
   const heading = c[model.category || 'catalog'];
-  if (model.category === 'online' && games.length === 1 && !model.nextCursor && games[0].place) {
-    return `<section class="library is-online">
+  if (model.category === 'online' && games.length > 0 && games.length <= 2 && !model.nextCursor && games.every(game => game.place)) {
+    return `<section class="library ${games.length === 2 ? 'is-online-pair' : 'is-online'}">
       <header class="is-tools"><h1>${heading}</h1></header>
-      <div class="hero">${heroPanel(games[0], model, c, 0, true)}</div>
+      <div class="online-features">
+        ${games.map(game => `<div class="hero">${heroPanel(game, model, c, 0, true)}</div>`).join('')}
+      </div>
     </section>`;
   }
   const emptyOnline = model.category === 'online' && model.emptyCategory && !games.length && !model.nextCursor;

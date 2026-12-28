@@ -407,6 +407,34 @@ html:has(body.station-island,body.site-page) { background:#0b0b0d; scroll-paddin
   .library { padding-top:5px }
   .is-genres svg { width:16px; height:16px }
 }
+/* Two online games share the available space, with both entry requirements visible. */
+.is-online-pair .online-features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
+.is-online-pair .hero article { min-height:100%; flex-direction:column; align-items:stretch }
+.is-online-pair .hero-art { position:static; width:100%; height:clamp(140px,30dvh,280px); mask-image:linear-gradient(#000 65%,transparent) }
+.is-online-pair .hero-copy { flex:1; display:flex; flex-direction:column; align-items:start; width:100%; margin-top:-32px; padding:0 clamp(16px,2vw,28px) 22px }
+.is-online-pair .hero-genre { background:#101014c9; font-size:13px }
+.is-online-pair .hero h2 { font-size:clamp(24px,2.6vw,34px); margin:12px 0 8px }
+.is-online-pair .hero-teaser { flex:1; font-size:16px; margin-bottom:18px }
+.is-online-pair .hero-actions { width:100%; margin:0 0 10px; flex-wrap:nowrap }
+.is-online-pair .is-btn { min-height:44px; padding-inline:clamp(10px,1.4vw,18px); font-size:15px }
+.is-online-pair .hero small { font-size:13px }
+@media (max-width:640px) and (orientation:portrait) {
+  .is-online-pair .online-features { grid-template-columns:minmax(0,1fr) }
+  .is-online-pair .hero-art { height:clamp(80px,calc(50dvh - 270px),160px) }
+  .is-online-pair .hero-copy { margin-top:-25px; padding:0 14px 14px }
+  .is-online-pair .hero h2 { margin:8px 0 12px }
+  .is-online-pair .hero-teaser { display:none }
+}
+@media (max-height:540px) and (orientation:landscape), (max-width:640px) and (max-height:700px) {
+  .is-online-pair .hero-art { position:absolute; width:55%; height:100%; mask-image:linear-gradient(90deg,transparent,#000 75%) }
+  .is-online-pair .hero-copy { justify-content:center; margin:0; padding:12px; background:linear-gradient(0deg,#0b0b0df2,transparent) }
+  .is-online-pair .hero h2 { margin:0 0 10px; font-size:clamp(19px,4vw,24px); text-shadow:0 1px 6px #000 }
+  .is-online-pair :is(.hero-teaser,.hero-genre) { display:none }
+  .is-online-pair .hero-actions { gap:6px; margin-bottom:6px }
+  .is-online-pair .is-btn { padding-inline:10px; font-size:14px; background-color:var(--surface-2) }
+  .is-online-pair .is-primary { background-color:var(--accent) }
+  .is-online-pair .hero small { font-size:12px }
+}
 /* Keep the version picker and details in reach on a short screen. */
 @media (max-width:640px) and (max-height:760px) {
   .is-online .hero-art { height:clamp(140px,30dvh,220px) }

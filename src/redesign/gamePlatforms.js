@@ -153,6 +153,40 @@ export const GAMES_HUB_ART = {
 };
 
 export const GAME_RELEASES = {
+  'shanhe-yexing': {
+    category: 'online',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '山河夜行',
+        summary: '洛陽城門前，選一把橫刀、一柄靈杖，或一支拂塵。從「洛陽遺城」啟程，與其他俠客同遊九境。',
+        featuresKicker: '三宗武學',
+        featuresTitle: '踏入洛陽，你想走哪一條路？',
+        platformsIntro: '用電腦或手機瀏覽器打開遊戲，選好門派，再用 Google 帳號登入洛陽服。',
+        languages: '簡體中文',
+        notesLabel: '角色進度',
+        notesText: '遊戲會將俠客修為同步到雲端。換裝置時，請在遊戲內使用相同的 Google 帳號。',
+      },
+      en: {
+        title: 'Shanhe Yexing',
+        summary: 'At the gates of Luoyang, choose a blade, a staff or a ritual whisk. Start in the old city and explore nine realms alongside other players in this ink-wash martial arts RPG.',
+        featuresKicker: 'Three schools',
+        featuresTitle: 'Who will you be in Luoyang?',
+        platformsIntro: 'Open the game on a computer or phone, choose a class and sign in with Google on the Luoyang server.',
+        languages: 'Simplified Chinese',
+        notesLabel: 'Character progress',
+        notesText: 'The game saves your progress in the cloud. Sign in with the same Google account when you switch devices.',
+      },
+    },
+    art: {
+      key: { url: '/images/games/island/shanhe.webp', width: 1280, height: 720 },
+      screen: { url: '/images/games/shanhe-yexing/luoyang.webp', width: 1140, height: 1440 },
+    },
+    features: [{ key: 'shanheWarrior' }, { key: 'shanheMage' }, { key: 'shanheHealer' }],
+    channels: [{ id: 'shanhe-web', platform: 'web', status: 'live', primary: true,
+      href: 'https://stationcat.cloud.run/', copyKey: 'shanheWeb' }],
+  },
   'frontier-legends': {
     category: 'online',
     modernLayout: true,

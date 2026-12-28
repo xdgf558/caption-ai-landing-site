@@ -175,6 +175,7 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
     }
     assert.ok(urls.includes(prefix + '/games/online/'));
     assert.ok(urls.includes(prefix + '/games/frontier-legends/'));
+    assert.ok(urls.includes(prefix + '/games/shanhe-yexing/'));
     for (const runtime of ['frontier', 'frontier-2a', 'frontier-lab']) {
       assert.ok(!urls.includes(prefix + '/games/' + runtime + '/'));
     }
@@ -197,7 +198,7 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
 test('index activation requires the production host; production sitemap/robots do not hide retirees from crawlers', async () => {
   const local=await get('/en/about/',{mode:'indexing'});assert.match(await local.text(),/noindex,nofollow/);
   const request=path=>runtime.mf.dispatchFetch('https://wwwstationcat.org'+path,{redirect:'manual',headers:{'x-sc-fixture-mode':'indexing','CF-Connecting-IP':'192.0.3.250'}});
-  for (const path of ['/', '/en/games/', '/games/single-player/', '/en/games/online/', '/games/online/', '/games/frontier-legends/', '/en/games/frontier-legends/', '/en/games/starfall-trail/']) {
+  for (const path of ['/', '/en/games/', '/games/single-player/', '/en/games/online/', '/games/online/', '/games/shanhe-yexing/', '/en/games/shanhe-yexing/', '/games/frontier-legends/', '/en/games/frontier-legends/', '/en/games/starfall-trail/']) {
     const response = await request(path);
     assert.equal(response.status, 200, path);
     const page = await response.text();
@@ -208,7 +209,7 @@ test('index activation requires the production host; production sitemap/robots d
     assert.ok(page.includes('rel="canonical" href="https://wwwstationcat.org' + path + '"'));
     assert.equal((page.match(/rel="alternate" hreflang=/g) || []).length, 2);
     const data = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
-    assert.equal(data['@type'], (path.includes('starfall-trail') || path.includes('frontier-legends')) ? 'VideoGame' : 'CollectionPage');
+    assert.equal(data['@type'], (path.includes('starfall-trail') || path.includes('frontier-legends') || path.includes('shanhe-yexing')) ? 'VideoGame' : 'CollectionPage');
     assert.equal(data.url, 'https://wwwstationcat.org' + path);
   }
   const about=await request('/en/about/');assert.equal(about.status,200);const html=await about.text();assert.match(html,/content="index,follow"/);assert.match(html,/canonical" href="https:\/\/wwwstationcat.org\/en\/about\//);
