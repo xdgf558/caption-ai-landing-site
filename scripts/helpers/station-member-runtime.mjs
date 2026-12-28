@@ -17,7 +17,7 @@ export const memberFixtureMigrations = [
   '0013_reader_totp_reset_attempts.sql', '0028_station_points.sql', '0029_creem_credit_topup_idempotency.sql',
   '0030_creem_reversals_and_event_ids.sql', '0031_reader_game_saves.sql', '0032_reader_game_save_recovery.sql',
   '0033_cat_life_game_commerce.sql', '0034_cat_life_game_commerce_api.sql', '0035_cat_life_game_commerce_admin.sql',
-  '0036_reader_membership_redemptions.sql', '0037_membership_refund_reviews.sql'
+  '0036_reader_membership_redemptions.sql', '0037_membership_refund_reviews.sql', '0038_reader_google.sql'
 ];
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
 export async function stationMemberAssets(request, root = dist) {
@@ -42,16 +42,19 @@ export async function stationMemberAssets(request, root = dist) {
 
 // Real Worker and disposable D1/R2 only. No Wrangler config, credentials,
 // production bindings, merchant calls, remote migrations or remote media.
-export async function createStationMemberRuntime({ assetRoot = dist } = {}) {
+export async function createStationMemberRuntime({ assetRoot = dist, googleFixture } = {}) {
   const output = await build({ entryPoints: [fileURLToPath(new URL('station-member-runtime-worker.js', import.meta.url))],
     bundle: true, format: 'esm', platform: 'browser', write: false, loader: { '.wasm': 'binary' } });
   const mf = new Miniflare({ modules: true, script: output.outputFiles[0].text, compatibilityDate: '2026-05-17', host: '127.0.0.1', port: 0,
     d1Databases: { WAITLIST_DB: 'station-member-local-readers', MUSIC_DB: 'station-member-local-music', EMPTY_DB: 'station-member-local-empty' },
     r2Buckets: { MUSIC_BUCKET: 'station-member-local-music' },
     bindings: { MUSIC_PUBLIC_ENABLED: 'true', MUSIC_VIP_DELIVERY_ENABLED: 'true', MUSIC_RATE_LIMIT_SECRET: 't14-synthetic-no-production-secret',
+      ...(googleFixture ? { READER_GOOGLE_CLIENT_ID: googleFixture.client } : {}),
       STATION_CONTENT_PUBLIC_ENABLED: 'true', STATION_MUSIC_PAGES_ENABLED: 'true', STATION_GAME_PAGES_ENABLED: 'true' },
     serviceBindings: { ASSETS: request => stationMemberAssets(request, assetRoot) },
-    outboundService: () => new Response('Outbound network disabled in local T14 fixture', { status: 403 }) });
+    outboundService: request => googleFixture && request.url === 'https://www.googleapis.com/oauth2/v3/certs'
+      ? Response.json({ keys: [googleFixture.jwk] })
+      : new Response('Outbound network disabled in local T14 fixture', { status: 403 }) });
   try {
     const reader = await mf.getD1Database('WAITLIST_DB'), db = await mf.getD1Database('MUSIC_DB'), bucket = await mf.getR2Bucket('MUSIC_BUCKET');
     const parser = new DatabaseSync(':memory:');

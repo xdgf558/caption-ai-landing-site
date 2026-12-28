@@ -152,6 +152,18 @@
 .station-island .reader-form-note a { color:var(--link) }
 .station-island .reader-auth-card #reader-login-status { margin:0 }
 .station-island .reader-auth-card #reader-login-status:empty { display:none }
+.reader-google[hidden], .reader-google [hidden] { display:none !important }
+.reader-google { min-width:0; display:grid; gap:12px; overflow-wrap:anywhere }
+.reader-google h3, .reader-google p { margin:0 }
+.reader-google [data-google-status], .google-separator { color:var(--muted); font-size:14px; line-height:1.5 }
+.reader-google [data-google-status]:empty { display:none }
+.reader-google [data-google-button] { display:grid; min-width:0; justify-items:center }
+.reader-google [data-google-button] button { color:var(--link); text-decoration:underline; min-height:44px }
+.google-separator { display:flex; gap:12px; align-items:center }
+.google-separator::before, .google-separator::after { content:""; flex:1; height:1px; background:var(--line-strong) }
+#google-login { text-align:center }
+#google-link { padding-block:18px; border-bottom:1px solid var(--line) }
+#google-confirm, #google-confirm label { display:grid; gap:10px }
 /* Services */
 .station-island .sc-member-services { margin:0 }
 .station-island .is-drawer .sc-member-card { padding:0; border:0; background:none }

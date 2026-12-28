@@ -108,6 +108,15 @@ const copy = {
     <p class="section-kicker">{copy.kicker}</p>
     <h1>{copy.heading}</h1>
     <p>{copy.intro}</p>
+    {kind === 'privacy' && <section id="google-sign-in">
+      <h2>{lang === 'en' ? 'Sign in with Google' : lang === 'ja' ? 'Google でログイン' : lang === 'zh-Hans' ? 'Google 登录' : 'Google 登入'}</h2>
+      <p>{{
+        en: 'Google provides an account identifier and verified email when you choose Google sign-in. Station Cat stores the identifier to recognize your membership and uses the email to create a new account or prevent duplicate registrations. We do not store Google ID tokens or use Google account information for advertising. Contact support to request removal of the link.',
+        'zh-Hant': '選用 Google 登入時，Google 會提供帳號識別碼與已驗證的電子郵件。Station Cat 保存識別碼以辨識會員，並使用信箱建立帳號或避免重複註冊。我們不保存 Google 身分權杖，也不將 Google 帳號資料用於廣告。如需解除綁定，請聯絡客服。',
+        'zh-Hans': '使用 Google 登录时，Google 会提供账号标识和已验证的邮箱。Station Cat 保存标识以识别会员，使用邮箱建立账号或避免重复注册。我们不保存 Google 身份令牌，也不将 Google 账号信息用于广告。如需解除绑定，请联系客服。',
+        ja: 'Google ログインでは、アカウント識別子と確認済みのメールアドレスを受け取ります。識別子は会員の識別用に保存し、メールアドレスは登録と重複防止に使用します。Google ID トークンを保存したり、Google のアカウント情報を広告に使用したりすることはありません。連携解除はサポートにご連絡ください。'
+      }[lang]}</p>
+    </section>}
     <div class="link-panel">
       {kind === 'privacy' && <a href="#station-cat-music-privacy">{appPrivacyPolicy.localizations[lang].title}</a>}
       {copy.links.map(([label, href]) => <a data-sc-policy-link href={href}>{label}</a>)}

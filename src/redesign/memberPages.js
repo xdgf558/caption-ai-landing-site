@@ -45,7 +45,10 @@ export async function handleStationMemberPage(request, env, { deadlineMs = 10000
     // in metadata or shared across languages by this shell.
     return new HTMLRewriter()
       .on('link[rel="canonical"]', { element(node) { node.remove(); } })
-      .on('head', { element(node) { node.append(`<link rel="canonical" href="${e(origin + canonical)}">`, { html: true }); } })
+      .on('head', { element(node) {
+        node.append(`<link rel="canonical" href="${e(origin + canonical)}">`, { html: true });
+        if (env.READER_GOOGLE_CLIENT_ID) node.append('<meta name="station-google-login" content="enabled">', { html: true });
+      } })
       .on('body', { element(node) { node.append('<script id="sc-event-bootstrap" type="application/json">'+JSON.stringify(eventPageConfiguration(env))+'</script>',{html:true}); } })
       .transform(new Response(html, { headers }));
   } catch { return failure(request, route.locale, 503); }

@@ -1,4 +1,5 @@
 import { novelPaymentConfig } from './generated/novelPaymentConfig.js';
+import { googleReaderRoutes } from './readerGoogle.js';
 import { handleMobile, isMobilePath } from './mobile/http.js';
 import { productionAssociation, productionAssociationPath } from './mobile/productionAssociation.js';
 import { runMobileMaintenance } from './mobile/maintenance.js';
@@ -4693,16 +4694,23 @@ const getReaderFromSession = async (request, env, { touch = true } = {}) => {
   return session;
 };
 
+const handleGoogleReader = googleReaderRoutes({ privateJson, getCookie, makeCookie, randomToken, sha256Hex,
+  getReaderFromSession, verifyMobileReaderIdentity, createReaderSession, readerSessionCookieName, isEmail,
+  readBody: request => readRequestTextWithLimit(request, 12000) });
+
 const handleReaderSession = async (request, env) => {
   const session = await getReaderFromSession(request, env);
   if (!session) {
     return json({ ok: true, authenticated: false });
   }
 
+  const googleOnly = !session.username && env.READER_GOOGLE_CLIENT_ID &&
+    await env.WAITLIST_DB.prepare('SELECT 1 FROM reader_google_identities WHERE account_id=?').bind(session.account_id).first();
   return json({
     ok: true,
     authenticated: true,
     account: {
+      ...(googleOnly ? { googleOnly: true } : {}),
       id: session.account_id,
       email: session.email,
       normalizedEmail: session.normalized_email,
@@ -22985,6 +22993,8 @@ export default {
     if (request.method === 'POST' && url.pathname === '/api/product-feedback') {
       return handleProductFeedbackSubmit(request, env);
     }
+
+    if (url.pathname.startsWith('/api/readers/google/')) return handleGoogleReader(request, env);
 
     if (request.method === 'POST' && url.pathname === '/api/readers/magic-link') {
       return handleReaderMagicLinkRequest(request, env);
