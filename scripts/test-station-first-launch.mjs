@@ -154,7 +154,7 @@ test('home replaces promotions with ten published game destinations in both loca
     assert.match(html, /data-showcase/);
     assert.equal((html.match(/data-pin=/g) || []).length, 10);
     assert.ok(html.includes('data-pin="frontier-legends"'));
-    assert.ok(html.includes('href="/games/frontier/"'));
+    assert.ok(html.includes('href="/games/frontier-2a/"'));
     assert.ok(html.includes('data-pin="heaven-s-thunderforge"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/n58vqu-heaven-s-thunderforge"'));
     assert.ok(html.includes('data-pin="affix-outbreak-greed"'));
@@ -350,9 +350,10 @@ test('retired music pages leave games, members and search online without music d
       const html = await list.text();
       assert.equal(html.includes('data-game-slug="frontier-legends"'), category === 'online');
       if (category === 'online') {
-        assert.ok(html.includes('href="/games/frontier/"'));
+        assert.ok(html.includes('href="/games/frontier-2a/"'));
         assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
-        assert.doesNotMatch(html, /目前還沒有網路遊戲|No online games yet/);
+        assert.doesNotMatch(html, /目前還沒有網路遊戲|No online games yet|原版免登入|No login needed|href="\/games\/frontier\/"/);
+        assert.match(html, /進入 2A|Play 2A/);
       }
       for (const { slug } of soloGames) {
         assert.equal(html.includes(`data-game-slug="${slug}"`), category === 'single-player', slug);

@@ -216,8 +216,8 @@ export const gamePlatformCopy = {
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
       frontierWeb: {
-        title: '瀏覽器試玩', intro: '在同一個入口選擇「原版 · 松溪谷」或「2A · 三地探索」。',
-        cta: '選擇版本', shortCta: '立即試玩',
+        title: '2A · 三地探索', intro: '登入網站會員後，用邀請碼開啟雲端角色。',
+        cta: '進入 2A', shortCta: '進入 2A',
       },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '第一錘落下，看看這爐仙材能煉出什麼。',
@@ -314,8 +314,8 @@ export const gamePlatformCopy = {
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
       frontierWeb: {
-        title: 'Play in your browser', intro: 'Choose Original · Pinevale or 2A · Three regions on the title screen.',
-        cta: 'Choose a version', shortCta: 'Play now',
+        title: '2A · Three regions', intro: 'Sign in and use an invitation code to start your cloud save.',
+        cta: 'Play 2A', shortCta: 'Play 2A',
       },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play', intro: 'Take your first swing and see what comes out of the forge.',
