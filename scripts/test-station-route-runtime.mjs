@@ -173,7 +173,11 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
     for (const slug of ['single-player','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','reed-hat-angler']) {
       assert.ok(urls.includes(prefix + '/games/' + slug + '/'), slug);
     }
-    assert.ok(!urls.includes(prefix + '/games/online/'));
+    assert.ok(urls.includes(prefix + '/games/online/'));
+    assert.ok(urls.includes(prefix + '/games/frontier-legends/'));
+    for (const runtime of ['frontier', 'frontier-2a', 'frontier-lab']) {
+      assert.ok(!urls.includes(prefix + '/games/' + runtime + '/'));
+    }
   }
   for(const fragment of ['/apps/','/signal/','/novel/','/library/','/games/cat-life/','/site-shell/']) assert.ok(!urls.some(path=>path.includes(fragment)));
   const first=locs.find(loc=>loc.pathname==='/sitemaps/tracks-1.xml');
@@ -193,17 +197,18 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
 test('index activation requires the production host; production sitemap/robots do not hide retirees from crawlers', async () => {
   const local=await get('/en/about/',{mode:'indexing'});assert.match(await local.text(),/noindex,nofollow/);
   const request=path=>runtime.mf.dispatchFetch('https://wwwstationcat.org'+path,{redirect:'manual',headers:{'x-sc-fixture-mode':'indexing','CF-Connecting-IP':'192.0.3.250'}});
-  for (const path of ['/', '/en/games/', '/games/single-player/', '/en/games/online/', '/en/games/starfall-trail/']) {
+  for (const path of ['/', '/en/games/', '/games/single-player/', '/en/games/online/', '/games/online/', '/games/frontier-legends/', '/en/games/frontier-legends/', '/en/games/starfall-trail/']) {
     const response = await request(path);
     assert.equal(response.status, 200, path);
-    const page = await response.text(), empty = path.endsWith('/online/');
-    assert.equal(response.headers.has('X-Robots-Tag'), empty);
-    assert.ok(page.includes(empty ? 'content="noindex,nofollow"' : 'content="index,follow"'), path);
+    const page = await response.text();
+    assert.equal(response.headers.has('X-Robots-Tag'), false, path);
+    assert.ok(page.includes('content="index,follow"'), path);
+    if (path.endsWith('/online/')) assert.ok(page.includes('data-game-slug="frontier-legends"'), path);
     assert.equal((page.match(/rel="canonical"/g) || []).length, 1);
     assert.ok(page.includes('rel="canonical" href="https://wwwstationcat.org' + path + '"'));
     assert.equal((page.match(/rel="alternate" hreflang=/g) || []).length, 2);
     const data = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
-    assert.equal(data['@type'], path.includes('starfall-trail') ? 'VideoGame' : 'CollectionPage');
+    assert.equal(data['@type'], (path.includes('starfall-trail') || path.includes('frontier-legends')) ? 'VideoGame' : 'CollectionPage');
     assert.equal(data.url, 'https://wwwstationcat.org' + path);
   }
   const about=await request('/en/about/');assert.equal(about.status,200);const html=await about.text();assert.match(html,/content="index,follow"/);assert.match(html,/canonical" href="https:\/\/wwwstationcat.org\/en\/about\//);

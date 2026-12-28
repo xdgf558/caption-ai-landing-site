@@ -147,19 +147,21 @@ test('scope check rejects existing example publications and malformed or duplica
   assert.throws(() => assessFirstLaunchContent(rows.slice(1)));
   assert.throws(() => assessFirstLaunchContent([rows[0], rows[0]]));
 });
-test('home replaces promotions with nine published game destinations in both locales', async () => {
+test('home replaces promotions with ten published game destinations in both locales', async () => {
   for (const prefix of ['', '/en']) {
     const response = await get(prefix + '/'); assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /data-showcase/);
-    assert.equal((html.match(/data-pin=/g) || []).length, 9);
+    assert.equal((html.match(/data-pin=/g) || []).length, 10);
+    assert.ok(html.includes('data-pin="frontier-legends"'));
+    assert.ok(html.includes('href="/games/frontier/"'));
     assert.ok(html.includes('data-pin="heaven-s-thunderforge"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/n58vqu-heaven-s-thunderforge"'));
     assert.ok(html.includes('data-pin="affix-outbreak-greed"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/fsdgkg-affix-outbreak-greed"'));
     assert.ok(html.includes('data-pin="ashfall-outpost"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/js4bht-ashfall-outpost"'));
-    assert.equal((html.match(/class="tile"/g) || []).length, 9);
+    assert.equal((html.match(/class="tile"/g) || []).length, 10);
     assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
     assert.ok(html.includes('href="' + prefix + '/games/"'));
     assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
@@ -215,7 +217,7 @@ test('actual pruned Assets and game-only local publications produce both languag
 
 test('both languages serve downloadable QR cards and X intents pointing at each canonical game', async () => {
   for (const [prefix, locale] of [['','zh-Hant'],['/en','en']]) {
-    for (const slug of ['reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost','affix-outbreak-greed','heaven-s-thunderforge']) {
+    for (const slug of ['frontier-legends','reed-hat-angler','cat-life-game','cat-life-game/mac','starfall-miner','starfall-trail','antique-coin-match','boba-tycoon','ashfall-outpost','affix-outbreak-greed','heaven-s-thunderforge']) {
       const path = prefix + '/games/' + slug + '/';
       const card = '/images/games/island/share/' + locale + '/' + slug.replace('/', '-') + '.jpg';
       const detail = await get(path);
@@ -346,6 +348,12 @@ test('retired music pages leave games, members and search online without music d
       const list = await request(prefix + '/games/' + category + '/');
       assert.equal(list.status, 200);
       const html = await list.text();
+      assert.equal(html.includes('data-game-slug="frontier-legends"'), category === 'online');
+      if (category === 'online') {
+        assert.ok(html.includes('href="/games/frontier/"'));
+        assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
+        assert.doesNotMatch(html, /目前還沒有網路遊戲|No online games yet/);
+      }
       for (const { slug } of soloGames) {
         assert.equal(html.includes(`data-game-slug="${slug}"`), category === 'single-player', slug);
       }
