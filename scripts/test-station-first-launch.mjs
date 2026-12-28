@@ -358,7 +358,7 @@ test('retired music pages leave games, members and search online without music d
         assert.ok(html.includes('href="/games/frontier-2a/"'));
         assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
         assert.doesNotMatch(html, /目前還沒有網路遊戲|No online games yet|原版免登入|No login needed|href="\/games\/frontier\/"/);
-        assert.match(html, /進入 2A|Play 2A/);
+        assert.match(html, /進入 2B|Play 2B/);
       }
       for (const { slug } of soloGames) {
         assert.equal(html.includes(`data-game-slug="${slug}"`), category === 'single-player', slug);

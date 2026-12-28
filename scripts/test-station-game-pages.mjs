@@ -25,7 +25,7 @@ test('game genres group the same titles in both languages and leave an empty cat
   }
 });
 
-for (const [prefix, locale] of locales) test(locale + ': the two online entries keep Google sign-in and the 2A invitation separate', async () => {
+for (const [prefix, locale] of locales) test(locale + ': the two online entries keep Google sign-in and the 2B invitation separate', async () => {
   const route = stationGameRoute(prefix + '/games/online/');
   const page = async () => ({ items: [], nextCursor: null });
   const catalog = await readGameCatalog(route, null, page);
@@ -43,6 +43,8 @@ for (const [prefix, locale] of locales) test(locale + ': the two online entries 
   assert.ok(html.includes('href="/games/frontier-2a/"'));
   assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
   assert.match(html, /邀請碼|Invitation code/);
+  assert.ok(html.includes(locale === 'en' ? 'Play 2B' : '進入 2B'));
+  assert.doesNotMatch(html, /進入 2A|Play 2A|2A ·/);
   assert.doesNotMatch(html, /frontier-lab|href="\/games\/frontier\/"|原版|Original|api\/games|data-library/);
   const single = renderGamePage({ ...route, mode: 'catalog', items: [catalog.items[1]] });
   assert.match(single, /class="library is-online"/);

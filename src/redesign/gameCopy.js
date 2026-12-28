@@ -220,8 +220,8 @@ export const gamePlatformCopy = {
         cta: '進入山河夜行', shortCta: '進入洛陽',
       },
       frontierWeb: {
-        title: '2A · 三地探索', intro: '登入網站會員後，用邀請碼開啟雲端角色。',
-        cta: '進入 2A', shortCta: '進入 2A',
+        title: '2B · 自製機械', intro: '登入網站會員後，用邀請碼開啟雲端角色。',
+        cta: '進入 2B', shortCta: '進入 2B',
       },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '第一錘落下，看看這爐仙材能煉出什麼。',
@@ -322,8 +322,8 @@ export const gamePlatformCopy = {
         cta: 'Play Shanhe Yexing', shortCta: 'Enter Luoyang',
       },
       frontierWeb: {
-        title: '2A · Three regions', intro: 'Sign in and use an invitation code to start your cloud save.',
-        cta: 'Play 2A', shortCta: 'Play 2A',
+        title: '2B · Inventions', intro: 'Sign in and use an invitation code to start your cloud save.',
+        cta: 'Play 2B', shortCta: 'Play 2B',
       },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play', intro: 'Take your first swing and see what comes out of the forge.',
@@ -369,7 +369,7 @@ export const gameFeatureCopy = {
     shanheWarrior: { title: '武者 · 橫刀破陣', text: '披重甲迎敵，連用「橫斬」壓住陣腳，再蓄力使出「破陣」，擊碎首領的防禦。' },
     shanheMage: { title: '方士 · 引雷御火', text: '與敵人拉開距離，揮動靈杖施展「雷引」，再讓「流火」落入敵陣。' },
     shanheHealer: { title: '靈祝 · 畫符回春', text: '揮動拂塵，以「靈符」迎敵。血量告急時，留一手「回春」救急。' },
-    frontierGather: { title: '帶著工具越過山口', text: '綁好工具頭與木柄，穿過竹澤灣，往赤鐵嶺尋找礦石。' },
+    frontierGather: { title: '造一輛能渡河的車', text: '在工作臺做好底板、輪子和貨斗，裝上浮筒，試試能不能載著五塊鐵礦渡過竹澤灣。' },
     frontierHome: { title: '留一處落腳的地方', text: '在家園畫好施工圖，安排房間、木箱與工作臺的位置。' },
     frontierKiln: { title: '帶礦石回家開窯', text: '備好原料和燃料，趁燒製時出門採集，回來再領取成品。' },
     anglerLakes: { chip: '三湖游釣', title: '三座湖泊與天色流轉', text: '漫遊水流平緩的蘆花湖、秋意盎然的楓峽湖與霜雪晶瑩的霜鏡湖，體驗晴雨雪夜下的不同魚訊。' },
@@ -413,7 +413,7 @@ export const gameFeatureCopy = {
     shanheWarrior: { title: 'Warrior · 武者', text: 'Hold the front line in heavy armor. Chain sweeping slashes, then charge a strike to break a boss’s guard.' },
     shanheMage: { title: 'Mage · 方士', text: 'Keep your distance and raise your staff. Call down lightning, then follow it with a shower of fire.' },
     shanheHealer: { title: 'Healer · 靈祝', text: 'Cast talismans with a flick of your whisk. When your health drops, use Rejuvenation to recover.' },
-    frontierGather: { title: 'Cross the pass', text: 'Fit a tool head to a wooden handle and follow the trails through the bay to the iron deposits.' },
+    frontierGather: { title: 'Build a cart that floats', text: 'Craft a deck, wheels and a bin. Fit pontoons and see if your cart can ferry five iron ore across the bay.' },
     frontierHome: { title: 'Make a home', text: 'Plan a room, place a chest and set up a workbench close to your supplies.' },
     frontierKiln: { title: 'Fire up the kiln', text: 'Load ore and fuel, head out to gather supplies and return to collect the finished batch.' },
     anglerLakes: { chip: '3 lakes', title: 'Three lakes & shifting skies', text: 'Travel across calm Reed Lake, autumn Maple Lake, and icy Frost Lake as mist, rain, dusk, and snow shift rare bites.' },
