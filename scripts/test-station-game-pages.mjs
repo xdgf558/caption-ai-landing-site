@@ -32,7 +32,8 @@ for (const [prefix, locale] of locales) test(locale + ': the two online entries 
   const html = renderGamePage({ ...route, mode: 'catalog', ...catalog });
   assert.equal(catalog.emptyCategory, false);
   assert.deepEqual(catalog.items.map(game => game.slug), ['shanhe-yexing', 'frontier-legends']);
-  const shanhe = html.match(/<article data-game-slug="shanhe-yexing">([\s\S]*?)<\/article>/)?.[1];
+  const shanhe = html.match(/<article data-game-slug="shanhe-yexing"\s*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(shanhe, 'missing Shanhe Yexing online game panel');
   assert.ok(shanhe.includes('href="https://stationcat.cloud.run/" target="_blank" rel="noopener noreferrer"'));
   assert.ok(shanhe.includes('href="' + prefix + '/games/shanhe-yexing/"'));
   assert.ok(shanhe.includes(locale === 'en' ? 'Shanhe Yexing' : '山河夜行'));
