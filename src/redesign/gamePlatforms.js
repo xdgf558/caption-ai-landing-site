@@ -153,6 +153,40 @@ export const GAMES_HUB_ART = {
 };
 
 export const GAME_RELEASES = {
+  'frontier-legends': {
+    category: 'online',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '拓荒者傳奇',
+        summary: '在松溪谷撿起第一塊燧石，做一把手斧。把舊營屋改成家，再帶著自製的工具踏上山路。',
+        featuresKicker: '三地探索',
+        featuresTitle: '從松溪谷到赤鐵嶺',
+        platformsIntro: '原版可以直接試玩。2A 需先登入網站，首次遊玩時輸入邀請碼。',
+        languages: '繁體中文、英文',
+        notesLabel: '如何接續進度',
+        notesText: '原版存檔留在這台裝置。2A 另建雲端角色，換裝置前請在「角色存檔」選擇「立即保存」，等到待確認筆數歸零。',
+      },
+      en: {
+        title: 'Frontier Legends',
+        summary: 'Pick up flint in Pinevale and make your first axe. Turn the old cabin into a home, then head into the hills with tools of your own design.',
+        featuresKicker: 'Three regions',
+        featuresTitle: 'Beyond Pinevale',
+        platformsIntro: 'Play the original without signing in. For 2A, sign in to Station Cat and enter an invitation code on your first visit.',
+        languages: 'Traditional Chinese and English',
+        notesLabel: 'Continuing your journey',
+        notesText: 'The original saves on this device. In 2A, start a separate cloud character. Before switching devices, choose Save now and wait for zero pending actions.',
+      },
+    },
+    art: {
+      key: { url: '/images/games/island/frontier.webp', width: 1200, height: 675 },
+      screen: { url: '/images/games/frontier-legends/pinevale.webp', width: 1280, height: 720 },
+    },
+    features: [{ key: 'frontierGather' }, { key: 'frontierHome' }, { key: 'frontierKiln' }],
+    channels: [{ id: 'frontier-web', platform: 'web', status: 'live', primary: true,
+      href: '/games/frontier/', copyKey: 'frontierWeb' }],
+  },
   'cat-life-game': {
     category: 'single-player',
     webRetired: true,

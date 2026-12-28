@@ -10,7 +10,7 @@ test('game genres group the same titles in both languages and leave an empty cat
     casual: ['reed-hat-angler', 'antique-coin-match'],
     simulation: ['heaven-s-thunderforge', 'boba-tycoon', 'cat-life-game'],
     action: ['affix-outbreak-greed', 'starfall-trail'],
-    survival: ['ashfall-outpost', 'starfall-miner'],
+    survival: ['frontier-legends', 'ashfall-outpost', 'starfall-miner'],
   };
   for (const [prefix,locale] of locales) {
     const items = Object.values(expected).flat().map(slug => ({ slug, href: `${prefix}/games/${slug}/` }));
@@ -25,6 +25,27 @@ test('game genres group the same titles in both languages and leave an empty cat
   }
 });
 
+for (const [prefix, locale] of locales) test(locale + ': the online feature launches the version picker without a member request', async () => {
+  const route = stationGameRoute(prefix + '/games/online/');
+  const page = async () => ({ items: [], nextCursor: null });
+  const catalog = await readGameCatalog(route, null, page);
+  const html = renderGamePage({ ...route, mode: 'catalog', ...catalog });
+  assert.equal(catalog.emptyCategory, false);
+  assert.equal((html.match(/data-game-slug="frontier-legends"/g) || []).length, 1);
+  assert.ok(html.includes('href="/games/frontier/"'));
+  assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
+  assert.match(html, /邀請碼|by invite/);
+  assert.doesNotMatch(html, /frontier-lab|frontier-2a|api\/games|data-library/);
+  const continuation = await readGameCatalog(route, 'page2', page);
+  assert.deepEqual(continuation.items, []);
+  const multi = await readGameCatalog(route, null, async () => ({ items: [
+    { slug: 'second-online', category: 'online', title: 'Second', href: '/games/second-online/' }
+  ], nextCursor: null }));
+  const grid = renderGamePage({ ...route, mode: 'catalog', ...multi });
+  assert.match(grid, /data-library/);
+  assert.match(grid, /data-game-slug="second-online"/);
+  assert.match(grid, /data-game-slug="frontier-legends"/);
+});
 test('category listing skips source batches with no matches and retains the next unscanned cursor', async () => {
   const route = stationGameRoute('/en/games/online/');
   const seen = [];
@@ -32,7 +53,7 @@ test('category listing skips source batches with no matches and retains the next
     seen.push(cursor);
     if (!cursor) return { items: Array.from({ length: 20 }, (_, i) => ({ slug: 'solo-' + i, category: 'single-player' })), nextCursor: 'second' };
     return { items: [{ slug: 'co-op', category: 'online', title: 'Co-op', href: '/en/games/co-op/' }], nextCursor: 'third' };
-  });
+  }, () => []);
   assert.deepEqual(seen, [null, 'second']);
   assert.equal(catalog.emptyCategory, false);
   assert.deepEqual(catalog.items.map(game => game.slug), ['co-op']);
@@ -43,7 +64,7 @@ test('category listing skips source batches with no matches and retains the next
 test('limited category scan distinguishes an unfinished page from a genuinely empty category', async () => {
   const route = stationGameRoute('/games/online/');
   let reads = 0;
-  const partial = await readGameCatalog(route, null, async () => ({ items: [], nextCursor: 'page' + ++reads }));
+  const partial = await readGameCatalog(route, null, async () => ({ items: [], nextCursor: 'page' + ++reads }), () => []);
   assert.equal(reads, 3);
   assert.equal(partial.emptyCategory, false);
   const html = renderGamePage({ mode: 'catalog', ...route, ...partial });
@@ -51,7 +72,7 @@ test('limited category scan distinguishes an unfinished page from a genuinely em
   assert.ok(html.includes('/games/online/?cursor=page3'));
   const last = async () => ({ items: [], nextCursor: null });
   assert.equal((await readGameCatalog(route, partial.nextCursor, last)).emptyCategory, false);
-  const empty = await readGameCatalog(route, null, last);
+  const empty = await readGameCatalog(route, null, last, () => []);
   assert.equal(empty.emptyCategory, true);
   const emptyPage = renderGamePage({ mode: 'catalog', ...route, ...empty });
   assert.match(emptyPage, /目前還沒有網路遊戲/);

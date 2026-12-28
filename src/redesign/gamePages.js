@@ -53,14 +53,14 @@ async function template(request, env, model, status) {
 }
 // Category filtering happens after the content API has paginated the source.
 // Skip empty batches, but bound the number of reads under the request deadline.
-export async function readGameCatalog({ locale, category }, cursor, readPage) {
+export async function readGameCatalog({ locale, category }, cursor, readPage, staticGames = staticCatalogItems) {
   const maxBatches = 3;
   let nextCursor = cursor, items;
   for (let batch = 0; batch < maxBatches; batch++) {
     const page = await readPage(nextCursor);
     const games = page.items || [];
     const slugs = new Set(games.map(game => game.slug));
-    const extras = nextCursor ? [] : staticCatalogItems(locale).filter(game => !slugs.has(game.slug));
+    const extras = nextCursor ? [] : staticGames(locale).filter(game => !slugs.has(game.slug));
     items = islandItems([...games, ...extras], locale, category);
     nextCursor = page.nextCursor;
     if (!category || items.length || !nextCursor) break;

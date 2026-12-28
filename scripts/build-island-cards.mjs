@@ -31,7 +31,7 @@ for (const locale of stationLocales) {
       const margin = (270 - qr.getModuleCount() * 6) / 2;
       if (margin < 24) throw new Error('Share URL exceeds the card QR area: ' + url);
       const input = Buffer.from(qr.createDataURL(6,margin).split(',')[1], 'base64');
-      const cover = await sharp('public' + entry.cover).resize(582,600).png().toBuffer();
+      const cover = await sharp('public' + entry.cover).resize(582,600,{position:entry.place.art === 'frontier' ? 'east' : 'centre'}).png().toBuffer();
       const mark = await sharp('public/images/station-gentle/cat-mark.webp').resize(44,44)
         .extend({top:6,bottom:6,left:6,right:6,background:'#fff'}).flatten({background:'#fff'})
         .composite([{input:Buffer.from('<svg width="56" height="56"><rect width="56" height="56" rx="16"/></svg>'),blend:'dest-in'}]).png().toBuffer();
@@ -62,7 +62,7 @@ for (const locale of stationLocales) {
 
 // Small covers for the home page picker.
 await mkdir('public/images/games/island/small', {recursive:true});
-for (const name of ['angler','thunderforge','affix','ashfall','boba','miner','cat','coin','tank']) {
+for (const name of ['angler','thunderforge','frontier','affix','ashfall','boba','miner','cat','coin','tank']) {
   await sharp(`public/images/games/island/${name}.webp`).resize(360,360,{fit:'outside',withoutEnlargement:true}).webp({quality:76}).toFile(`public/images/games/island/small/${name}.webp`);
 }
 

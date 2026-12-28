@@ -215,6 +215,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
+      frontierWeb: {
+        title: '瀏覽器試玩', intro: '在同一個入口選擇「原版 · 松溪谷」或「2A · 三地探索」。',
+        cta: '選擇版本', shortCta: '立即試玩',
+      },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '第一錘落下，看看這爐仙材能煉出什麼。',
         cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，在手機上開爐煉器。',
@@ -309,6 +313,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
+      frontierWeb: {
+        title: 'Play in your browser', intro: 'Choose Original · Pinevale or 2A · Three regions on the title screen.',
+        cta: 'Choose a version', shortCta: 'Play now',
+      },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play', intro: 'Take your first swing and see what comes out of the forge.',
         cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to forge on your phone.',
@@ -350,6 +358,9 @@ export const gameFeatureCopy = {
     trailTanks: { chip: '三款戰車', title: '山貓、熔岩，還是鐵砧？', text: '要從側面繞過去，選山貓輕坦。想貼近敵人就開熔岩噴火車，或者用鐵砧在必經之路布雷。' },
     trailWorkshop: { chip: '車間改裝', title: '八級車間與雙副武器', text: '自由強化主砲與裝甲，搭配星隼導彈、震環發射器與專屬技能樹，打造順手的火力配置。' },
     trailSeason: { chip: '賽季遠征', title: '賽季遠征與排行挑戰', text: '主線之外開啟高強度賽季遠征玩法，挑戰連戰極限並衝擊排行榜名次，贏取限定獎勵。' },
+    frontierGather: { title: '帶著工具越過山口', text: '綁好工具頭與木柄，穿過竹澤灣，往赤鐵嶺尋找礦石。' },
+    frontierHome: { title: '留一處落腳的地方', text: '在家園畫好施工圖，安排房間、木箱與工作臺的位置。' },
+    frontierKiln: { title: '帶礦石回家開窯', text: '備好原料和燃料，趁燒製時出門採集，回來再領取成品。' },
     anglerLakes: { chip: '三湖游釣', title: '三座湖泊與天色流轉', text: '漫遊水流平緩的蘆花湖、秋意盎然的楓峽湖與霜雪晶瑩的霜鏡湖，體驗晴雨雪夜下的不同魚訊。' },
     anglerCast: { chip: '控線手感', title: '等浮漂沉下去', text: '按住收線。魚突然往外衝時，趕在張力進入紅區前鬆手，等牠慢下來再收。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
@@ -388,6 +399,9 @@ export const gameFeatureCopy = {
     trailTanks: { chip: '3 tanks', title: 'Flank, charge or set a trap?', text: 'Pick the light tank to flank an enemy, close in with a flamethrower or place mines along the route ahead.' },
     trailWorkshop: { chip: 'Workshop', title: '8-tier upgrades & twin weapons', text: 'Upgrade armor and cannons, equip Starhawk Missiles or Shockring Launchers, and customize skill trees.' },
     trailSeason: { chip: 'Expedition', title: 'Seasonal expeditions', text: 'Push past the main story in high-intensity seasonal runs and climb the leaderboard for exclusive rewards.' },
+    frontierGather: { title: 'Cross the pass', text: 'Fit a tool head to a wooden handle and follow the trails through the bay to the iron deposits.' },
+    frontierHome: { title: 'Make a home', text: 'Plan a room, place a chest and set up a workbench close to your supplies.' },
+    frontierKiln: { title: 'Fire up the kiln', text: 'Load ore and fuel, head out to gather supplies and return to collect the finished batch.' },
     anglerLakes: { chip: '3 lakes', title: 'Three lakes & shifting skies', text: 'Travel across calm Reed Lake, autumn Maple Lake, and icy Frost Lake as mist, rain, dusk, and snow shift rare bites.' },
     anglerCast: { chip: 'Tension reel', title: 'Watch the float', text: 'Hold to reel in when the float dips. If the fish bolts, release before the tension reaches red and reel again when it slows.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },

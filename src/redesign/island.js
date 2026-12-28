@@ -49,6 +49,10 @@ const places = {
     short: { en: 'Thunderforge' },
     zh: ['天劫煉器宗', '煉器養成', '引雷煉出法寶，上照妖臺挑戰大聖分身。', 'TapTap Play · 瀏覽器即玩'],
     en: ["Heaven's Thunderforge", 'Relic crafting', 'Forge a relic with lightning and face the Monkey King’s double.', 'TapTap Play · Browser'] },
+  'frontier-legends': { art: 'frontier', genre: 'survival', tile: 'large', action: 'try', alias: '拓荒者传奇 松溪谷 家園 建造 探索',
+    short: { en: 'Frontier' },
+    zh: ['拓荒者傳奇', '探索建造', '從松溪谷出發，親手造一把斧頭，蓋一間小屋，再去赤鐵嶺尋礦。', '原版免登入 · 2A 雲端存檔需邀請碼'],
+    en: ['Frontier Legends', 'Exploration & building', 'Make an axe, build a cabin in Pinevale and trek into the hills for iron.', 'Original · No login needed. 2A · Cloud saves by invite.'] },
   'affix-outbreak-greed': { art: 'affix', genre: 'action', tile: 'tall', action: 'play', alias: '词条失控：贪婪试炼 3D 肉鸽 roguelike roguelite',
     short: { 'zh-Hant': '詞條失控', en: 'Affix Outbreak' },
     zh: ['詞條失控：貪婪試煉', '動作肉鴿', '打倒寶箱王，帶走金幣還是再闖一層？', 'TapTap Play · 瀏覽器即玩'],
@@ -128,6 +132,25 @@ function renderTile(game, c) {
   </article>`;
 }
 
+function heroPanel(game, model, c, i, listing = false) {
+  const launch = launchLink(game, c);
+  const line = game.slug === 'cat-life-game' ? e(game.line).replace('Mac', `<a href="${catDiaryMacHref(model.locale)}">Mac</a>`) : e(game.line);
+  return `<article ${listing ? `data-game-slug="${e(game.slug)}"` : `id="info-${game.slug}" data-info="${game.slug}"`} ${i ? 'hidden' : ''}>
+    <img class="hero-glow" src="${smallCover(game)}" alt="" loading="lazy" decoding="async">
+    ${largeArt(game, 'hero-art', { lazy: i > 0 })}
+    <div class="hero-copy">
+      <p class="hero-genre">${e(game.genre)}</p>
+      <h2>${e(game.name)}</h2>
+      <p class="hero-teaser">${e(game.teaser)}</p>
+      <div class="hero-actions">
+        <a class="is-btn is-primary" ${launch.attrs}>${launch.external ? icon('play') : ''}${launch.label}</a>
+        <a class="is-btn" href="${e(game.href)}">${c.detail}</a>
+      </div>
+      <small>${line}</small>
+    </div>
+  </article>`;
+}
+
 export function renderHome(model) {
   const c = islandCopy[model.locale];
   const games = model.items.filter(g => g.place);
@@ -138,24 +161,7 @@ export function renderHome(model) {
   return `<section class="home" data-showcase>
     <header class="home-head"><h1>${c.home}</h1><p>${c.choose}</p></header>
     <div class="hero" aria-live="polite">
-      ${games.map((game, i) => {
-        const launch = launchLink(game, c);
-        const line = game.slug === 'cat-life-game' ? e(game.line).replace('Mac', `<a href="${catDiaryMacHref(model.locale)}">Mac</a>`) : e(game.line);
-        return `<article id="info-${game.slug}" data-info="${game.slug}" ${i ? 'hidden' : ''}>
-          <img class="hero-glow" src="${smallCover(game)}" alt="" loading="lazy" decoding="async">
-          ${largeArt(game, 'hero-art', { lazy: i > 0 })}
-          <div class="hero-copy">
-            <p class="hero-genre">${e(game.genre)}</p>
-            <h2>${e(game.name)}</h2>
-            <p class="hero-teaser">${e(game.teaser)}</p>
-            <div class="hero-actions">
-              <a class="is-btn is-primary" ${launch.attrs}>${launch.external ? icon('play') : ''}${launch.label}</a>
-              <a class="is-btn" href="${e(game.href)}">${c.detail}</a>
-            </div>
-            <small>${line}</small>
-          </div>
-        </article>`;
-      }).join('')}
+      ${games.map((game, i) => heroPanel(game, model, c, i)).join('')}
     </div>
     <nav class="picker" aria-label="${c.pick}">
       ${games.map((game, i) => `<a href="${e(game.href)}" data-home-game="${game.slug}" data-pin="${game.slug}" aria-controls="info-${game.slug}" aria-current="${i === 0}">
@@ -196,6 +202,12 @@ export function renderLibrary(model) {
   const games = model.items.map(g => g.platforms ? g : islandGame(g, model.locale));
   const platforms = [...new Set(games.flatMap(g => g.platforms))];
   const heading = c[model.category || 'catalog'];
+  if (model.category === 'online' && games.length === 1 && !model.nextCursor && games[0].place) {
+    return `<section class="library is-online">
+      <header class="is-tools"><h1>${heading}</h1></header>
+      <div class="hero">${heroPanel(games[0], model, c, 0, true)}</div>
+    </section>`;
+  }
   const emptyOnline = model.category === 'online' && model.emptyCategory && !games.length && !model.nextCursor;
   const emptyLabel = model.nextCursor || (model.category && model.emptyCategory === false) ? c.noPageMatches : c.noGames;
   const more = model.nextCursor ? `<a class="is-btn" href="${list}${model.category ? model.category + '/' : ''}?cursor=${encodeURIComponent(model.nextCursor)}">${c.more}</a>` : '';

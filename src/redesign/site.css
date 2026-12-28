@@ -135,6 +135,7 @@ html:has(body.station-island,body.site-page) { background:#0b0b0d; scroll-paddin
 .tile[data-tile=split] .tile-teaser { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; margin-top:10px }
 .tile[data-tile=split] .tile-play { position:absolute; right:12px; bottom:12px }
 /* Focal points for cropped art */
+[data-art=frontier] { object-position:86% 45% }
 [data-art=affix] { object-position:50% 28% }
 [data-art=ashfall] { object-position:50% 15% }
 [data-art=angler] { object-position:50% 32% }
