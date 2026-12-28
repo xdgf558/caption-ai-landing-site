@@ -215,6 +215,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: '支援桌面與手機瀏覽器直接暢玩，也可掃描二維碼在手機打開。',
       },
+      shanheWeb: {
+        title: '洛陽服', intro: '第一章「洛陽遺城」',
+        cta: '進入山河夜行', shortCta: '進入洛陽',
+      },
       frontierWeb: {
         title: '2A · 三地探索', intro: '登入網站會員後，用邀請碼開啟雲端角色。',
         cta: '進入 2A', shortCta: '進入 2A',
@@ -313,6 +317,10 @@ export const gamePlatformCopy = {
         shortCta: 'TapTap Play',
         steps: 'Playable on desktop and mobile browsers, or scan the QR code on your phone.',
       },
+      shanheWeb: {
+        title: 'Luoyang server', intro: 'Chapter one begins in the ruins of Luoyang.',
+        cta: 'Play Shanhe Yexing', shortCta: 'Enter Luoyang',
+      },
       frontierWeb: {
         title: '2A · Three regions', intro: 'Sign in and use an invitation code to start your cloud save.',
         cta: 'Play 2A', shortCta: 'Play 2A',
@@ -358,6 +366,9 @@ export const gameFeatureCopy = {
     trailTanks: { chip: '三款戰車', title: '山貓、熔岩，還是鐵砧？', text: '要從側面繞過去，選山貓輕坦。想貼近敵人就開熔岩噴火車，或者用鐵砧在必經之路布雷。' },
     trailWorkshop: { chip: '車間改裝', title: '八級車間與雙副武器', text: '自由強化主砲與裝甲，搭配星隼導彈、震環發射器與專屬技能樹，打造順手的火力配置。' },
     trailSeason: { chip: '賽季遠征', title: '賽季遠征與排行挑戰', text: '主線之外開啟高強度賽季遠征玩法，挑戰連戰極限並衝擊排行榜名次，贏取限定獎勵。' },
+    shanheWarrior: { title: '武者 · 橫刀破陣', text: '披重甲迎敵，連用「橫斬」壓住陣腳，再蓄力使出「破陣」，擊碎首領的防禦。' },
+    shanheMage: { title: '方士 · 引雷御火', text: '與敵人拉開距離，揮動靈杖施展「雷引」，再讓「流火」落入敵陣。' },
+    shanheHealer: { title: '靈祝 · 畫符回春', text: '揮動拂塵，以「靈符」迎敵。血量告急時，留一手「回春」救急。' },
     frontierGather: { title: '帶著工具越過山口', text: '綁好工具頭與木柄，穿過竹澤灣，往赤鐵嶺尋找礦石。' },
     frontierHome: { title: '留一處落腳的地方', text: '在家園畫好施工圖，安排房間、木箱與工作臺的位置。' },
     frontierKiln: { title: '帶礦石回家開窯', text: '備好原料和燃料，趁燒製時出門採集，回來再領取成品。' },
@@ -399,6 +410,9 @@ export const gameFeatureCopy = {
     trailTanks: { chip: '3 tanks', title: 'Flank, charge or set a trap?', text: 'Pick the light tank to flank an enemy, close in with a flamethrower or place mines along the route ahead.' },
     trailWorkshop: { chip: 'Workshop', title: '8-tier upgrades & twin weapons', text: 'Upgrade armor and cannons, equip Starhawk Missiles or Shockring Launchers, and customize skill trees.' },
     trailSeason: { chip: 'Expedition', title: 'Seasonal expeditions', text: 'Push past the main story in high-intensity seasonal runs and climb the leaderboard for exclusive rewards.' },
+    shanheWarrior: { title: 'Warrior · 武者', text: 'Hold the front line in heavy armor. Chain sweeping slashes, then charge a strike to break a boss’s guard.' },
+    shanheMage: { title: 'Mage · 方士', text: 'Keep your distance and raise your staff. Call down lightning, then follow it with a shower of fire.' },
+    shanheHealer: { title: 'Healer · 靈祝', text: 'Cast talismans with a flick of your whisk. When your health drops, use Rejuvenation to recover.' },
     frontierGather: { title: 'Cross the pass', text: 'Fit a tool head to a wooden handle and follow the trails through the bay to the iron deposits.' },
     frontierHome: { title: 'Make a home', text: 'Plan a room, place a chest and set up a workbench close to your supplies.' },
     frontierKiln: { title: 'Fire up the kiln', text: 'Load ore and fuel, head out to gather supplies and return to collect the finished batch.' },

@@ -9,7 +9,7 @@ test('game genres group the same titles in both languages and leave an empty cat
   const expected = {
     casual: ['reed-hat-angler', 'antique-coin-match'],
     simulation: ['heaven-s-thunderforge', 'boba-tycoon', 'cat-life-game'],
-    action: ['affix-outbreak-greed', 'starfall-trail'],
+    action: ['shanhe-yexing', 'affix-outbreak-greed', 'starfall-trail'],
     survival: ['frontier-legends', 'ashfall-outpost', 'starfall-miner'],
   };
   for (const [prefix,locale] of locales) {
@@ -25,17 +25,28 @@ test('game genres group the same titles in both languages and leave an empty cat
   }
 });
 
-for (const [prefix, locale] of locales) test(locale + ': the online feature opens the 2A invitation screen without a member request', async () => {
+for (const [prefix, locale] of locales) test(locale + ': the two online entries keep Google sign-in and the 2A invitation separate', async () => {
   const route = stationGameRoute(prefix + '/games/online/');
   const page = async () => ({ items: [], nextCursor: null });
   const catalog = await readGameCatalog(route, null, page);
   const html = renderGamePage({ ...route, mode: 'catalog', ...catalog });
   assert.equal(catalog.emptyCategory, false);
+  assert.deepEqual(catalog.items.map(game => game.slug), ['shanhe-yexing', 'frontier-legends']);
+  const shanhe = html.match(/<article data-game-slug="shanhe-yexing"\s*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(shanhe, 'missing Shanhe Yexing online game panel');
+  assert.ok(shanhe.includes('href="https://stationcat.cloud.run/" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(shanhe.includes('href="' + prefix + '/games/shanhe-yexing/"'));
+  assert.ok(shanhe.includes(locale === 'en' ? 'Shanhe Yexing' : '山河夜行'));
+  assert.match(shanhe, /Google/);
+  assert.doesNotMatch(shanhe, /邀請碼|Invitation code|frontier-2a/);
   assert.equal((html.match(/data-game-slug="frontier-legends"/g) || []).length, 1);
   assert.ok(html.includes('href="/games/frontier-2a/"'));
   assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
   assert.match(html, /邀請碼|Invitation code/);
   assert.doesNotMatch(html, /frontier-lab|href="\/games\/frontier\/"|原版|Original|api\/games|data-library/);
+  const single = renderGamePage({ ...route, mode: 'catalog', items: [catalog.items[1]] });
+  assert.match(single, /class="library is-online"/);
+  assert.doesNotMatch(single, /stationcat\.cloud\.run/);
   const continuation = await readGameCatalog(route, 'page2', page);
   assert.deepEqual(continuation.items, []);
   const multi = await readGameCatalog(route, null, async () => ({ items: [
