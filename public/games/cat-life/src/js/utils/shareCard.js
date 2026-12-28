@@ -192,7 +192,7 @@
   function create(model) {
     return Promise.all([
       loadImage(assetRoot + "station-letter.webp"),
-      loadImage(new URL("/images/optimized/station-cat-logo-1668c2e5-320.webp", document.baseURI).href),
+      loadImage(new URL("/images/optimized/station-cat-logo-98fbbd10-320.webp", document.baseURI).href),
       loadQR(), loadTitleFont()
     ]).then(function (assets) {
       var canvas = paint(model, assets[0], assets[1]);

@@ -17,7 +17,7 @@ test('keeps the localized mobile homepage navigation in an equal two-by-two grid
         <header class="site-header">
           <nav class="nav-wrap">
             <a class="brand-mark" href="#">
-              <span class="brand-icon"><img src="http://127.0.0.1:4178/images/optimized/station-cat-logo-1668c2e5-160.webp" alt="" width="34" height="34"></span>
+              <span class="brand-icon"><img src="http://127.0.0.1:4178/images/optimized/station-cat-logo-98fbbd10-160.webp" alt="" width="34" height="34"></span>
               <span>Station Cat</span>
             </a>
             <div class="nav-links">

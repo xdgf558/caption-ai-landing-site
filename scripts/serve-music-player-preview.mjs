@@ -176,7 +176,7 @@ const server = createServer(async (req, res) => {
       send(200, bytes, 'audio/wav', { 'Accept-Ranges': 'bytes' }); return;
     }
     if (url.pathname === '/brand.webp') {
-      send(200, await readFile(resolve(root, 'public/images/optimized/station-cat-logo-1668c2e5-160.webp')), 'image/webp'); return;
+      send(200, await readFile(resolve(root, 'public/images/optimized/station-cat-logo-98fbbd10-160.webp')), 'image/webp'); return;
     }
     const staticRoot = libraryPreview ? resolve(root, 'dist') : output;
     const file = resolve(staticRoot, '.' + decodeURIComponent(url.pathname) + (url.pathname.endsWith('/') ? 'index.html' : ''));

@@ -567,7 +567,7 @@ const clientConfig = {
               </div>
               <p>{ui.passwordDesc}</p>
               <div class="reader-account-profile">
-                <span class="reader-account-avatar" aria-hidden="true">{redesign ? <img src="/images/station-gentle/cat-mark.webp" alt="" width="24" height="24" /> : 'SC'}</span>
+                <span class="reader-account-avatar" aria-hidden="true">{redesign ? <img src="/images/station-gentle/cat-mark.webp?v=98fbbd10" alt="" width="24" height="24" /> : 'SC'}</span>
                 <p id="reader-account-email" class="reader-account-email"></p>
               </div>
               <form class="reader-password-form" id="reader-password-form">
@@ -1010,7 +1010,7 @@ const clientConfig = {
       cover.className = `reader-shelf-cover reader-shelf-cover--${variant % 4}`;
       cover.setAttribute('aria-hidden', 'true');
       if (readerClientConfig.redesign) {
-        const image = document.createElement('img'); image.src = '/images/station-gentle/cat-mark.webp';
+        const image = document.createElement('img'); image.src = '/images/station-gentle/cat-mark.webp?v=98fbbd10';
         image.alt = ''; image.width = image.height = 36; cover.append(image); return cover;
       }
       const mark = document.createElement('span');

@@ -1,4 +1,5 @@
 ---
+import StationIcons from '../components/StationIcons.astro';
 import { House, Music2, Link, Image, PanelsTopLeft, UserRound, ShoppingBag, History, Settings, ArrowLeft, Menu, X } from '@lucide/astro';
 const { title = '创作后台', active = 'content', services = false } = Astro.props;
 const primary = [
@@ -26,12 +27,13 @@ const secondary = [
     <link rel="stylesheet" href="/styles/admin-station-content.css" />
     <slot name="head" />
     <link rel="stylesheet" href="/styles/station-admin.css" />
+    <StationIcons />
   </head>
   <body class:list={['music-admin', 'station-admin', services && 'station-admin-services admin-v2-page']}>
     <a class="admin-skip" href="#admin-main">跳到工作区</a>
     <header class="admin-mobile-bar"><a href="/admin-v2/">Station Cat / 创作后台</a><button id="admin-menu" type="button" aria-controls="admin-rail" aria-expanded="false" aria-label="打开后台导航"><Menu size={22} /></button></header>
     <aside id="admin-rail" class="admin-rail" aria-label="创作后台导航">
-      <a class="admin-brand" href="/admin-v2/"><img src="/images/station-gentle/cat-mark.webp" width="42" height="42" alt="" /><span><strong>Station Cat</strong><span>创作后台</span></span></a>
+      <a class="admin-brand" href="/admin-v2/"><img src="/images/station-gentle/cat-mark.webp?v=98fbbd10" width="42" height="42" alt="" /><span><strong>Station Cat</strong><span>创作后台</span></span></a>
       <button id="admin-menu-close" type="button" class="admin-menu-close" aria-label="关闭后台导航"><X size={22} /></button>
       <nav class="admin-primary" aria-label="创作管理">{primary.map(([key, Icon, label, href]) => <a data-admin-nav={key} href={href as string} aria-current={active === key ? 'page' : undefined}><Icon size={22} strokeWidth={1.8} /><span>{label}</span></a>)}</nav>
       <nav class="admin-secondary" aria-label="站点服务">{secondary.map(([key, Icon, label, href]) => <a data-admin-nav={key} href={href as string} aria-current={active === key ? 'page' : undefined}><Icon size={22} strokeWidth={1.8} /><span>{label}</span></a>)}</nav>

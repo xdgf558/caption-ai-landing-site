@@ -53,9 +53,13 @@ assert.match(site, /xUrl:\s*'https:\/\/x\.com\/statiocat'/);
 assert.match(baseLayout, /property="og:image:type" content="image\/png"/);
 assert.match(baseLayout, /property="og:image:width" content="1200"/);
 assert.match(baseLayout, /property="og:image:height" content="630"/);
-assert.match(baseLayout, /rel="icon" href="\/favicon\.ico"/);
-assert.match(baseLayout, /rel="icon" href="\/favicon-64\.png"/);
-assert.match(baseLayout, /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
+const icons = await read('src/components/StationIcons.astro');
+for (const layout of ['BaseLayout', 'ProductNightLayout', 'StationBrandLayout', 'StationAdminLayout']) {
+  assert.match(await read(`src/layouts/${layout}.astro`), /<StationIcons \/>/);
+}
+assert.match(icons, /rel="icon" href="\/favicon\.ico\?v=98fbbd10"/);
+assert.match(icons, /rel="icon" href="\/favicon-64\.png\?v=98fbbd10"/);
+assert.match(icons, /rel="apple-touch-icon" href="\/apple-touch-icon\.png\?v=98fbbd10"/);
 
 for (const title of [
   'Station Cat｜獨立 App、連載小說、文章與觀察',
@@ -177,9 +181,9 @@ assert.match(worker, /LIMIT 50000/);
 assert.match(worker, /robots: 'noindex, follow'/);
 assert.match(worker, /const STATION_X_URL = 'https:\/\/x\.com\/statiocat'/);
 assert.doesNotMatch([site, home, footer, navigation, worker].join('\n'), /bketck/);
-assert.match(home, /station-cat-logo-1668c2e5-160\.webp/);
-assert.match(header, /station-cat-logo-1668c2e5-160\.webp/);
-assert.match(footer, /station-cat-logo-1668c2e5-160\.webp/);
+assert.match(home, /station-cat-logo-98fbbd10-160\.webp/);
+assert.match(header, /station-cat-logo-98fbbd10-160\.webp/);
+assert.match(footer, /station-cat-logo-98fbbd10-160\.webp/);
 assert.match(home, /simplecut-icon-0268e767/);
 assert.match(home, /offline-future-cover-96c3c463-360\.webp/);
 assert.doesNotMatch(home, /station-cat-logo\.png/);
@@ -194,8 +198,8 @@ for (const legacyLogo of [
   await assert.rejects(access(resolve(projectRoot, legacyLogo)));
 }
 for (const asset of [
-  'public/images/optimized/station-cat-logo-1668c2e5-160.webp',
-  'public/images/optimized/station-cat-logo-1668c2e5-320.webp',
+  'public/images/optimized/station-cat-logo-98fbbd10-160.webp',
+  'public/images/optimized/station-cat-logo-98fbbd10-320.webp',
   'public/images/optimized/simplecut-icon-0268e767-256.webp',
   'public/images/optimized/offline-future-cover-96c3c463-360.webp'
 ]) {
@@ -309,7 +313,12 @@ const readPngDimensions = async (path) => {
   return [buffer.readUInt32BE(16), buffer.readUInt32BE(20)];
 };
 
+const brand = await readFile(resolve(projectRoot, 'public/images/optimized/station-cat-logo-98fbbd10-160.webp'));
+for (const theme of ['station-gentle', 'home-night']) {
+  assert.deepEqual(await readFile(resolve(projectRoot, `public/images/${theme}/cat-mark.webp`)), brand);
+}
 const ico = await readFile(resolve(projectRoot, 'public/favicon.ico'));
+assert.deepEqual(ico.subarray(22), await readFile(resolve(projectRoot, 'public/favicon-64.png')));
 assert.deepEqual([...ico.subarray(0, 4)], [0, 0, 1, 0], 'favicon.ico has an invalid header');
 assert.deepEqual(await readPngDimensions('public/favicon-64.png'), [64, 64]);
 assert.deepEqual(await readPngDimensions('public/apple-touch-icon.png'), [180, 180]);

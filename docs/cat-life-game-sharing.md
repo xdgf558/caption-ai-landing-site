@@ -20,7 +20,7 @@ Production's existing game CSP permits `img-src data:` but not `blob:`. The prev
 ## Assets and licenses
 
 - `public/games/cat-life/src/assets/share/station-letter.webp`: 1080 × 1440, 158,472 bytes. Built-in ImageGen edit of the approved option 1; only overlay copy, logo copies and illustrative QR removed. Cottage, orange tabby, bow, lamp, flowers, signs and postal marks are retained. Compressed to WebP for shipping. Dynamic copy and real QR remain code-rendered.
-- `public/images/optimized/station-cat-logo-1668c2e5-320.webp`: actual existing Station Cat logo, reused twice. No generated replacement logo.
+- `public/images/optimized/station-cat-logo-98fbbd10-320.webp`: actual existing Station Cat logo, reused twice. No generated replacement logo.
 - `public/games/cat-life/src/assets/share/letter-title.ttf`: 10,628-byte Noto Serif SC Black subset; [Google Fonts CSS API](https://developers.google.com/fonts/docs/css2) `text=` request for `打工养猫日记Cat Life Diaryねこと暮らす日記Station Cat`. The SIL OFL license is beside the font. Only fixed game titles use this font. Body copy uses the existing system CJK stack; Latin display copy uses Georgia/serif fallback. Changing a fixed game title requires regenerating this subset.
 - `public/games/cat-life/src/js/vendor/qrcode.js`: exact local copy of the existing `qrcode-generator` 1.4.4 dependency; MIT notice retained. Loaded only after opening the modal. QR uses M correction, integer square modules and a white four-module quiet zone, with no logo overlay. `jsqr` is a dev-only independent decoder used to test exported PNGs and compressed 540px JPEGs.
 - Illustration, font and QR library are lazy-loaded. No mockup screenshots are shipped. Review screenshots live under ignored `test-results/share-card/`.

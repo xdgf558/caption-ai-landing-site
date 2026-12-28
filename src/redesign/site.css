@@ -38,7 +38,7 @@ html:has(body.station-island,body.site-page) { background:#0b0b0d; scroll-paddin
 .is-header nav a:is(:hover,[aria-current]) { color:var(--text) }
 .is-header nav a[aria-current] { background:var(--surface-2) }
 .is-wordmark { gap:10px; justify-self:start; font-size:19px; font-weight:750; letter-spacing:-.03em }
-.is-wordmark img, .sc-footer-brand img { width:32px; height:32px; padding:4px; object-fit:contain; background:#fff; border-radius:10px }
+.is-wordmark img, .sc-footer-brand img { width:32px; height:32px; object-fit:contain; border-radius:50% }
 .is-account { justify-self:end; gap:16px; white-space:nowrap }
 .is-account > a:not(.is-member):hover, .is-languages summary:hover { color:var(--link) }
 .is-account > a[aria-current]:not(.is-member) { color:var(--link) }
@@ -284,7 +284,7 @@ html:has(body.station-island,body.site-page) { background:#0b0b0d; scroll-paddin
   .is-header nav a { min-height:40px; padding:0 12px }
   .is-account { gap:clamp(8px,3vw,16px); font-size:14px }
   .is-wordmark { font-size:17px; gap:8px }
-  .is-wordmark img { width:28px; height:28px; border-radius:8px }
+  .is-wordmark img { width:28px; height:28px }
   .is-header .is-member { padding:0 13px; min-height:38px }
   .is-member svg { display:none }
   .shop-counter, .station-island .reader-auth-shell { grid-template-columns:minmax(0,1fr); gap:28px }

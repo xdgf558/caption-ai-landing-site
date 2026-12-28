@@ -17,6 +17,10 @@ async function textLayer(str, left, top, size, max, color = ink) {
   return { input:await layer.resize({width:max,withoutEnlargement:true}).png().toBuffer(),left,top };
 }
 
+const mark = await sharp('scripts/assets/station-cat-logo.png').resize(56, 56)
+  .composite([{ input: Buffer.from('<svg width="56" height="56"><circle cx="28" cy="28" r="28"/></svg>'), blend: 'dest-in' }])
+  .png().toBuffer();
+
 for (const locale of stationLocales) {
   const en = locale === 'en';
   for (const slug of Object.keys(GAME_RELEASES)) {
@@ -32,9 +36,6 @@ for (const locale of stationLocales) {
       if (margin < 24) throw new Error('Share URL exceeds the card QR area: ' + url);
       const input = Buffer.from(qr.createDataURL(6,margin).split(',')[1], 'base64');
       const cover = await sharp('public' + entry.cover).resize(582,600,{position:entry.place.art === 'frontier' ? 'east' : 'centre'}).png().toBuffer();
-      const mark = await sharp('public/images/station-gentle/cat-mark.webp').resize(44,44)
-        .extend({top:6,bottom:6,left:6,right:6,background:'#fff'}).flatten({background:'#fff'})
-        .composite([{input:Buffer.from('<svg width="56" height="56"><rect width="56" height="56" rx="16"/></svg>'),blend:'dest-in'}]).png().toBuffer();
       const image = await sharp({create:{width:1200,height:600,channels:3,background:'#0b0b0d'}})
         .composite([
           {input:cover,left:0,top:0}, {input:mark,left:638,top:45},
