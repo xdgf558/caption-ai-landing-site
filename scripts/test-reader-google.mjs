@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { generateKeyPair, exportJWK, SignJWT } from 'jose';
 import { createStationMemberRuntime, memberFixtureCookie, memberFixturePassword } from './helpers/station-member-runtime.mjs';
 
@@ -9,8 +10,18 @@ const cookie = response => response.headers.get('set-cookie')?.split(';')[0];
 test('Google identity uses the existing Station Cat reader session and preserves account boundaries', async t => {
   const { publicKey, privateKey } = await generateKeyPair('RS256');
   const jwk = { ...await exportJWK(publicKey), kid: 'local' };
-  const { mf, reader, close } = await createStationMemberRuntime({ googleFixture: { client, jwk } });
+  const assetRoot = fileURLToPath(new URL('../.generated/station-member-preview/', import.meta.url));
+  const { mf, reader, close } = await createStationMemberRuntime({ assetRoot, googleFixture: { client, jwk } });
   t.after(close);
+  for (const locale of ['zh-hant', 'en']) {
+    const path = '/fixture-member-on/' + locale + '/library/?returnTo=%2Fgames%2Ffrontier-2a%2F';
+    const page = await mf.dispatchFetch(origin + path);
+    assert.equal(page.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+    assert.match(await page.text(), /name="station-google-login"/);
+    const preview = await mf.dispatchFetch('https://preview.example.test' + path);
+    assert.equal(preview.headers.get('Referrer-Policy'), 'same-origin');
+    assert.doesNotMatch(await preview.text(), /name="station-google-login"/);
+  }
   const token = (nonce, fields = {}, key = privateKey) => new SignJWT({
     sub: 'new-member', nonce, email: 'new@example.test', hd: 'example.test', email_verified: true, ...fields
   }).setProtectedHeader({ alg: 'RS256', kid: 'local' }).setIssuer('https://accounts.google.com')
