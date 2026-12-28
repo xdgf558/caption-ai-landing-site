@@ -33,6 +33,8 @@ export function readerGoogleControls({ locale, withReaderSessionChange, onLogin 
   const el = id => document.getElementById('google-' + id);
   const t = (zh, en) => locale === 'en' ? en : zh;
   const copy = {
+    GOOGLE_REGISTER_FIRST: t('此信箱由其他服務管理。請先註冊或登入網站，再到「帳戶安全」綁定 Google。',
+      'Your email is hosted outside Google. Register or sign in here first, then link Google in Account security.'),
     GOOGLE_EXISTING: t('此信箱已有會員。請先用原帳號登入，再到「帳戶安全」綁定 Google。',
       'This email already has a membership. Sign in as usual, then link Google in Account security.'),
     GOOGLE_CONFLICT: t('這個 Google 帳號或信箱已被使用，請換一個帳號。',
@@ -115,7 +117,7 @@ export function readerGoogleControls({ locale, withReaderSessionChange, onLogin 
       if (ctx !== active) return;
       status.textContent = message || (linking
         ? t('選擇 Google 帳號後，用網站密碼確認綁定。', 'Choose a Google account, then confirm with your Station Cat password.')
-        : t('首次使用 Google 登入將建立會員帳號。', 'First-time Google sign-in creates a membership.'));
+        : t('新會員可用 Gmail 或 Google Workspace 直接註冊。', 'New members can sign up with Gmail or Google Workspace.'));
       gis.initialize({ client_id: start.client, nonce: start.nonce, auto_select: false,
         ux_mode: 'popup', callback({ credential }) {
           if (ctx !== active || ctx.pending || !credential) return;

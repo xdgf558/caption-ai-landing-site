@@ -20,7 +20,12 @@ export async function verifyGoogleCredential(token, client, nonce, keySet = keys
       payload.nonce !== nonce || payload.email_verified !== true ||
       typeof payload.email !== 'string' || payload.email.length > 254 ||
       typeof payload.sub !== 'string' || !/^[!-~]{1,255}$/.test(payload.sub)) throw Error('identity');
-  return { sub: payload.sub, email: payload.email.trim().toLowerCase() };
+  const email = payload.email.trim().toLowerCase();
+  // For third-party mail Google may have verified the address only at signup.
+  // Only Gmail and hosted Workspace accounts can establish a new reader email.
+  const authoritative = email.endsWith('@gmail.com') ||
+    (typeof payload.hd === 'string' && /^[a-z0-9.-]+\.[a-z0-9-]+$/i.test(payload.hd));
+  return { sub: payload.sub, email, authoritative };
 }
 
 export function googleReaderRoutes({ privateJson, getCookie, makeCookie, randomToken, sha256Hex, readBody,
@@ -106,6 +111,7 @@ export function googleReaderRoutes({ privateJson, getCookie, makeCookie, randomT
         if (await db.prepare('SELECT 1 FROM reader_accounts WHERE normalized_email=?').bind(email).first()) {
           return fail('GOOGLE_EXISTING', 409);
         }
+        if (!profile.authoritative) return fail('GOOGLE_REGISTER_FIRST', 409);
         const created = await db.batch([
           db.prepare('INSERT INTO reader_accounts(email,normalized_email) VALUES (?,?) RETURNING id').bind(email,email),
           db.prepare(`INSERT INTO reader_google_identities(google_sub,account_id)

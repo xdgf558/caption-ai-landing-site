@@ -968,7 +968,7 @@ const clientConfig = {
       membershipPanel.hidden = !signedIn;
       currentReaderEmail = signedIn ? String(session.account?.email || '') : '';
       const accountLabel = signedIn
-        ? [session.account.displayName || session.account.username, session.account.email].filter(Boolean).join(' · ')
+        ? [...new Set([session.account.displayName || session.account.username, session.account.email].filter(Boolean))].join(' · ')
         : '';
       accountEmail.textContent = signedIn
         ? accountLabel

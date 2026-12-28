@@ -12,7 +12,7 @@ test('Google identity uses the existing Station Cat reader session and preserves
   const { mf, reader, close } = await createStationMemberRuntime({ googleFixture: { client, jwk } });
   t.after(close);
   const token = (nonce, fields = {}, key = privateKey) => new SignJWT({
-    sub: 'new-member', nonce, email: 'new@example.test', email_verified: true, ...fields
+    sub: 'new-member', nonce, email: 'new@example.test', hd: 'example.test', email_verified: true, ...fields
   }).setProtectedHeader({ alg: 'RS256', kid: 'local' }).setIssuer('https://accounts.google.com')
     .setAudience(fields.aud || client).setIssuedAt().setExpirationTime(fields.exp || '5m').sign(key);
   async function post(step, data, cookies = '', source = origin) {
@@ -35,7 +35,7 @@ test('Google identity uses the existing Station Cat reader session and preserves
       ...data, credential: await token(challenge.nonce, fields, key), ...extra
     }, [session, challenge.cookie].filter(Boolean).join('; ')) };
   };
-  const original = { email: 'archivefriend@example.test', sub: 'archive' };
+  const original = { email: 'archivefriend@example.test', sub: 'archive', hd: undefined };
   const password = memberFixturePassword;
   assert.equal((await post('start', { mode: 'login' }, '', 'https://elsewhere.test')).status, 403);
   assert.equal((await post('start', { mode: 'link', accountId: 2 }, memberFixtureCookie(1))).status, 409);
@@ -49,6 +49,8 @@ test('Google identity uses the existing Station Cat reader session and preserves
   assert.equal((await guest.complete({}, {}, differentKey)).code, 'GOOGLE_VERIFY');
   assert.equal((await guest.complete(original)).code, 'GOOGLE_EXISTING');
   assert.equal((await guest.complete(original)).code, 'GOOGLE_EXPIRED');
+  assert.equal((await (await start()).complete({ hd: undefined })).code, 'GOOGLE_REGISTER_FIRST');
+  assert.equal((await (await start()).complete({ hd: '' })).code, 'GOOGLE_REGISTER_FIRST');
   assert.equal((await (await start(2)).complete(original, { password: 'bad' })).code, 'GOOGLE_REAUTH');
   assert.equal((await (await start(1)).complete(original, { password })).code, 'GOOGLE_CONFLICT');
   const link = await start(2);
@@ -73,4 +75,6 @@ test('Google identity uses the existing Station Cat reader session and preserves
   assert.equal(fresh.email, 'new@example.test');
   assert.equal((await who((await (await start()).complete()).cookie)).id, fresh.id);
   assert.equal((await reader.prepare('SELECT count(*) n FROM reader_accounts').first()).n, 4);
+  const gmail = await (await start()).complete({ hd: undefined, email: 'station.test@gmail.com', sub: 'gmail' });
+  assert.equal((await who(gmail.cookie)).googleOnly, true);
 });
