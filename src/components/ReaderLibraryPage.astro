@@ -289,6 +289,11 @@ const clientConfig = {
             <p class="reader-v2-kicker">Station Cat</p>
             <h2 id="reader-auth-title">{copy.authTitle}</h2>
           </div>
+          {redesign && <div class="reader-google" id="google-login" hidden>
+            <div data-google-button></div>
+            <p data-google-status role="status"></p>
+            <span class="google-separator">{lang === 'en' ? 'or' : '或'}</span>
+          </div>}
           <div class="reader-auth-fields" id="reader-login-fields" role="tabpanel" aria-labelledby="reader-login-tab">
             <label>
               {copy.identifier}
@@ -554,22 +559,37 @@ const clientConfig = {
           <header class="reader-page-heading">
             <p class="reader-v2-kicker">{ui.securityKicker}</p>
             <PageHeading>{ui.securityHeading}</PageHeading>
-            <p>{ui.securityDesc}</p>
+            <p id="reader-security-description">{ui.securityDesc}</p>
           </header>
 
           <div class="reader-security-grid">
             <div class="reader-panel reader-account-panel" id="reader-account-panel" hidden>
-              <div class="reader-panel__header">
+              <div class="reader-panel__header" id="reader-password-heading">
                 <div>
                   <p class="reader-v2-kicker">Password</p>
                   <h2>{ui.passwordHeading}</h2>
                 </div>
               </div>
-              <p>{ui.passwordDesc}</p>
+              <p id="reader-password-description">{ui.passwordDesc}</p>
               <div class="reader-account-profile">
                 <span class="reader-account-avatar" aria-hidden="true">{redesign ? <img src="/images/station-gentle/cat-mark.webp?v=98fbbd10" alt="" width="24" height="24" /> : 'SC'}</span>
                 <p id="reader-account-email" class="reader-account-email"></p>
               </div>
+              {redesign && <section class="reader-google" id="google-link" hidden>
+                <h3>{lang === 'en' ? 'Google sign-in' : 'Google 登入'}</h3>
+                <p data-google-status role="status"></p>
+                <div data-google-button></div>
+                <form id="google-confirm" hidden>
+                  <label>{lang === 'en' ? 'Station Cat password' : 'Station Cat 密碼'}
+                    <input type="password" id="google-password" required maxlength="128" autocomplete="current-password" />
+                  </label>
+                  <label id="google-code-label" hidden>{copy.totpCode}
+                    <input type="text" id="google-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+                  </label>
+                  <button type="submit" class="reader-v2-button reader-v2-button--primary">{lang === 'en' ? 'Confirm link' : '確認綁定'}</button>
+                  <button type="button" id="google-cancel" class="reader-v2-button reader-v2-button--outline">{lang === 'en' ? 'Cancel' : '取消'}</button>
+                </form>
+              </section>}
               <form class="reader-password-form" id="reader-password-form">
                 <label>
                   {copy.currentPassword}
@@ -679,6 +699,7 @@ const clientConfig = {
     import { memberText } from '../redesign/memberCopy.js';
     import qrcode from 'qrcode-generator';
     import { safeReturnPath } from '../safeReturnPath.js';
+    import { readerGoogleControls } from '../scripts/readerGoogleControls.js';
     import { pendingMembershipKey } from '../data/membership-redemption-client.js';
     import { mountMusicMemberReturn } from '../scripts/musicMemberReturn.js';
 
@@ -878,6 +899,7 @@ const clientConfig = {
         panel.classList.toggle('is-active', selected);
       });
       if (activeReaderView === 'shelf' && shelfTab) setShelfTab(shelfTab);
+      if (membershipAccountId) google.show(activeReaderView === 'security' ? 'link' : '', membershipAccountId);
       closeCheckoutDialog();
       window.requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -890,6 +912,7 @@ const clientConfig = {
       const isReset = authMode === 'reset';
       const isLegacyReset = authMode === 'legacyReset';
       const showsReset = isReset || isLegacyReset;
+      if (sessionReady && !membershipAccountId) google.show(showsReset ? '' : 'login');
 
       authTitle.textContent = isRegister
         ? readerClientConfig.auth.registerTitle
@@ -928,6 +951,7 @@ const clientConfig = {
     };
 
     let membershipAccountId = 0;
+    let sessionReady = false;
     let membershipBusy = false;
     let membershipUnavailable = false;
     const hasPendingMembership = () => {
@@ -944,14 +968,21 @@ const clientConfig = {
       membershipPanel.hidden = !signedIn;
       currentReaderEmail = signedIn ? String(session.account?.email || '') : '';
       const accountLabel = signedIn
-        ? `${session.account.displayName || session.account.username || session.account.email} · ${session.account.email}`
+        ? [...new Set([session.account.displayName || session.account.username, session.account.email].filter(Boolean))].join(' · ')
         : '';
       accountEmail.textContent = signedIn
         ? accountLabel
         : '';
       sidebarAccount.textContent = accountLabel;
       if (signedIn && readerClientConfig.redesign) clearAuthSecrets();
+      const googleOnly = google.enabled && signedIn && session.account.googleOnly === true;
+      passwordForm.hidden = googleOnly;
+      document.getElementById('reader-security-description').hidden = googleOnly;
+      document.getElementById('reader-password-heading').hidden = googleOnly;
+      document.getElementById('reader-password-description').hidden = googleOnly;
+      if (googleOnly) totpPanel.hidden = true;
       if (signedIn) setReaderView(activeReaderView);
+      else if (sessionReady) google.show(!authMode.toLowerCase().includes('reset') ? 'login' : '');
       setMembershipSummary(
         formatReaderMessage(signedIn ? 'loading' : 'signedOut'),
         formatReaderMessage(signedIn ? 'membershipChecking' : 'membershipAfterSignIn'),
@@ -965,6 +996,7 @@ const clientConfig = {
     }
 
     function clearPrivateReaderView() {
+      sessionReady = false;
       setSignedIn({ authenticated: false });
       libraryList.replaceChildren(); bookmarkList.replaceChildren(); recentActivity.replaceChildren(); ledgerHistory.replaceChildren();
       creditBalance.textContent = sidebarCreditBalance.textContent = '—'; memberSince.textContent = '';
@@ -1450,6 +1482,7 @@ const clientConfig = {
 
     const renderTotpStatus = (totp) => {
       const enabled = Boolean(totp?.enabled);
+      google.totp(enabled);
       totpState.textContent = formatReaderMessage(enabled ? 'totpEnabledState' : 'totpDisabledState');
       totpBadge.textContent = `${enabled ? '✓ ' : ''}${formatReaderMessage(enabled ? 'enabledBadge' : 'disabledBadge')}`;
       totpBadge.dataset.state = enabled ? 'active' : 'neutral';
@@ -1602,6 +1635,7 @@ const clientConfig = {
       if (!readerEpoch.current(version)) return;
       if (!response.ok || !data.ok) throw createReaderError('sessionLoadFailed', data);
       if (!readerEpoch.bind(version, data)) throw createReaderError('sessionLoadFailed');
+      sessionReady = true;
       setSignedIn(data);
       if (data.authenticated) {
         await Promise.all([loadLibrary(), loadCredits(), loadBookmarks(), safeLoadTotpStatus()]);
@@ -1779,6 +1813,7 @@ const clientConfig = {
         memberSince.textContent = '';
         renderMembership(null, { enabled: true, membershipCreditCost: 10, membershipDurationMonths: 1 }, { balanceCredits: 0, unitLabel: 'Station Points' });
         setReaderView('overview');
+        sessionReady = true;
         setAuthMode('login');
         setStatus(formatReaderMessage('signedOutSuccess'), 'success');
       } catch (error) {
@@ -1992,6 +2027,10 @@ const clientConfig = {
       }
     });
 
+    const google = readerGoogleControls({
+      locale: readerLocale, withReaderSessionChange,
+      onLogin: () => window.location.replace(redirectPath || readerLibraryPath)
+    });
     setAuthMode(resetToken ? 'legacyReset' : 'login');
     if (resetToken) {
       setStatus(formatReaderMessage('setNewPassword'), 'neutral');
@@ -2003,12 +2042,15 @@ const clientConfig = {
         refresh(); document.dispatchEvent(new CustomEvent('station-cat:member-refresh'));
       });
       const unwatch = watchReaderSession(phase => {
-        if (phase === 'changing') readerEpoch.invalidate();
+        if (phase === 'changing') {
+          if (!ownSessionChanges) google.show('');
+          readerEpoch.invalidate();
+        }
         if (phase === 'changed' && ownSessionChanges === 0) refresh();
       });
       window.addEventListener('focus', refresh);
       window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
-      window.addEventListener('pagehide', event => { readerEpoch.invalidate(); if (!event.persisted) { unwatch(); window.removeEventListener('focus', refresh); } });
+      window.addEventListener('pagehide', event => { google.show(''); readerEpoch.invalidate(); if (!event.persisted) { unwatch(); window.removeEventListener('focus', refresh); } });
     }
     loadPublicPointsPrice();
     loadSession()

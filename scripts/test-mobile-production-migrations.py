@@ -35,8 +35,8 @@ class MigrationRehearsalTests(unittest.TestCase):
         self.assertFalse(report['productionDataTested'])
         self.assertFalse(report['networkUsed'])
         self.assertFalse(report['userDatabaseOpened'])
-        self.assertEqual(report['website']['migrationCount'], 37)
-        self.assertEqual(report['website']['tableCount'], 50)
+        self.assertEqual(report['website']['migrationCount'], 38)
+        self.assertEqual(report['website']['tableCount'], 52)
         self.assertEqual(report['candidate']['migrationCount'], 5)
         self.assertEqual(len(report['candidate']['newTables']), 15)
         self.assertEqual(len(report['candidate']['newIndexes']), 5)
@@ -47,13 +47,14 @@ class MigrationRehearsalTests(unittest.TestCase):
             self.assertEqual(report['website']['dataFingerprints'][table]['rows'], 2)
         self.assertTrue(any(row['table'] == 'mobile_codes' and row['referencesTable'] == 'reader_accounts'
                             for row in report['candidate']['foreignKeyDependencies']))
-        self.assertEqual(len(report['migrationFiles']), 42)
+        self.assertEqual(len(report['migrationFiles']), 43)
         for file in report['migrationFiles']:
             self.assertEqual(file['sha256'], hashlib.sha256((self.root / file['path']).read_bytes()).hexdigest())
         self.assertFalse(any(self.root.rglob('*.db')))
 
     def test_missing_last_migration_or_marker_fails_closed(self):
-        for path in ['migrations/0037_membership_refund_reviews.sql',
+        for path in ['migrations/0038_reader_google.sql',
+                     'migrations/0037_membership_refund_reviews.sql',
                      'migrations-mobile/0004_music_listen_receipt.sql',
                      'migrations-mobile-candidate/0001_binding_identity.sql']:
             file = self.root / path

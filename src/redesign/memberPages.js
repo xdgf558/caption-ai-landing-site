@@ -39,14 +39,21 @@ export async function handleStationMemberPage(request, env, { deadlineMs = 10000
     }
     const html = await run(() => readMusicResponse(asset, 256 * 1024));
     if (!html.includes('data-sc-member-services') || !html.includes('id="reader-login-form"')) throw new Error('MISSING_MEMBER_SHELL');
-    if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
+    // GIS checks the embedding origin when loading its button iframe. Send
+    // only the origin cross-site, never the member URL or its query string.
+    const google = env.READER_GOOGLE_CLIENT_ID && url.origin === 'https://wwwstationcat.org';
+    const pageHeaders = google ? { ...headers, 'Referrer-Policy': 'strict-origin-when-cross-origin' } : headers;
+    if (request.method === 'HEAD') return new Response(null, { status: 200, headers: pageHeaders });
     const origin = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ? url.origin : 'https://wwwstationcat.org';
     // Query strings may contain old order/reset tokens. They are never embedded
     // in metadata or shared across languages by this shell.
     return new HTMLRewriter()
       .on('link[rel="canonical"]', { element(node) { node.remove(); } })
-      .on('head', { element(node) { node.append(`<link rel="canonical" href="${e(origin + canonical)}">`, { html: true }); } })
+      .on('head', { element(node) {
+        node.append(`<link rel="canonical" href="${e(origin + canonical)}">`, { html: true });
+        if (google) node.append('<meta name="station-google-login" content="enabled">', { html: true });
+      } })
       .on('body', { element(node) { node.append('<script id="sc-event-bootstrap" type="application/json">'+JSON.stringify(eventPageConfiguration(env))+'</script>',{html:true}); } })
-      .transform(new Response(html, { headers }));
+      .transform(new Response(html, { headers: pageHeaders }));
   } catch { return failure(request, route.locale, 503); }
 }

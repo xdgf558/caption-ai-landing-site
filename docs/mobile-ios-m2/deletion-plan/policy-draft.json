@@ -23,6 +23,7 @@
       ],
       "credentials_purge": [
         "reader_login_tokens",
+        "reader_google_identities",
         "reader_password_credentials",
         "reader_totp_credentials",
         "reader_sessions",
@@ -74,6 +75,7 @@
         "reader_totp_reset_attempts"
       ],
       "short_ttl": [
+        "reader_google_receipts",
         "mobile_browser_flows",
         "mobile_rate_limits",
         "download_rate_limits",

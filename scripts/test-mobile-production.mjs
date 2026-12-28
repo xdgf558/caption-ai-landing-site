@@ -175,8 +175,8 @@ async function login(a=undefined,totpCode=''){a??=await account();const b=await 
 }
 const auth=t=>({Authorization:'Bearer '+t.accessToken});
 
-test('all 37 website migrations retain all 50 existing table definitions beside native and marker tables',async()=>{
-  assert.equal(readerBaselineSchema.length,50);
+test('all 38 website migrations retain all 52 existing table definitions beside native and marker tables',async()=>{
+  assert.equal(readerBaselineSchema.length,52);
   const current=(await reader.prepare("SELECT name,sql FROM sqlite_master WHERE type='table' ORDER BY name").all()).results;
   for(const definition of readerBaselineSchema)assert.deepEqual(current.find(row=>row.name===definition.name),definition);
   for(const name of ['mobile_sessions','mobile_music_favorites','station_native_binding_identity'])assert.ok(current.some(row=>row.name===name),name);

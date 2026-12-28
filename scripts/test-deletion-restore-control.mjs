@@ -28,6 +28,7 @@ const ctx={...options,anchorStore,assertReaderNamespace:async(db,expected)=>regi
 const sourceSQL=[...['migrations','migrations-mobile'].flatMap(path=>readdirSync(path).filter(x=>x.endsWith('.sql')).sort().map(x=>readFileSync(path+'/'+x,'utf8'))),readFileSync('scripts/isolated-lifecycle/schema.sql','utf8'),"INSERT INTO r1_fixture_provenance VALUES(1,'synthetic-r1');"].join('\n');
 const oldRows=Array.from([101,202,303],account=>`
  INSERT INTO reader_accounts(id,email,normalized_email,display_name) VALUES(${account},'synthetic-${account}@example.test','synthetic-${account}@example.test','Synthetic ${account}');
+ INSERT INTO reader_google_identities(google_sub,account_id) VALUES('google-${account}',${account});
  INSERT INTO reader_password_credentials(account_id,username,normalized_username,password_hash,password_salt,password_iterations) VALUES(${account},'synthetic-${account}','synthetic-${account}','synthetic','salt',100000);
  INSERT INTO reader_credit_accounts(account_id,balance_credits) VALUES(${account},777);
  INSERT INTO reader_credit_ledger(account_id,entry_type,credits_delta,balance_after,source) VALUES(${account},'purchase',777,777,'synthetic');
@@ -108,7 +109,7 @@ test('old restored reader begins blocked, replay cleans only tombstoned account 
  await replayControlledRestoreStep(control,restored,restoreId,ctx);
  assert.equal((await restored.prepare('SELECT status FROM reader_accounts WHERE id=101').first()).status,'deletion_pending');
  proof=await finish();assert.equal(proof.ready,true);await assertRestoreAdmission(control,restored,proof,proof.issuedAt+1,ctx);
- for(const table of ['reader_password_credentials','mobile_music_state','mobile_music_favorites']){
+ for(const table of ['reader_google_identities','reader_password_credentials','mobile_music_state','mobile_music_favorites']){
   assert.equal((await restored.prepare(`SELECT count(*) n FROM ${table} WHERE account_id=101`).first()).n,0);
   assert.equal((await restored.prepare(`SELECT count(*) n FROM ${table} WHERE account_id=202`).first()).n,1);
  }

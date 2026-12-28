@@ -21,7 +21,7 @@ const snapshotDigest=createHash('sha256').update(schemaSQL).digest('hex');
 const allReaderNames=new Set(Object.keys(inventory.databases.reader));
 const verificationNames=new Set([...Object.entries(inventory.databases.reader).filter(([,spec])=>spec.category==='private_data_purge').map(([name])=>name),
  'mobile_refresh_operations','mobile_refresh_tokens','mobile_playback_grants','mobile_codes','mobile_sessions','reader_sessions','reader_login_tokens',
- 'reader_totp_credentials','reader_password_credentials','reader_comments','reader_totp_reset_attempts','reader_accounts']);
+ 'reader_totp_credentials','reader_password_credentials','reader_google_identities','reader_comments','reader_totp_reset_attempts','reader_accounts']);
 const canonical=sql=>sql.replace(/\s+/g,' ').trim();
 
 async function start(name){
