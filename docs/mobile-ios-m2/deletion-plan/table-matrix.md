@@ -49,6 +49,8 @@
 | reader / `reader_game_save_rate_limits` | `private_data_purge` | FK 0 (account_id) → reader_accounts (id)：CASCADE |
 | reader / `reader_game_save_recovery_events` | `private_data_purge` | FK 0 (account_id) → reader_accounts (id)：CASCADE |
 | reader / `reader_game_saves` | `private_data_purge` | FK 0 (account_id) → reader_accounts (id)：CASCADE |
+| reader / `reader_google_identities` | `credentials_purge` | FK 0 (account_id) → reader_accounts (id)：CASCADE |
+| reader / `reader_google_receipts` | `short_ttl` | 无外键；仍须核对软关联/JSON |
 | reader / `reader_login_tokens` | `credentials_purge` | FK 0 (account_id) → reader_accounts (id)：CASCADE |
 | reader / `reader_membership_redemptions` | `financial_review` | FK 0 (ledger_id) → reader_credit_ledger (id)：NO ACTION；FK 1 (account_id) → reader_accounts (id)：CASCADE |
 | reader / `reader_memberships` | `financial_review` | FK 0 (account_id) → reader_accounts (id)：CASCADE |

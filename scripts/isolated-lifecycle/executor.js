@@ -7,7 +7,7 @@ import {externalCleanupTables,externalCleanupGuards} from './external-contract.j
 const reviewed=inventory.databases.reader;
 import {assertChanged,clearAssert} from '../../src/mobile/security.js';
 const extra=['r1_fixture_provenance','r1_deletion_jobs','r1_financial_reviews'];
-const credentials=['mobile_refresh_operations','mobile_refresh_tokens','mobile_playback_grants','mobile_codes','mobile_sessions','reader_sessions','reader_login_tokens','reader_totp_credentials','reader_password_credentials'];
+const credentials=['mobile_refresh_operations','mobile_refresh_tokens','mobile_playback_grants','mobile_codes','mobile_sessions','reader_sessions','reader_login_tokens','reader_totp_credentials','reader_password_credentials','reader_google_identities'];
 const privateTables=Object.entries(reviewed).filter(([,x])=>x.category==='private_data_purge').map(([name])=>name);
 const stages=['credentials','private_data','comments','identity','verify','retention_policy_review'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

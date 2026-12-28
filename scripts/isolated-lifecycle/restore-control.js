@@ -9,7 +9,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 const reviewed=inventory.databases.reader;
 const extra=['r1_fixture_provenance','r1_deletion_jobs','r1_financial_reviews'];
-const credentials=['mobile_refresh_operations','mobile_refresh_tokens','mobile_playback_grants','mobile_codes','mobile_sessions','reader_sessions','reader_login_tokens','reader_totp_credentials','reader_password_credentials'];
+const credentials=['mobile_refresh_operations','mobile_refresh_tokens','mobile_playback_grants','mobile_codes','mobile_sessions','reader_sessions','reader_login_tokens','reader_totp_credentials','reader_password_credentials','reader_google_identities'];
 const privateTables=Object.entries(reviewed).filter(([,s])=>s.category==='private_data_purge').map(([name])=>name);
 const financialTables=Object.entries(reviewed).filter(([,s])=>s.category==='financial_review').map(([name])=>name);
 const stages=[...credentials,...privateTables,'reader_comments','reader_totp_reset_attempts','identity','verify'];

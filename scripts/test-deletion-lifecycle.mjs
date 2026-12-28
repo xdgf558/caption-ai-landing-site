@@ -37,6 +37,7 @@ after(async()=>{await mf?.dispose();rmSync(persist,{recursive:true,force:true});
 async function fixture({bulk=0}={}){
  const id=randomUUID(),email=id+'@example.test';
  const account=(await db.prepare('INSERT INTO reader_accounts(email,normalized_email,display_name) VALUES(?,?,?) RETURNING id').bind(email,email,'Synthetic').first()).id;
+ await db.prepare('INSERT INTO reader_google_identities(google_sub,account_id) VALUES(?,?)').bind('google-'+id,account).run();
  await db.prepare("INSERT INTO reader_password_credentials(account_id,username,normalized_username,password_hash,password_salt,password_iterations) VALUES(?,?,?,'fixture','salt',100000)").bind(account,id,id).run();
  await db.prepare("INSERT INTO reader_credit_accounts(account_id,balance_credits) VALUES(?,100)").bind(account).run();
  await db.prepare("INSERT INTO reader_credit_ledger(account_id,entry_type,credits_delta,balance_after,source) VALUES(?,'purchase',100,100,'fixture')").bind(account).run();
@@ -60,7 +61,7 @@ test('dry run is read only; isolation and explicit confirmation required',async(
 });
 test('exact account cleanup, anonymous moderation states, finances unchanged, receipt remains incomplete',async()=>{
  const a=await fixture(),b=await fixture();await finish(a);
- for(const table of ['reader_password_credentials','mobile_music_state','mobile_music_operations','mobile_music_favorites']){
+ for(const table of ['reader_google_identities','reader_password_credentials','mobile_music_state','mobile_music_operations','mobile_music_favorites']){
   assert.equal((await db.prepare(`SELECT count(*) n FROM ${table} WHERE account_id=?`).bind(a.account).first()).n,0);
   assert.equal((await db.prepare(`SELECT count(*) n FROM ${table} WHERE account_id=?`).bind(b.account).first()).n,1);
  }
