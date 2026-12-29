@@ -1,6 +1,6 @@
 // The member URL stays stable across editions. Share the player-facing
 // version between the home island, catalog and detail page.
-export const FRONTIER_EDITION = '3A';
+export const FRONTIER_EDITION = '3B';
 
 export const gameCopy = {
   'zh-Hant': {
