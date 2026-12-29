@@ -157,6 +157,8 @@ test('home replaces promotions with eleven published game destinations in both l
     assert.ok(html.includes('href="https://stationcat.cloud.run/"'));
     assert.ok(html.includes('data-pin="frontier-legends"'));
     assert.ok(html.includes('href="/games/frontier-2a/"'));
+    assert.ok(html.includes(prefix ? 'Play 2C' : '進入 2C'));
+    assert.doesNotMatch(html, /進入 2[AB]|Play 2[AB]/);
     assert.ok(html.includes('data-pin="heaven-s-thunderforge"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/n58vqu-heaven-s-thunderforge"'));
     assert.ok(html.includes('data-pin="affix-outbreak-greed"'));
@@ -225,6 +227,12 @@ test('both languages serve downloadable QR cards and X intents pointing at each 
       const detail = await get(path);
       assert.equal(detail.status, 200, path);
       const page = await detail.text();
+      if (slug === 'frontier-legends') {
+        assert.ok(page.includes(prefix ? 'Play 2C' : '進入 2C'));
+        assert.ok(page.includes(prefix ? 'Home workshop' : '家園工坊'));
+        assert.ok(page.includes('href="/games/frontier-2a/"'));
+        assert.doesNotMatch(page, /進入 2[AB]|Play 2[AB]|2[AB] ·/);
+      }
       assert.ok(page.includes('href="' + card + '" download'), path);
       assert.ok(page.includes('name="twitter:card" content="summary_large_image"'));
       for (const key of ['og:image','twitter:image']) {
@@ -358,7 +366,8 @@ test('retired music pages leave games, members and search online without music d
         assert.ok(html.includes('href="/games/frontier-2a/"'));
         assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
         assert.doesNotMatch(html, /目前還沒有網路遊戲|No online games yet|原版免登入|No login needed|href="\/games\/frontier\/"/);
-        assert.match(html, /進入 2B|Play 2B/);
+        assert.ok(html.includes(prefix ? 'Play 2C' : '進入 2C'));
+        assert.doesNotMatch(html, /進入 2[AB]|Play 2[AB]/);
       }
       for (const { slug } of soloGames) {
         assert.equal(html.includes(`data-game-slug="${slug}"`), category === 'single-player', slug);
