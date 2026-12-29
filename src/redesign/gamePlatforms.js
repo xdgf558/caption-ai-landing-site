@@ -1,3 +1,5 @@
+import { FRONTIER_EDITION } from './gameCopy.js';
+
 export const GAME_PLATFORMS = {
   macos: { icon: 'laptop', tone: 'mac' },
   ios: { icon: 'mobile', tone: 'ios' },
@@ -194,20 +196,20 @@ export const GAME_RELEASES = {
     copy: {
       'zh-Hant': {
         title: '拓荒者傳奇',
-        summary: '在松溪谷撿起第一塊燧石，做一把手斧。把舊營屋改成家，再帶著自製的工具踏上山路。',
-        featuresKicker: '三地探索',
-        featuresTitle: '從松溪谷到赤鐵嶺',
-        platformsIntro: '目前開放 2B 自製機械測試。請先登入網站，首次遊玩時輸入邀請碼。',
+        summary: '在松溪谷安家，搭一座風力工坊。把竹澤灣採來的竹材做成棧板，鋪出通往渡口的路。',
+        featuresKicker: '家園工坊',
+        featuresTitle: '讓風輪替你搓繩',
+        platformsIntro: `目前開放 ${FRONTIER_EDITION} 家園工坊測試。請先登入網站，首次遊玩時輸入邀請碼。`,
         languages: '繁體中文、英文',
         notesLabel: '如何接續進度',
         notesText: '原有角色可直接接續，進度儲存在雲端。換裝置前請在「角色存檔」選擇「立即保存」，等到待確認筆數歸零。',
       },
       en: {
         title: 'Frontier Legends',
-        summary: 'Pick up flint in Pinevale and make your first axe. Turn the old cabin into a home, then head into the hills with tools of your own design.',
-        featuresKicker: 'Three regions',
-        featuresTitle: 'Beyond Pinevale',
-        platformsIntro: 'The 2B playtest is open by invitation. Sign in to Station Cat and enter your invitation code the first time you play.',
+        summary: 'Settle in Pinevale, build a wind-powered workshop and lay a bamboo boardwalk to the ferry.',
+        featuresKicker: 'Home workshop',
+        featuresTitle: 'Let the wind spin your rope',
+        platformsIntro: `The ${FRONTIER_EDITION} Home workshop playtest is open by invitation. Sign in to Station Cat and enter your invitation code the first time you play.`,
         languages: 'Traditional Chinese and English',
         notesLabel: 'Continuing your journey',
         notesText: 'Continue your existing character with cloud saves. Before switching devices, choose Save now and wait for zero pending actions.',
