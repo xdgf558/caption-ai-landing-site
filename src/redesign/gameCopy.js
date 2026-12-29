@@ -1,6 +1,6 @@
 // The member URL stays stable across editions. Share the player-facing
 // version between the home island, catalog and detail page.
-export const FRONTIER_EDITION = '2C';
+export const FRONTIER_EDITION = '3A';
 
 export const gameCopy = {
   'zh-Hant': {
@@ -224,7 +224,7 @@ export const gamePlatformCopy = {
         cta: '進入山河夜行', shortCta: '進入洛陽',
       },
       frontierWeb: {
-        title: `${FRONTIER_EDITION} · 家園工坊`, intro: '登入網站會員後，用邀請碼開啟雲端角色。',
+        title: `${FRONTIER_EDITION} · 遠征測試`, intro: '登入後可接續雲端角色，首次遊玩需邀請碼。',
         cta: `進入 ${FRONTIER_EDITION}`, shortCta: `進入 ${FRONTIER_EDITION}`,
       },
       thunderforgeTapTapPlay: {
@@ -326,7 +326,7 @@ export const gamePlatformCopy = {
         cta: 'Play Shanhe Yexing', shortCta: 'Enter Luoyang',
       },
       frontierWeb: {
-        title: `${FRONTIER_EDITION} · Home workshop`, intro: 'Sign in and use an invitation code to start your cloud save.',
+        title: `${FRONTIER_EDITION} · Expedition test`, intro: 'Sign in to resume your cloud save. New players need an invitation code.',
         cta: `Play ${FRONTIER_EDITION}`, shortCta: `Play ${FRONTIER_EDITION}`,
       },
       thunderforgeTapTapPlay: {
@@ -373,9 +373,9 @@ export const gameFeatureCopy = {
     shanheWarrior: { title: '武者 · 橫刀破陣', text: '披重甲迎敵，連用「橫斬」壓住陣腳，再蓄力使出「破陣」，擊碎首領的防禦。' },
     shanheMage: { title: '方士 · 引雷御火', text: '與敵人拉開距離，揮動靈杖施展「雷引」，再讓「流火」落入敵陣。' },
     shanheHealer: { title: '靈祝 · 畫符回春', text: '揮動拂塵，以「靈符」迎敵。血量告急時，留一手「回春」救急。' },
-    frontierGather: { title: '從空白草圖開始', text: '按 M 打開發明手記，接上風輪和絞索器。試運轉卡住時，可以查看示例。' },
-    frontierHome: { title: '把小院擴成工坊', text: '把宅地從 12 × 12 擴到 20 × 20，規劃臥室、工作室和能連燒三批的窯房。' },
-    frontierKiln: { title: '帶著新材料再出發', text: '備好原料再開工。離線時工單也會計時，回來領取成品，按 J 選下一個目標或挑戰。' },
+    frontierScout: { title: '選一處據點', text: '在家園立起營旗，靠近後按 E 打開地圖。點選六個據點中的一個，查看進路和消耗。' },
+    frontierSupplies: { title: '備好遠征物資', text: '把乾糧和需要的材料從背包轉入遠征倉。選好進路，核對消耗後再派遣。' },
+    frontierReports: { title: '回家看戰報', text: '按 B 打開家園，查看戰報或撤守。每守滿 30 分鐘可獲一份收益，駐守結束後到待領箱領取。' },
     anglerLakes: { chip: '三湖游釣', title: '三座湖泊與天色流轉', text: '漫遊水流平緩的蘆花湖、秋意盎然的楓峽湖與霜雪晶瑩的霜鏡湖，體驗晴雨雪夜下的不同魚訊。' },
     anglerCast: { chip: '控線手感', title: '等浮漂沉下去', text: '按住收線。魚突然往外衝時，趕在張力進入紅區前鬆手，等牠慢下來再收。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
@@ -417,9 +417,9 @@ export const gameFeatureCopy = {
     shanheWarrior: { title: 'Warrior · 武者', text: 'Hold the front line in heavy armor. Chain sweeping slashes, then charge a strike to break a boss’s guard.' },
     shanheMage: { title: 'Mage · 方士', text: 'Keep your distance and raise your staff. Call down lightning, then follow it with a shower of fire.' },
     shanheHealer: { title: 'Healer · 靈祝', text: 'Cast talismans with a flick of your whisk. When your health drops, use Rejuvenation to recover.' },
-    frontierGather: { title: 'Start with a blank sketch', text: 'Press M to connect a rotor and a spinner. If your test run stalls, you can look at an example.' },
-    frontierHome: { title: 'Make room for a workshop', text: 'Expand from 12 × 12 to 20 × 20. Plan a bedroom, a workshop and a kiln room that fires three batches in a row.' },
-    frontierKiln: { title: 'Collect your order', text: 'Supply the materials and start a job. It can finish while you’re offline. Come back to collect it and press J to pick a goal or challenge.' },
+    frontierScout: { title: 'Choose an outpost', text: 'Raise a banner at home. Stand near it and press E to open the map. Pick one of six outposts to see routes and costs.' },
+    frontierSupplies: { title: 'Pack supplies', text: 'Transfer rations and materials from your pack to Supplies. Choose a route and check the cost before sending your squad.' },
+    frontierReports: { title: 'Read your reports', text: 'Open Home (B) to read reports or withdraw. When your watch ends, check your Inbox for rewards earned in full 30-minute periods.' },
     anglerLakes: { chip: '3 lakes', title: 'Three lakes & shifting skies', text: 'Travel across calm Reed Lake, autumn Maple Lake, and icy Frost Lake as mist, rain, dusk, and snow shift rare bites.' },
     anglerCast: { chip: 'Tension reel', title: 'Watch the float', text: 'Hold to reel in when the float dips. If the fish bolts, release before the tension reaches red and reel again when it slows.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
