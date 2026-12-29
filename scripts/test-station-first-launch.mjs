@@ -157,7 +157,7 @@ test('home replaces promotions with eleven published game destinations in both l
     assert.ok(html.includes('href="https://stationcat.cloud.run/"'));
     assert.ok(html.includes('data-pin="frontier-legends"'));
     assert.ok(html.includes('href="/games/frontier-2a/"'));
-    assert.ok(html.includes(prefix ? 'Play 3A' : '進入 3A'));
+    assert.ok(html.includes(prefix ? 'Play 3B' : '進入 3B'));
     assert.doesNotMatch(html, /進入 2[ABC]|Play 2[ABC]/);
     assert.ok(html.includes('data-pin="heaven-s-thunderforge"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/n58vqu-heaven-s-thunderforge"'));
@@ -228,7 +228,7 @@ test('both languages serve downloadable QR cards and X intents pointing at each 
       assert.equal(detail.status, 200, path);
       const page = await detail.text();
       if (slug === 'frontier-legends') {
-        assert.ok(page.includes(prefix ? 'Play 3A' : '進入 3A'));
+        assert.ok(page.includes(prefix ? 'Play 3B' : '進入 3B'));
         assert.ok(page.includes(prefix ? 'Frontier outposts' : '邊境爭奪'));
         assert.ok(page.includes('href="/games/frontier-2a/"'));
         assert.doesNotMatch(page, /進入 2[ABC]|Play 2[ABC]|2[ABC] ·/);
@@ -366,7 +366,7 @@ test('retired music pages leave games, members and search online without music d
         assert.ok(html.includes('href="/games/frontier-2a/"'));
         assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
         assert.doesNotMatch(html, /目前還沒有網路遊戲|No online games yet|原版免登入|No login needed|href="\/games\/frontier\/"/);
-        assert.ok(html.includes(prefix ? 'Play 3A' : '進入 3A'));
+        assert.ok(html.includes(prefix ? 'Play 3B' : '進入 3B'));
         assert.doesNotMatch(html, /進入 2[ABC]|Play 2[ABC]/);
       }
       for (const { slug } of soloGames) {
