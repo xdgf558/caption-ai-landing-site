@@ -60,6 +60,9 @@ for (const [prefix, locale] of locales) test(locale + ': the two online entries 
   assert.match(grid, /data-library/);
   assert.match(grid, /data-game-slug="second-online"/);
   assert.match(grid, /data-game-slug="frontier-legends"/);
+  assert.ok(grid.includes(`<option value="web">${locale === 'en' ? 'Web' : '網頁'}</option>`));
+  const entry = grid.match(/<a href="\/games\/frontier-2a\/" data-platform="web"[^>]*>([^<]+)<\/a>/);
+  assert.equal(entry?.[1], locale === 'en' ? 'Play' : '進入遊戲');
 });
 test('category listing skips source batches with no matches and retains the next unscanned cursor', async () => {
   const route = stationGameRoute('/en/games/online/');

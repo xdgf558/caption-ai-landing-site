@@ -183,7 +183,8 @@ function platformLink(game, platform, copy) {
   const label = platform === 'taptap' && channel?.channel === 'Play' ? 'TapTap Play' : platformLabel(platform, copy);
   if (!channel) return e(label);
   const href = channel.href || game.href + '#sc-game-channel-' + platform;
-  return `<a href="${e(href)}" data-platform="${e(platform)}" ${channel.href ? 'target="_blank" rel="noopener noreferrer"' : ''}>${e(label)}</a>`;
+  const text = channel.copyKey === 'frontierWeb' ? copy.pilot : label;
+  return `<a href="${e(href)}" data-platform="${e(platform)}" ${channel.href ? 'target="_blank" rel="noopener noreferrer"' : ''}>${e(text)}</a>`;
 }
 
 function genreFilters(games, locale) {

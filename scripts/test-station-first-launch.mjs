@@ -177,6 +177,9 @@ test('home replaces promotions with eleven published game destinations in both l
     assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
     assert.ok(html.includes('href="' + prefix + '/games/"'));
     assert.doesNotMatch(html, /data-home-slot="music"|data-home-track=|__cover-files/);
+    const catalog = await get(prefix + '/games/');
+    assert.equal(catalog.status, 200);
+    assert.deepEqual(frontierLabels(await catalog.text()), [prefix ? 'Play' : '進入遊戲']);
   }
 });
 test('actual pruned Assets and game-only local publications produce both language homes without music or media', async () => {
