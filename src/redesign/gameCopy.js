@@ -1,6 +1,5 @@
-// The member URL stays stable across editions. Share the player-facing
-// version between the home island, catalog and detail page.
-export const FRONTIER_EDITION = '3B';
+// The game displays its own version. Keep all Station Cat launch links evergreen.
+export const frontierPlayLabel = { 'zh-Hant': '進入遊戲', en: 'Play' };
 
 export const gameCopy = {
   'zh-Hant': {
@@ -224,8 +223,8 @@ export const gamePlatformCopy = {
         cta: '進入山河夜行', shortCta: '進入洛陽',
       },
       frontierWeb: {
-        title: `${FRONTIER_EDITION} · 遠征測試`, intro: '登入後可接續雲端角色，首次遊玩需邀請碼。',
-        cta: `進入 ${FRONTIER_EDITION}`, shortCta: `進入 ${FRONTIER_EDITION}`,
+        title: '遠征測試', intro: '登入後可接續雲端角色，首次遊玩需邀請碼。',
+        cta: frontierPlayLabel['zh-Hant'], shortCta: frontierPlayLabel['zh-Hant'],
       },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '第一錘落下，看看這爐仙材能煉出什麼。',
@@ -326,8 +325,8 @@ export const gamePlatformCopy = {
         cta: 'Play Shanhe Yexing', shortCta: 'Enter Luoyang',
       },
       frontierWeb: {
-        title: `${FRONTIER_EDITION} · Expedition test`, intro: 'Sign in to resume your cloud save. New players need an invitation code.',
-        cta: `Play ${FRONTIER_EDITION}`, shortCta: `Play ${FRONTIER_EDITION}`,
+        title: 'Expedition test', intro: 'Sign in to resume your cloud save. New players need an invitation code.',
+        cta: frontierPlayLabel.en, shortCta: frontierPlayLabel.en,
       },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play', intro: 'Take your first swing and see what comes out of the forge.',
