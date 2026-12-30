@@ -1,5 +1,5 @@
 import { GAME_RELEASES, resolveGameCopy, resolveGameDistribution } from './gamePlatforms.js';
-import { FRONTIER_EDITION } from './gameCopy.js';
+import { frontierPlayLabel } from './gameCopy.js';
 import { catDiaryMacHref, stationHref } from './routes.js';
 import { escapeMusicHtml as e } from './musicRender.js';
 
@@ -9,7 +9,7 @@ export const islandCopy = {
   'zh-Hant': {
     home: 'Station Cat 獨立遊戲', choose: '一個人做的遊戲，全部在這裡。', pick: '選擇遊戲', detail: '遊戲詳情',
     genres: '遊戲類型', catalog: '遊戲圖鑑', 'single-player': '單機遊戲', online: '網路遊戲',
-    search: '搜尋遊戲', platforms: '所有平台', play: '立即遊玩', try: '立即試玩', pilot: `進入 ${FRONTIER_EDITION}`, store: '前往 TapTap', select: '選擇平台',
+    search: '搜尋遊戲', platforms: '所有平台', play: '立即遊玩', try: '立即試玩', pilot: frontierPlayLabel['zh-Hant'], store: '前往 TapTap', select: '選擇平台',
     prev: '上一頁', next: '下一頁', reset: '清除篩選', empty: '找不到符合條件的遊戲', more: '查看更多遊戲',
     onlineTitle: '目前還沒有網路遊戲。', onlineNote: '單機遊戲都已經可以玩了，先挑一款吧。', browseSolo: '看看單機遊戲',
     noGames: '目前沒有上架的遊戲', noPageMatches: '這一頁沒有符合條件的遊戲', all: '全部遊戲', web: '網頁', wechat: '微信',
@@ -18,7 +18,7 @@ export const islandCopy = {
   en: {
     home: 'Station Cat Games', choose: 'Every game by one independent developer.', pick: 'Choose a game', detail: 'Game details',
     genres: 'Game genres', catalog: 'Game Library', 'single-player': 'Single-player', online: 'Online games',
-    search: 'Search games', searchHint: 'Search', platforms: 'Platforms', play: 'Play now', try: 'Try now', pilot: `Play ${FRONTIER_EDITION}`, store: 'View on TapTap', select: 'Choose platform',
+    search: 'Search games', searchHint: 'Search', platforms: 'Platforms', play: 'Play now', try: 'Try now', pilot: frontierPlayLabel.en, store: 'View on TapTap', select: 'Choose platform',
     prev: 'Previous page', next: 'Next page', reset: 'Clear filters', empty: 'No matching games', more: 'See more games',
     onlineTitle: 'No online games yet.', onlineNote: 'All the single-player games are ready to play.', browseSolo: 'See single-player games',
     noGames: 'No games in this category yet', noPageMatches: 'No matching games on this page', all: 'All games', web: 'Web', wechat: 'WeChat',
@@ -56,8 +56,8 @@ const places = {
     en: ['Shanhe Yexing', 'Wuxia RPG', 'Choose a warrior, mage or healer and explore nine realms with other players.', 'Google sign-in · Simplified Chinese'] },
   'frontier-legends': { art: 'frontier', genre: 'survival', tile: 'large', action: 'pilot', alias: '拓荒者传奇 松溪谷 家園 建造 探索 遠征 遠征倉 據點 远征 据点 outposts expedition',
     short: { en: 'Frontier' },
-    zh: ['拓荒者傳奇', '探索建造', '在松溪谷建造家園，從營旗出發，爭奪六個據點。', `${FRONTIER_EDITION} · 會員登入，首次遊玩需邀請碼`],
-    en: ['Frontier Legends', 'Exploration & building', 'Build a home in Pinevale and compete for six outposts.', `${FRONTIER_EDITION} · Members only · Invitation code required`] },
+    zh: ['拓荒者傳奇', '探索建造', '在松溪谷建造家園，從營旗出發，爭奪六個據點。', '會員登入，首次遊玩需邀請碼'],
+    en: ['Frontier Legends', 'Exploration & building', 'Build a home in Pinevale and compete for six outposts.', 'Members only · Invitation code required'] },
   'affix-outbreak-greed': { art: 'affix', genre: 'action', tile: 'tall', action: 'play', alias: '词条失控：贪婪试炼 3D 肉鸽 roguelike roguelite',
     short: { 'zh-Hant': '詞條失控', en: 'Affix Outbreak' },
     zh: ['詞條失控：貪婪試煉', '動作肉鴿', '打倒寶箱王，帶走金幣還是再闖一層？', 'TapTap Play · 瀏覽器即玩'],

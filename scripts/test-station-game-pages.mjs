@@ -25,7 +25,7 @@ test('game genres group the same titles in both languages and leave an empty cat
   }
 });
 
-for (const [prefix, locale] of locales) test(locale + ': the two online entries keep Google sign-in and the 3B invitation separate', async () => {
+for (const [prefix, locale] of locales) test(locale + ': the two online entries keep Google sign-in and the Frontier invitation separate', async () => {
   const route = stationGameRoute(prefix + '/games/online/');
   const page = async () => ({ items: [], nextCursor: null });
   const catalog = await readGameCatalog(route, null, page);
@@ -44,9 +44,9 @@ for (const [prefix, locale] of locales) test(locale + ': the two online entries 
   assert.ok(html.includes('href="' + prefix + '/games/frontier-legends/"'));
   assert.match(html, /邀請碼|Invitation code/);
   const frontier = html.match(/<article data-game-slug="frontier-legends"\s*>([\s\S]*?)<\/article>/)?.[1];
-  assert.ok(frontier?.includes(locale === 'en' ? 'Play 3B' : '進入 3B'));
+  assert.match(frontier, locale === 'en' ? />Play<\/a>/ : />進入遊戲<\/a>/);
   assert.match(frontier, locale === 'en' ? /six outposts/ : /六個據點/);
-  assert.doesNotMatch(frontier, /進入 2[ABC]|Play 2[ABC]|2[ABC] ·/);
+  assert.doesNotMatch(frontier, /\b\d+[A-Z] · (?:Members only|會員登入)/);
   assert.doesNotMatch(html, /frontier-lab|href="\/games\/frontier\/"|原版|Original|api\/games|data-library/);
   const single = renderGamePage({ ...route, mode: 'catalog', items: [catalog.items[1]] });
   assert.match(single, /class="library is-online"/);

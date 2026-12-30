@@ -1,5 +1,3 @@
-import { FRONTIER_EDITION } from './gameCopy.js';
-
 export const GAME_PLATFORMS = {
   macos: { icon: 'laptop', tone: 'mac' },
   ios: { icon: 'mobile', tone: 'ios' },
@@ -199,7 +197,7 @@ export const GAME_RELEASES = {
         summary: '在松溪谷安家，搭起風力工坊。備好乾糧，從營旗出發，和其他拓荒者爭奪六個據點。',
         featuresKicker: '邊境爭奪',
         featuresTitle: '從營旗出發',
-        platformsIntro: `目前開放 ${FRONTIER_EDITION} 遠征測試。請先登入網站，首次遊玩時輸入邀請碼。`,
+        platformsIntro: '目前開放遠征測試。請先登入網站，首次遊玩時輸入邀請碼。',
         languages: '繁體中文、英文',
         notesLabel: '如何接續進度',
         notesText: '原有角色可直接接續，進度儲存在雲端。換裝置前請在「角色存檔」選擇「立即保存」，等到待確認筆數歸零。',
@@ -209,7 +207,7 @@ export const GAME_RELEASES = {
         summary: 'Build a wind-powered workshop in Pinevale. Pack rations and set out from your banner to compete for six outposts.',
         featuresKicker: 'Frontier outposts',
         featuresTitle: 'Set out from your banner',
-        platformsIntro: `The ${FRONTIER_EDITION} expedition playtest is open by invitation. Sign in to Station Cat and enter your invitation code the first time you play.`,
+        platformsIntro: 'The expedition playtest is open by invitation. Sign in to Station Cat and enter your invitation code the first time you play.',
         languages: 'Traditional Chinese and English',
         notesLabel: 'Continuing your journey',
         notesText: 'Continue your existing character with cloud saves. Before switching devices, choose Save now and wait for zero pending actions.',
