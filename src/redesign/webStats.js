@@ -22,7 +22,10 @@ function referringSite() {
 function stop() {
   window[disabled] = true;
   for (const name of ['_ga', '_ga_' + id.slice(2)]) {
-    document.cookie = name + '=; Max-Age=0; Path=/; Secure';
+    // Browsers distinguish host-only cookies from GA's explicit Domain cookies.
+    const expiry = name + '=; Max-Age=0; Path=/; Secure';
+    document.cookie = expiry;
+    document.cookie = expiry + '; Domain=' + location.hostname;
   }
 }
 
@@ -37,20 +40,24 @@ function count(panel) {
   if (!initialized) {
     initialized = true;
     window.dataLayer ||= [];
+    // The tag can start collecting on the js command before it reads config.
+    // Set the sanitized defaults first so even bootstrap cannot count a raw URL.
+    const defaults = {
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_domain: 'none', cookie_path: '/', cookie_flags: 'SameSite=Lax;Secure', ...page
+    };
+    gtag('set', defaults);
     gtag('consent', 'default', {
       analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
     gtag('js', new Date());
-    gtag('config', id, {
-      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-      cookie_domain: 'none', cookie_path: '/', cookie_flags: 'SameSite=Lax;Secure', ...page
-    });
+    gtag('config', id, defaults);
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'origin';
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(tag);
-  }
+  } else gtag('set', page);
   gtag('event', 'page_view', { send_to: id, ...page });
   previousPage = page.page_location;
   viewed = panel;
@@ -84,9 +91,8 @@ export function syncWebStats() {
   const change = panel.querySelector('[data-change]');
   const en = document.documentElement.lang === 'en';
   const choose = value => {
-    if (value === 'decline') stop();
     try { localStorage.setItem(preference, value); }
-    catch { panel.hidden = true; return; }
+    catch { stop(); panel.hidden = true; return; }
     syncWebStats();
   };
   panel.querySelector('[data-yes]').onclick = () => choose('allow');
@@ -102,5 +108,5 @@ export function syncWebStats() {
   if (saved) document.querySelector('footer.sc-footer')?.before(panel);
   panel.hidden = false;
   if (allowed) count(panel);
-  else if (initialized || viewed) stop();
+  else if (saved || initialized) stop();
 }
