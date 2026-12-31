@@ -23,12 +23,20 @@ export function applyMigrationMetadata(request, env, response) {
   const locale = route?.locale || routeParts(path).locale, copy = stationCopy[locale], origin = searchOrigin(url);
   const retired = musicWebRetired(env);
   const links = stationSections.filter(key => !retired || key !== 'music').map(section => `<a href="${brandHref(locale, section)}">${e(copy[section])}</a>`).join('');
-  const metadata = `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,nofollow'}">` +
+  const production = url.origin === 'https://wwwstationcat.org';
+  const verification = production && url.pathname === '/'
+    ? '<meta name="google-site-verification" content="wJexb0J2mw5BC5qzEMXJOvTDzGcjz1LLUIMjV_0uOeU">' : '';
+  const metadata = verification + `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,nofollow'}">` +
     (route && !collection ? `<link rel="canonical" href="${e(origin + route.href)}">` + route.alternates.map(([lang, href]) =>
       `<link rel="alternate" hreflang="${lang}" href="${e(origin + href)}">`).join('') : '');
   const rewrite = new HTMLRewriter()
     .on(selectors, { element(node) { node.remove(); } })
     .on('head', { element(node) { node.append(metadata, { html: true }); } })
+    .on('[data-sc-web-stats]', { element(node) {
+      if (indexable && ['home', 'games', 'about'].includes(route.section) && route.href === url.pathname) {
+        node.setAttribute('data-sc-web-stats', route.href);
+      } else node.remove();
+    } })
     .on('html', { element(node) { node.setAttribute('data-sc-route-profile', 'brand'); } })
     .on('[data-sc-language]', { element(node) { const lang = node.getAttribute('data-sc-language'); node.setAttribute('href', stationLanguageHref(lang, path, url.search, { brandRoutes: true })); } })
     .on('[data-sc-service-nav]', { element(node) {

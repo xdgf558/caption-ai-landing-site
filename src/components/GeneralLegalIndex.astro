@@ -108,6 +108,16 @@ const copy = {
     <p class="section-kicker">{copy.kicker}</p>
     <h1>{copy.heading}</h1>
     <p>{copy.intro}</p>
+    {kind === 'privacy' && <section id="web-stats">
+      <h2>Google Analytics</h2>
+      <p>{{
+        en: 'If you allow analytics, Google Analytics uses cookies to measure visits to the homepage, game listings, game details and About pages. We send the page path, referring site and device information, without search terms or member IDs. We do not enable ad personalization. Your choice is saved in this browser. You can change it at the bottom of any of these pages.',
+        'zh-Hant': '經你同意後，Google Analytics 會使用 Cookie 統計首頁、遊戲列表、遊戲介紹和關於頁的瀏覽情況。我們會傳送頁面路徑、來源網站與裝置資訊，不傳送搜尋詞或會員編號，也不啟用個人化廣告。選擇會保存在此瀏覽器，可隨時在上述頁面底部更改。',
+        'zh-Hans': '经你同意后，Google Analytics 会使用 Cookie 统计首页、游戏列表、游戏介绍和关于页的浏览情况。我们会发送页面路径、来源网站和设备信息，不发送搜索词或会员编号，也不启用个性化广告。选择会保存在此浏览器，可随时在上述页面底部更改。',
+        ja: '同意した場合のみ、Google Analytics は Cookie を使い、ホーム、ゲーム一覧、ゲーム詳細、紹介ページの閲覧を集計します。ページのパス、参照元サイト、端末情報を送信します。検索語や会員番号は送信せず、広告のパーソナライズも利用しません。設定はこのブラウザに保存され、各ページの下部から変更できます。'
+      }[lang]}</p>
+      <a href="https://policies.google.com/technologies/partner-sites">Google Privacy &amp; Terms</a>
+    </section>}
     {kind === 'privacy' && <section id="google-sign-in">
       <h2>{lang === 'en' ? 'Sign in with Google' : lang === 'ja' ? 'Google でログイン' : lang === 'zh-Hans' ? 'Google 登录' : 'Google 登入'}</h2>
       <p>{{

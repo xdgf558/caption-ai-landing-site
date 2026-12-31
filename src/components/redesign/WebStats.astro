@@ -1,0 +1,43 @@
+---
+import { stationPolicyHref } from '../../redesign/routes.js';
+interface Props { lang: 'zh-Hant' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<aside class="web-stats" data-sc-web-stats="" hidden aria-label={en ? 'Analytics settings' : '統計設定'}>
+  <span data-question>
+    {en ? 'Allow Google Analytics cookies to measure visits and traffic sources?' : '允許 Google Analytics 使用 Cookie 統計瀏覽量與訪客來源嗎？'}
+  </span>
+  <span data-saved hidden>{en ? 'Google Analytics cookies' : 'Google Analytics 統計 Cookie'}</span>
+  <a href={stationPolicyHref(lang, 'privacy') + '#web-stats'} data-astro-reload>{en ? 'Privacy' : '隱私說明'}</a>
+  <div>
+    <button type="button" data-no>{en ? 'Decline' : '不同意'}</button>
+    <button type="button" data-yes>{en ? 'Allow' : '同意'}</button>
+    <button type="button" data-change hidden></button>
+  </div>
+</aside>
+<style>
+  .web-stats:not([hidden]) {
+    display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; width:var(--page);
+    margin:auto; padding:10px 0; border-bottom:1px solid var(--line); color:var(--muted);
+    font-size:14px; line-height:1.5;
+  }
+  .web-stats[data-choice] { border:0; font-size:13px; padding-top:20px }
+  .web-stats a { color:var(--link); text-underline-offset:3px }
+  .web-stats div { display:flex; gap:8px; margin-inline-start:auto }
+  .web-stats button { font:inherit; color:var(--text); background:var(--surface); padding:6px 14px;
+    border:1px solid var(--line-strong); border-radius:10px; min-height:36px; cursor:pointer }
+  .web-stats button:hover { border-color:var(--link) }
+  @media (max-width:720px) {
+    .web-stats:not([hidden]) { font-size:13px }
+    .web-stats button { min-height:40px }
+    .web-stats [data-question] { flex-basis:100% }
+  }
+</style>
+<script>
+  import { syncWebStats } from '../../redesign/webStats.js';
+  syncWebStats();
+  document.addEventListener('astro:page-load', syncWebStats);
+  window.addEventListener('pageshow', syncWebStats);
+  window.addEventListener('storage', syncWebStats);
+</script>
