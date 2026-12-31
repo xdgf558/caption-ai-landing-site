@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mountIsland } from '../src/redesign/islandClient.js';
+import { syncWebStats } from '../src/redesign/webStats.js';
 
 const element = (children = {}) => Object.assign(new EventTarget(), {
   querySelector: key => children[key] ?? null,
@@ -31,6 +32,41 @@ function mount(t, url, root, globals = {}) {
   t.after(mountIsland(root));
   return { location, history, alternate, window };
 }
+
+test('public analytics waits for consent, counts once and expires host and domain cookies on withdrawal', t => {
+  const controls = Object.fromEntries(['yes', 'no', 'change', 'question', 'saved'].map(k => ['[data-' + k + ']', element()]));
+  const panel = Object.assign(element(controls), { dataset: { scWebStats: '/games/' }, toggleAttribute() {} });
+  const cookies = [], scripts = [], storage = new Map();
+  const document = Object.assign(element({ '[data-sc-web-stats]': panel }), {
+    documentElement: { lang: 'en' }, head: { append: node => scripts.push(node) },
+    createElement: () => ({}), referrer: 'https://www.google.com/search?q=private'
+  });
+  Object.defineProperty(document, 'cookie', { set: value => cookies.push(value) });
+  const { window } = mount(t, 'https://wwwstationcat.org/games/?src=test#q=private', element(), {
+    document, sessionStorage: { getItem: () => null }, navigator: {},
+    localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) }
+  });
+  syncWebStats();
+  assert.equal(scripts.length, 0);
+  controls['[data-yes]'].onclick();
+  syncWebStats();
+  assert.equal(scripts.length, 1);
+  assert.deepEqual(window.dataLayer.map(args => args[0]), ['set', 'consent', 'js', 'config', 'event']);
+  assert.equal(window.dataLayer[0][1].send_page_view, false);
+  assert.equal(window.dataLayer[0][1].page_referrer, 'https://www.google.com/');
+  assert.equal(window.dataLayer[0][1].page_location, 'https://wwwstationcat.org/games/');
+  const views = window.dataLayer.filter(args => args[1] === 'page_view');
+  assert.equal(views.length, 1);
+  assert.equal(views[0][2].page_location, 'https://wwwstationcat.org/games/');
+  assert.equal(views[0][2].page_referrer, 'https://www.google.com/');
+  controls['[data-change]'].onclick();
+  assert.equal(window['ga-disable-' + views[0][2].send_to], true);
+  for (const name of ['_ga', '_ga_' + views[0][2].send_to.slice(2)]) {
+    const expired = name + '=; Max-Age=0; Path=/; Secure';
+    assert.ok(cookies.includes(expired));
+    assert.ok(cookies.includes(expired + '; Domain=wwwstationcat.org'));
+  }
+});
 
 function library(t, hash) {
   const input = element(), select = element(), next = element(), output = element();
