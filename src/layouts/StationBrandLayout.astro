@@ -3,6 +3,7 @@ import StationIcons from '../components/StationIcons.astro';
 import IslandNavigation from '../components/redesign/IslandNavigation.astro';
 import BrandNavigation from '../components/redesign/BrandNavigation.astro';
 import StationFooter from '../components/redesign/StationFooter.astro';
+import WebStats from '../components/redesign/WebStats.astro';
 import { stationCopy } from '../redesign/routes.js';
 import '../redesign/gentle.css';
 import '../redesign/paper.css';
@@ -30,6 +31,7 @@ const copy = stationCopy[lang];
     <a class="sc-skip" href="#station-main">{copy.skip}</a>
     <div class="sc-site-width">
       {island ? <IslandNavigation service={activeSection === 'member'} lang={lang} activeSection={activeSection} /> : <BrandNavigation lang={lang} activeSection={activeSection} />}
+      {island && (activeSection === 'games' || activeSection === 'about') && <WebStats lang={lang} />}
       <main id="station-main" tabindex="-1"><slot /></main>
       <StationFooter lang={lang} island={island} service={island && activeSection === 'member'}><slot name="analytics-controls" /></StationFooter>
     </div>

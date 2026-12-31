@@ -196,7 +196,9 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
   const robots=await get('/robots.txt');assert.equal(await robots.text(),'User-agent: *\nDisallow: /\n');
 });
 test('index activation requires the production host; production sitemap/robots do not hide retirees from crawlers', async () => {
-  const local=await get('/en/about/',{mode:'indexing'});assert.match(await local.text(),/noindex,nofollow/);
+  const local=await get('/en/about/',{mode:'indexing'}), localPage = await local.text();
+  assert.match(localPage,/noindex,nofollow/);
+  assert.doesNotMatch(localPage, /data-sc-web-stats|google-site-verification/);
   const request=path=>runtime.mf.dispatchFetch('https://wwwstationcat.org'+path,{redirect:'manual',headers:{'x-sc-fixture-mode':'indexing','CF-Connecting-IP':'192.0.3.250'}});
   for (const path of ['/', '/en/games/', '/games/single-player/', '/en/games/online/', '/games/online/', '/games/shanhe-yexing/', '/en/games/shanhe-yexing/', '/games/frontier-legends/', '/en/games/frontier-legends/', '/en/games/starfall-trail/']) {
     const response = await request(path);
@@ -204,6 +206,10 @@ test('index activation requires the production host; production sitemap/robots d
     const page = await response.text();
     assert.equal(response.headers.has('X-Robots-Tag'), false, path);
     assert.ok(page.includes('content="index,follow"'), path);
+    assert.ok(page.includes('data-sc-web-stats="' + path + '"'), path);
+    assert.equal(page.includes('google-site-verification'), path === '/', path);
+    if (path === '/') assert.match(page.split('</head>')[0], /<meta name="google-site-verification" content="[\w-]+">/);
+    assert.doesNotMatch(page, /<script[^>]+src="https:\/\/www\.googletagmanager\.com/);
     if (path.endsWith('/online/')) assert.ok(page.includes('data-game-slug="frontier-legends"'), path);
     assert.equal((page.match(/rel="canonical"/g) || []).length, 1);
     assert.ok(page.includes('rel="canonical" href="https://wwwstationcat.org' + path + '"'));
@@ -213,6 +219,11 @@ test('index activation requires the production host; production sitemap/robots d
     assert.equal(data.url, 'https://wwwstationcat.org' + path);
   }
   const about=await request('/en/about/');assert.equal(about.status,200);const html=await about.text();assert.match(html,/content="index,follow"/);assert.match(html,/canonical" href="https:\/\/wwwstationcat.org\/en\/about\//);
+  assert.match(html, /data-sc-web-stats="\/en\/about\/"/);
+  for (const path of ['/games/?q=test','/zh-hant/points/','/en/privacy/','/en/library/']) {
+    const page = await (await request(path)).text();
+    assert.doesNotMatch(page, /data-sc-web-stats|google-site-verification/, path);
+  }
   const robots=await request('/robots.txt'), text=await robots.text();assert.ok(!text.includes('Disallow: /signal/'));assert.ok(text.includes('Sitemap: https://wwwstationcat.org/sitemap.xml'));
 });
 test('island uses published games independently of music promotions and resource failure fails closed', async () => {
