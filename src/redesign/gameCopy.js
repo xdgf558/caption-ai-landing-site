@@ -223,7 +223,7 @@ export const gamePlatformCopy = {
         cta: '進入山河夜行', shortCta: '進入洛陽',
       },
       frontierWeb: {
-        title: '遠征測試', intro: '登入後可接續雲端角色，首次遊玩需邀請碼。',
+        title: '遠征測試', intro: '登入後可接續雲端角色。最多 24 人同時遊玩，滿員時依序候補。',
         cta: frontierPlayLabel['zh-Hant'], shortCta: frontierPlayLabel['zh-Hant'],
       },
       thunderforgeTapTapPlay: {
@@ -325,7 +325,7 @@ export const gamePlatformCopy = {
         cta: 'Play Shanhe Yexing', shortCta: 'Enter Luoyang',
       },
       frontierWeb: {
-        title: 'Expedition test', intro: 'Sign in to resume your cloud save. New players need an invitation code.',
+        title: 'Expedition test', intro: 'Sign in to resume your cloud save. Up to 24 can play at once. Join the queue when full.',
         cta: frontierPlayLabel.en, shortCta: frontierPlayLabel.en,
       },
       thunderforgeTapTapPlay: {

@@ -165,7 +165,7 @@ test('home replaces promotions with eleven published game destinations in both l
     assert.deepEqual(frontierLabels(html), prefix
       ? ['Play', 'Play · Frontier Legends']
       : ['進入遊戲', '進入遊戲 · 拓荒者傳奇']);
-    assert.ok(html.includes(prefix ? 'Members only · Invitation code required' : '會員登入，首次遊玩需邀請碼'));
+    assert.ok(html.includes(prefix ? 'Member sign-in · 24 seats, queue when full' : '會員登入 · 24 人同時遊玩，滿員候補'));
     assert.doesNotMatch(html, /\b\d+[A-Z] · (?:Members only|會員登入)/);
     assert.ok(html.includes('data-pin="heaven-s-thunderforge"'));
     assert.ok(html.includes('href="https://play.taptap.com/g/n58vqu-heaven-s-thunderforge"'));
@@ -242,7 +242,9 @@ test('both languages serve downloadable QR cards and X intents pointing at each 
         const label = prefix ? 'Play' : '進入遊戲';
         assert.deepEqual(frontierLabels(page), [label, label]);
         assert.ok(page.includes(prefix ? 'Frontier outposts' : '邊境爭奪'));
-        assert.ok(page.includes(prefix ? 'The expedition playtest is open by invitation.' : '目前開放遠征測試。'));
+        assert.ok(page.includes(prefix ? 'Sign in or register with Station Cat to play.' : '登入或註冊 Station Cat 會員即可遊玩。'));
+        assert.match(page, prefix ? /24 players.*queue/ : /24 人.*候補/);
+        assert.doesNotMatch(page, /邀請碼|invitation code|by invitation/i);
         assert.doesNotMatch(page, /\b\d+[A-Z] · (?:Expedition test|遠征測試)/);
       }
       assert.ok(page.includes('href="' + card + '" download'), path);
