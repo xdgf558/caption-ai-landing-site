@@ -4,6 +4,7 @@ export const GAME_PLATFORMS = {
   wechat: { icon: 'wechat', tone: 'wechat' },
   crazygames: { icon: 'web', tone: 'crazygames' },
   taptap: { icon: 'zap', tone: 'taptap' },
+  bilibili: { icon: 'gamepad', tone: 'bilibili' },
   steam: { icon: 'gamepad', tone: 'steam' },
   web: { icon: 'web', tone: 'web' },
   android: { icon: 'mobile', tone: 'android' },
@@ -16,6 +17,8 @@ export const IOS_APP_STORE_URL = 'https://apps.apple.com/app/id6830428076';
 export const STARFALL_MINER_CRAZYGAMES_URL = 'https://www.crazygames.com/game/starfall-miner-huf?bypassCache=ks29r';
 export const STARFALL_TRAIL_TAPTAP_URL = 'https://www.taptap.cn/app/1141281';
 export const REED_HAT_ANGLER_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/nqy8c5-wei-mao-yu-pu';
+export const THUNDER_1945_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/84mbyf-thunder-1945-rogue-skies';
+export const THUNDER_1945_BILIBILI_URL = 'https://www.bilibili.com/toy/thunder-1945/index.html';
 export const THUNDERFORGE_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/n58vqu-heaven-s-thunderforge';
 export const AFFIX_OUTBREAK_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/fsdgkg-affix-outbreak-greed';
 export const ASHFALL_OUTPOST_TAPTAP_PLAY_URL = 'https://play.taptap.com/g/js4bht-ashfall-outpost';
@@ -47,6 +50,7 @@ const macChannel = {
 // today; backend support for publishing native-only games is a separate follow-up.
 const ART = '/images/games/cat-life-art/';
 const ANGLER_ART = '/images/games/reed-hat-angler/';
+const THUNDER_1945_ART = '/images/games/thunder-1945-rogue-skies/';
 const THUNDERFORGE_ART = '/images/games/heaven-s-thunderforge/';
 const AFFIX_ART = '/images/games/affix-outbreak-greed/';
 const ASHFALL_ART = '/images/games/ashfall-outpost/';
@@ -290,6 +294,47 @@ export const GAME_RELEASES = {
       { key: 'anglerBook', icon: 'book', tone: 'sage' },
     ],
     channels: [tapTapPlayChannel(REED_HAT_ANGLER_TAPTAP_PLAY_URL, ANGLER_ART, 'reedHatAnglerTapTapPlay')],
+  },
+  'thunder-1945-rogue-skies': {
+    category: 'single-player',
+    modernLayout: true,
+    staticCatalog: true,
+    copy: {
+      'zh-Hant': {
+        title: '雷霆 1945：肉鴿空戰',
+        summary: '空中堡壘的兩門大砲，先拆哪一門？瞄準一側機翼，擊落砲塔，衝進白圈接住它。接下來的 20 秒，這門砲就裝在你的戰機上。',
+        featuresKicker: 'THUNDER 1945',
+        featuresTitle: '穿過彈幕，搶下首領的砲',
+        platformsIntro: '在 TapTap Play 或嗶哩嗶哩開啟遊戲，手機和電腦都能玩。',
+        languages: '繁體中文、簡體中文、英文',
+        notesLabel: '操作方式',
+        notesText: '按住拖動戰機，鬆手發射飛彈。用鍵盤時，以方向鍵移動，空白鍵引爆炸彈。',
+      },
+      en: {
+        title: 'Thunder 1945: Rogue Skies',
+        summary: 'The flying fortress has two cannons. Which one do you want? Shoot a turret off its wing, then fly into the white ring to catch it. For the next 20 seconds, that cannon is yours.',
+        featuresKicker: 'THUNDER 1945',
+        featuresTitle: 'Fly through the barrage and steal a cannon',
+        platformsIntro: 'Play on a phone or computer with TapTap Play or Bilibili.',
+        languages: 'English, Traditional Chinese and Simplified Chinese',
+        notesLabel: 'Controls',
+        notesText: 'Drag to steer and release to fire your missiles. On a keyboard, use the arrow keys to move and Space to drop a bomb.',
+      },
+    },
+    art: {
+      key: { url: '/images/games/island/thunder1945.webp', width: 1200, height: 900 },
+      screen: { url: THUNDER_1945_ART + 'fortress.webp', width: 780, height: 1688 },
+    },
+    features: [{ key: 'thunderVolley' }, { key: 'thunderGraze' }, { key: 'thunderBuild' }, { key: 'thunderTurret' }],
+    channels: [
+      tapTapPlayChannel(THUNDER_1945_TAPTAP_PLAY_URL, THUNDER_1945_ART, 'thunderTapTapPlay'),
+      {
+        id: 'bilibili-toy', platform: 'bilibili', status: 'live', primary: false,
+        href: THUNDER_1945_BILIBILI_URL, copyKey: 'thunderBilibili',
+        qr: { url: THUNDER_1945_ART + 'bilibili-qr.svg', width: 240, height: 240,
+          captionKey: 'bilibiliQrHint', altKey: 'bilibiliQrAlt' },
+      },
+    ],
   },
   'heaven-s-thunderforge': {
     category: 'single-player',

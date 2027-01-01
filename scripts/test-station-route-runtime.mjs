@@ -176,6 +176,7 @@ test('search sitemap enumerates every shard beyond the first page and excludes o
     assert.ok(urls.includes(prefix + '/games/online/'));
     assert.ok(urls.includes(prefix + '/games/frontier-legends/'));
     assert.ok(urls.includes(prefix + '/games/shanhe-yexing/'));
+    assert.ok(urls.includes(prefix + '/games/thunder-1945-rogue-skies/'));
     for (const runtime of ['frontier', 'frontier-2a', 'frontier-lab']) {
       assert.ok(!urls.includes(prefix + '/games/' + runtime + '/'));
     }

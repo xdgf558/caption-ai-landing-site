@@ -63,7 +63,7 @@ for (const locale of stationLocales) {
 
 // Small covers for the home page picker.
 await mkdir('public/images/games/island/small', {recursive:true});
-for (const name of ['angler','thunderforge','shanhe','frontier','affix','ashfall','boba','miner','cat','coin','tank']) {
+for (const name of ['angler','thunder1945','thunderforge','shanhe','frontier','affix','ashfall','boba','miner','cat','coin','tank']) {
   await sharp(`public/images/games/island/${name}.webp`).resize(360,360,{fit:'outside',withoutEnlargement:true}).webp({quality:76}).toFile(`public/images/games/island/small/${name}.webp`);
 }
 

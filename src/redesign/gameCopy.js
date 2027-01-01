@@ -73,6 +73,8 @@ export const gameCopy = {
     taptapQrHint: '掃碼前往 TapTap',
     taptapPlayQrAlt: 'TapTap Play 試玩二維碼',
     taptapPlayQrHint: '手機掃碼即開即玩',
+    bilibiliQrAlt: '嗶哩嗶哩遊戲二維碼',
+    bilibiliQrHint: '手機掃碼前往嗶哩嗶哩',
   },
   en: {
     title: 'A world of games',
@@ -145,6 +147,8 @@ export const gameCopy = {
     taptapQrHint: 'Scan to open on TapTap',
     taptapPlayQrAlt: 'TapTap Play instant-play QR code',
     taptapPlayQrHint: 'Scan on phone to play',
+    bilibiliQrAlt: 'Bilibili game QR code',
+    bilibiliQrHint: 'Scan to open Bilibili',
   },
 };
 
@@ -156,6 +160,7 @@ export const gamePlatformCopy = {
       wechat: '微信小遊戲',
       crazygames: 'CrazyGames',
       taptap: 'TapTap',
+      bilibili: '嗶哩嗶哩',
       steam: 'Steam',
       web: '網頁版',
       android: 'Android',
@@ -226,6 +231,14 @@ export const gamePlatformCopy = {
         title: '遠征測試', intro: '登入後可接續雲端角色。最多 24 人同時遊玩，滿員時依序候補。',
         cta: frontierPlayLabel['zh-Hant'], shortCta: frontierPlayLabel['zh-Hant'],
       },
+      thunderTapTapPlay: {
+        title: 'TapTap Play', intro: '點一下接手戰機，試試能飛過幾波。',
+        cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play',
+      },
+      thunderBilibili: {
+        title: 'Bilibili Toy', intro: '在嗶哩嗶哩玩《雷霆 1945：肉鸽空战》。',
+        cta: '在嗶哩嗶哩遊玩', shortCta: 'Bilibili',
+      },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play 即開即玩', intro: '第一錘落下，看看這爐仙材能煉出什麼。',
         cta: '在 TapTap Play 遊玩', shortCta: 'TapTap Play', steps: '掃描二維碼，在手機上開爐煉器。',
@@ -258,6 +271,7 @@ export const gamePlatformCopy = {
       wechat: 'WeChat Mini Game',
       crazygames: 'CrazyGames',
       taptap: 'TapTap',
+      bilibili: 'Bilibili',
       steam: 'Steam',
       web: 'Web',
       android: 'Android',
@@ -328,6 +342,14 @@ export const gamePlatformCopy = {
         title: 'Expedition test', intro: 'Sign in to resume your cloud save. Up to 24 can play at once. Join the queue when full.',
         cta: frontierPlayLabel.en, shortCta: frontierPlayLabel.en,
       },
+      thunderTapTapPlay: {
+        title: 'TapTap Play', intro: 'Take the controls and see how many waves you can survive.',
+        cta: 'Play on TapTap Play', shortCta: 'TapTap Play',
+      },
+      thunderBilibili: {
+        title: 'Bilibili Toy', intro: 'Find the game on Bilibili under its Chinese title, 雷霆 1945：肉鸽空战.',
+        cta: 'Play on Bilibili', shortCta: 'Bilibili',
+      },
       thunderforgeTapTapPlay: {
         title: 'TapTap Play', intro: 'Take your first swing and see what comes out of the forge.',
         cta: 'Play on TapTap Play', shortCta: 'TapTap Play', steps: 'Scan the code to forge on your phone.',
@@ -379,6 +401,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: '控線手感', title: '等浮漂沉下去', text: '按住收線。魚突然往外衝時，趕在張力進入紅區前鬆手，等牠慢下來再收。' },
     anglerShop: { chip: '漁具升級', title: '漁具店賣魚與委託訂單', text: '把握雙倍收購與每日湖畔訂單賺取金幣，升級魚竿與線輪，並解鎖麥粒、蝦仁、金蟬等進階魚餌。' },
     anglerBook: { chip: '十二魚鑑', title: '十二種魚圖鑑與裝扮', text: '集齊銀鱗鯽、日冠錦鯉、赤霞龍魚到極光鱘等 12 種珍魚，刷新重量紀錄並收集多款小貓穿戴。' },
+    thunderVolley: { title: '等八枚飛彈就位', text: '按住拖動，機砲會自動開火。最多攢八枚飛彈，等敵機排成一列再鬆手，時間放慢，飛彈齊射。' },
+    thunderGraze: { title: '讓子彈擦過機翼', text: '盯住機身中央的判定點。子彈貼著它掠過，就能替炸彈充能，把這一發留到快被包圍時再引爆。' },
+    thunderBuild: { title: '三選一，改裝火力', text: '升級時從三個選項中挑一個。試著把火神砲一路升成超武「紅蓮火海」。' },
+    thunderTurret: { title: '接住掉下來的砲塔', text: '先集中火力打掉空中堡壘的側砲。看準白圈飛過去，趁接下來的 20 秒反攻。' },
     forgeHammer: { title: '一份仙材，開一爐', text: '買入仙材，第一錘會消耗一份。每次引雷都能聚集靈力，法寶升品時還會覺醒新詞條。' },
     forgeStorm: { title: '仙寶之後再賭三錘', text: '爐溫隨著鍛打升高。煉出仙寶後，可以就此開爐渡劫，也能再賭三錘，看看能否煉出更好的法寶。' },
     forgeDuel: { title: '上照妖臺試鋒', text: '渡劫後，在「西遊試鋒」挑選對手。最後一擊等指針進入金色區域再出手，試著破招。' },
@@ -423,6 +449,10 @@ export const gameFeatureCopy = {
     anglerCast: { chip: 'Tension reel', title: 'Watch the float', text: 'Hold to reel in when the float dips. If the fish bolts, release before the tension reaches red and reel again when it slows.' },
     anglerShop: { chip: 'Tackle shop', title: 'Trade fish & upgrade gear', text: 'Catch double-price deals and daily lakeside orders to upgrade rods, reels, and Grain, Shrimp, and Cicada baits.' },
     anglerBook: { chip: '12 species', title: '12-species journal & styles', text: 'Land every species from Silver Bream and Sun Crown to Aurora King, beat weight records, and unlock cat outfits.' },
+    thunderVolley: { title: 'Save up eight missiles', text: 'Drag to steer while your guns fire automatically. Wait for a formation to line up, then release to slow time and launch up to eight missiles.' },
+    thunderGraze: { title: 'Let the bullets skim your wings', text: 'Watch the dot at the center of your fighter. Each near miss charges your bomb. Save it for the moment the gaps close.' },
+    thunderBuild: { title: 'Pick one upgrade out of three', text: 'Each level gives you three choices. Keep building up the Vulcan cannon to unlock its final form.' },
+    thunderTurret: { title: 'Catch a falling turret', text: 'Focus your fire on one wing of the flying fortress. Fly into the white ring to grab its gun and fire it back at the boss for 20 seconds.' },
     forgeHammer: { title: 'Start with a single piece of ore', text: 'Buy ore for the first strike of each relic. Call down lightning to build energy and unlock new traits as the relic rises in rank.' },
     forgeStorm: { title: 'Watch the heat', text: 'Each blow heats the furnace. Once your relic reaches immortal rank, open the furnace for the trial or gamble on three more strikes.' },
     forgeDuel: { title: 'Face the Monkey King’s double', text: 'After the storm, choose a challenger from Journey to the West. On the final strike, tap as the marker enters the gold zone to break their attack.' },
