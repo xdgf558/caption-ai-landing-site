@@ -46,6 +46,10 @@ const places = {
   'reed-hat-angler': { art: 'angler', genre: 'casual', tile: 'large', keyArt: true, action: 'play', alias: '苇帽渔铺',
     zh: ['葦帽漁鋪', '休閒釣魚', '陪小橘走遍三座湖，釣齊十二種珍魚。', 'TapTap Play · 瀏覽器即玩'],
     en: ['Reed Hat Angler', 'Fishing', 'Reel in twelve rare fish across three lakes.', 'TapTap Play · Browser'] },
+  'thunder-1945-rogue-skies': { art: 'thunder1945', genre: 'action', tile: 'large', action: 'play',
+    alias: '雷霆1945 雷霆 1945 肉鸽空战 飞机大战 弹幕射击 空戰 射擊 街機 B站 哔哩哔哩 Bilibili Thunder1945 bullet hell roguelite shmup arcade',
+    zh: ['雷霆 1945', '彈幕射擊', '擦彈蓄力，鬆手齊射，拆下首領的砲裝到自己機翼上。', 'TapTap Play · 嗶哩嗶哩'],
+    en: ['Thunder 1945', 'Arcade shooter', 'Dodge the barrage, then turn the boss’s guns against it.', 'TapTap Play · Bilibili'] },
   'heaven-s-thunderforge': { art: 'thunderforge', genre: 'simulation', tile: 'large', action: 'play', alias: '天劫炼器宗 修仙 炼器 西游 收集 锻造 Heaven’s Thunderforge',
     short: { en: 'Thunderforge' },
     zh: ['天劫煉器宗', '煉器養成', '引雷煉出法寶，上照妖臺挑戰大聖分身。', 'TapTap Play · 瀏覽器即玩'],
@@ -107,7 +111,7 @@ const smallCover = game => e(artRoot + 'small/' + game.place.art + '.webp');
 const icon = name => `<svg aria-hidden="true" width="24" height="24"><use href="#sc-game-${name}"></use></svg>`;
 const thumb = (game, lazy = false) => game.cover ? `<img ${game.place ? `data-art="${game.place.art}"` : ''} src="${e(game.cover)}" alt="" ${lazy ? 'loading="lazy"' : ''} decoding="async">` : '';
 export const platformLabel = (id, c) => ({ macos: 'Mac', ios: 'iOS', taptap: 'TapTap', crazygames: 'CrazyGames', steam: 'Steam',
-  android: 'Android', wechat: c.wechat, web: c.web })[id] || id;
+  android: 'Android', bilibili: 'Bilibili', wechat: c.wechat, web: c.web })[id] || id;
 
 // Browser and store links open the game directly. Games with several editions go to the platform list.
 function launchLink(game, c) {

@@ -9,7 +9,7 @@ test('game genres group the same titles in both languages and leave an empty cat
   const expected = {
     casual: ['reed-hat-angler', 'antique-coin-match'],
     simulation: ['heaven-s-thunderforge', 'boba-tycoon', 'cat-life-game'],
-    action: ['shanhe-yexing', 'affix-outbreak-greed', 'starfall-trail'],
+    action: ['thunder-1945-rogue-skies', 'shanhe-yexing', 'affix-outbreak-greed', 'starfall-trail'],
     survival: ['frontier-legends', 'ashfall-outpost', 'starfall-miner'],
   };
   for (const [prefix,locale] of locales) {
@@ -17,6 +17,10 @@ test('game genres group the same titles in both languages and leave an empty cat
     const html = renderGamePage({ mode: 'catalog', locale, items });
     assert.ok(html.includes(locale === 'en' ? 'Game genres' : '遊戲類型'));
     assert.equal((html.match(/data-genre=/g) || []).length, 5);
+    const thunder = html.match(/<article [^>]*data-game-slug="thunder-1945-rogue-skies"[\s\S]*?<\/article>/)?.[0];
+    assert.match(thunder, /data-platforms="taptap bilibili"/);
+    assert.ok(thunder.includes('href="https://play.taptap.com/g/84mbyf-thunder-1945-rogue-skies"'));
+    assert.ok(thunder.includes('href="https://www.bilibili.com/toy/thunder-1945/index.html"'));
     for (const [genre, slugs] of Object.entries(expected)) {
       assert.ok(html.includes(`data-genre="${genre}"`));
       for (const slug of slugs) assert.ok(html.includes(`data-game-slug="${slug}" data-game-genre="${genre}"`));
